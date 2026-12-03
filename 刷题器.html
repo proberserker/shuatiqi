@@ -1,0 +1,2933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3864">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>临床麻醉学 · 刷题</title>
+<style>
+:root{
+  --navy:#1f3864; --blue:#2e5c8a; --bg:#f4f6fa; --card:#fff;
+  --text:#1b1f27; --muted:#6b7280; --line:#e3e8f0;
+  --green:#1e7a3c; --green-bg:#e8f5ee; --red:#c62828; --red-bg:#fdecec;
+  --amber:#b7791f; --amber-bg:#fff6e5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.6;padding-bottom:72px}
+#app{max-width:760px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:17px;letter-spacing:.5px;display:flex;align-items:baseline;gap:6px}
+.brand b{font-weight:700}
+.brand span{font-weight:400;opacity:.8;font-size:13px}
+.bankInfo{font-size:12px;opacity:.85;margin-left:auto}
+.iconBtn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;
+  padding:6px 10px;font-size:15px;cursor:pointer;margin-left:8px}
+.iconBtn:active{background:rgba(255,255,255,.28)}
+main{padding:14px 14px 24px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 3px rgba(21,40,72,.07),0 8px 24px -18px rgba(21,40,72,.35)}
+h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
+h3{font-size:14px;margin:16px 0 8px;color:var(--blue)}
+.small{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.grid3 .num{font-size:24px;font-weight:700;color:var(--navy);line-height:1.2}
+.grid3 .lab{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;
+  font-size:13px;color:var(--text);cursor:pointer;user-select:none}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .n{opacity:.65;font-size:12px;margin-left:4px}
+.btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-size:15px;
+  background:var(--navy);color:#fff;font-weight:600;cursor:pointer;width:100%}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.warn{background:var(--red)}
+.btn.amber{background:var(--amber)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{padding:9px 12px;font-size:13.5px;width:auto;border-radius:10px}
+select,input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;font:inherit;color:var(--text);background:#fff}
+textarea{min-height:140px;resize:vertical;line-height:1.55}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text)}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-size:12px;background:#eef2f9;color:var(--blue);border-radius:999px;padding:3px 10px}
+.progress{height:6px;background:#e6ebf4;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.stem{font-size:16.5px;line-height:1.75;margin:2px 0 14px;white-space:pre-wrap}
+.optBtn{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px;font:inherit;color:var(--text);cursor:pointer}
+.optBtn .k{font-weight:700;color:var(--blue);min-width:20px}
+.optBtn.correct{border-color:var(--green);background:var(--green-bg)}
+.optBtn.wrong{border-color:var(--red);background:var(--red-bg)}
+.optBtn.dim{opacity:.55}
+.optBtn:disabled{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14.5px;display:none;white-space:pre-wrap}
+.fb.show{display:block}
+.fb.ok{background:var(--green-bg);color:#14532d}
+.fb.no{background:var(--red-bg);color:#7f1d1d}
+.fb b{display:block;margin-bottom:4px}
+/* list */
+.qitem{border-top:1px solid var(--line);padding:12px 0}
+.qitem:first-child{border-top:0}
+.qitem .s{font-size:14.5px;margin-bottom:4px}
+.qitem .m{font-size:12.5px;color:var(--muted)}
+/* import */
+.drop{border:1.5px dashed #b9c6da;border-radius:14px;padding:22px 14px;text-align:center;
+  color:var(--muted);background:#fbfcfe;cursor:pointer;font-size:14px}
+.drop.hot{border-color:var(--blue);background:#eef4fc;color:var(--blue)}
+.preview{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfe}
+.pv{border-bottom:1px dashed var(--line);padding:6px 0;font-size:13.5px}
+.pv:last-child{border-bottom:0}
+.pv .a{color:var(--green);font-weight:700}
+.banner{border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:10px}
+.banner.ok{background:var(--green-bg);color:#14532d}
+.banner.warn{background:var(--amber-bg);color:#7a4d00}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:10px 0 8px;font-size:12px;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tabs button.on{color:var(--navy);font-weight:700}
+.tabs .ico{font-size:18px;line-height:1}
+.hidden{display:none!important}
+.kbd{font-size:12px;color:var(--muted)}
+/* 笔记 */
+.search{display:flex;gap:8px;margin-bottom:10px}
+.noteCh{border-top:1px solid var(--line);padding:6px 0}
+.noteCh:first-child{border-top:0}
+.noteChHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer;
+  padding:8px 0;font-weight:700;color:var(--navy);font-size:15px;line-height:1.45}
+.noteChHead>div:first-child{flex:1;min-width:0}
+.noteChHead .mn{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
+.noteSec{border-left:3px solid #e3e8f0;margin:8px 0 8px 2px;padding:2px 0 4px 10px}
+.noteSec h4{margin:6px 0 4px;font-size:14.5px;color:var(--blue);cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.noteSec h4 .mn{font-size:12px;color:var(--muted);font-weight:400}
+.noteBody{font-size:14.5px;line-height:1.75}
+.noteBody p{margin:6px 0}
+.noteBody li{margin:4px 0 4px 18px;list-style:disc}
+.noteBody .q{background:var(--amber-bg);border-left:3px solid #c0392b;padding:8px 10px;border-radius:8px;margin:8px 0}
+.noteBody .red{color:var(--red);font-weight:700}
+.noteBody .tblWrap{overflow-x:auto;margin:8px 0}
+.noteBody table{border-collapse:collapse;width:100%;font-size:13px}
+.noteBody td,.noteBody th{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+.noteBody th{background:#1f3864;color:#fff;font-weight:600;white-space:nowrap}
+.noteBody tr:nth-child(even) td{background:#f6f8fc}
+.noteActions{display:flex;gap:8px;margin:8px 0 2px}
+.noteLink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#eef2f9;color:var(--blue);
+  border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.noteLink b{font-weight:700}
+.backBar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hit{background:#ffe58a;color:#7a4d00;border-radius:3px;padding:0 2px}
+.hit.cur{background:#ff9f43;color:#fff;box-shadow:0 0 0 2px #e8590c inset}
+#hitBar{display:none;position:sticky;top:52px;z-index:9;margin:0 0 10px;
+  background:#fff6e5;border:1px solid #f0d9a8;border-radius:10px;padding:8px 10px;
+  color:#7a4d00;font-size:13px;line-height:1.7;box-shadow:0 4px 12px rgba(122,77,0,.12)}
+#hitBar.show{display:block}
+#hitBar button{margin-left:6px}
+.fab{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:30;
+  width:auto;padding:10px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(31,56,100,.28);font-size:14px}
+.cardQ{font-size:21px;font-weight:700;color:var(--navy);margin:8px 0 16px;line-height:1.55}
+.cardAns{font-size:15.5px;line-height:1.95;white-space:pre-wrap}
+.blank{display:inline-block;min-width:2.6em;margin:0 2px;border-bottom:2px dashed var(--blue);
+  color:transparent;padding:0 3px;cursor:pointer}
+.blank.on{color:var(--red);border-bottom-color:var(--red);font-weight:700}
+.point{margin:10px 0;padding-left:12px;border-left:3px solid #dfe6f2;font-size:15px;line-height:1.8}
+.point b{color:var(--blue)}
+.gradeRow{display:flex;gap:8px;margin-top:16px}
+.gradeRow button{flex:1;border-radius:12px;padding:12px 0;font-size:15px;border:0;color:#fff;font-weight:600}
+.gradeRow .again{background:#c62828}
+.gradeRow .hard{background:#b7791f}
+.gradeRow .good{background:#1e7a3c}
+.cardTip{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media (max-width:420px){ .stem{font-size:16px} .grid3 .num{font-size:21px} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><b id="brandName">临床麻醉学</b><span>刷题</span></div>
+    <div class="bankInfo" id="bankInfo"></div>
+    <button class="iconBtn" id="searchBtn" title="搜索">🔍</button>
+  </header>
+  <main id="main"></main>
+  <nav class="tabs" id="tabs">
+    <button data-view="home" class="on"><span class="ico">📖</span>练习</button>
+    <button data-view="notes"><span class="ico">📝</span>笔记</button>
+    <button data-view="wrong"><span class="ico">✏️</span>错题</button>
+    <button data-view="import"><span class="ico">📥</span>导入</button>
+    <button data-view="stats"><span class="ico">📊</span>统计</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+ * 1. 纯函数：Word / Markdown 解析（可在 Node 中单测）
+ * ============================================================ */
+
+function decodeXml(s){
+  return s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"')
+          .replace(/&apos;/g,"'").replace(/&amp;/g,"&")
+          .replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16)))
+          .replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(parseInt(d,10)));
+}
+
+function cleanInline(s){
+  return s.replace(/\*\*/g,"").replace(/==/g,"").replace(/`/g,"")
+          .replace(/^\s*>\s?/,"").replace(/^\s*#{1,6}\s*/,"").replace(/\s+$/,"");
+}
+
+/* 把一个 <w:p> 或 <w:tc> 片段里的文字抽出来；<w:br/> 与段落结束当换行 */
+function paraText(chunk){
+  chunk = chunk.replace(/<\/w:p>/g,"\n");
+  let out="";
+  const re=/<w:t\b[^>]*>([\s\S]*?)<\/w:t>|<w:br\s*\/>|<w:tab\s*\/>/g;
+  let m;
+  while((m=re.exec(chunk))){
+    if(m[1]!==undefined) out+=m[1];
+    else if(m[0].indexOf("<w:br")===0) out+="\n";
+    else out+=" ";
+  }
+  return decodeXml(out).replace(/\u00a0/g," ").replace(/[ \t]+\n/g,"\n").trim();
+}
+
+/* document.xml -> [{type:'p',text} | {type:'tbl',rows:[[...]]}] */
+function xmlToBlocks(xml){
+  const blocks=[];
+  const re=/<w:tbl\b[\s\S]*?<\/w:tbl>|<w:p\b[\s\S]*?<\/w:p>/g;
+  let m;
+  while((m=re.exec(xml))){
+    const chunk=m[0];
+    if(chunk.indexOf("<w:tbl")===0){
+      const rows=[];
+      const trRe=/<w:tr\b[\s\S]*?<\/w:tr>/g;
+      let tr;
+      while((tr=trRe.exec(chunk))){
+        const cells=[];
+        const tcRe=/<w:tc\b[\s\S]*?<\/w:tc>/g;
+        let tc;
+        while((tc=tcRe.exec(tr[0]))) cells.push(paraText(tc[0]));
+        if(cells.length) rows.push(cells);
+      }
+      if(rows.length) blocks.push({type:"tbl",rows});
+    }else{
+      const text=paraText(chunk);
+      if(text) blocks.push({type:"p",text});
+    }
+  }
+  return blocks;
+}
+
+/* 解压 docx（zip）并取出 word/document.xml */
+async function docxToBlocks(buffer){
+  const buf = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  if(buf.length<22) throw new Error("文件太小，不是有效的 .docx");
+
+  let eocd=-1;
+  for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){
+    if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; }
+  }
+  if(eocd<0) throw new Error("不是有效的 .docx（找不到 zip 结构）");
+
+  const count=dv.getUint16(eocd+10,true);
+  const cdOff=dv.getUint32(eocd+16,true);
+  let p=cdOff, target=null;
+  for(let i=0;i<count;i++){
+    if(p+46>buf.length || dv.getUint32(p,true)!==0x02014b50) break;
+    const method=dv.getUint16(p+10,true);
+    let compSize=dv.getUint32(p+20,true);
+    const nameLen=dv.getUint16(p+28,true);
+    const extraLen=dv.getUint16(p+30,true);
+    const cmtLen=dv.getUint16(p+32,true);
+    const lho=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(buf.subarray(p+46,p+46+nameLen));
+    if(name==="word/document.xml"){
+      target={method,compSize,lho};
+      break;
+    }
+    p+=46+nameLen+extraLen+cmtLen;
+  }
+  if(!target) throw new Error("这个 .docx 里没有正文（word/document.xml）");
+
+  const lho=target.lho;
+  if(dv.getUint32(lho,true)!==0x04034b50) throw new Error("docx 结构损坏");
+  const nameLen=dv.getUint16(lho+26,true);
+  const extraLen=dv.getUint16(lho+28,true);
+  const start=lho+30+nameLen+extraLen;
+  let size=target.compSize;
+  if(!size) size=buf.length-start;
+  const data=buf.subarray(start,start+size);
+
+  let xml;
+  if(target.method===0){
+    xml=new TextDecoder("utf-8").decode(data);
+  }else{
+    if(typeof DecompressionStream==="undefined") throw new Error("当前浏览器不支持解压，请换 Chrome/Edge/Safari 新版本");
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    xml=await new Response(stream).text();
+  }
+  return xmlToBlocks(xml);
+}
+
+/* ---------- 文本 -> 题目 ---------- */
+function looksLikeQuestionStart(text){
+  const m=/^(\d{1,3})\s*[\.、．]\s*(.+)$/.exec(text);
+  if(!m) return null;
+  const n=parseInt(m[1],10);
+  if(n<1||n>500) return null;
+  return {num:n, rest:m[2]};
+}
+function looksLikeOption(text){
+  const m=/^([A-EＡ-Ｅ])\s*[\.、．:：]\s*(.+)$/.exec(text);
+  if(!m) return null;
+  let k=m[1];
+  const code=k.charCodeAt(0);
+  if(code>=0xFF21&&code<=0xFF25) k=String.fromCharCode(code-0xFEE0);
+  return {key:k, text:m[2]};
+}
+function looksLikeAnswer(text){
+  const m=/^(?:参考)?答案\s*[:：]?\s*([A-Ea-e])\b/.exec(text);
+  return m?m[1].toUpperCase():null;
+}
+function looksLikeExplain(text){
+  const m=/^(?:解析|答案解析|试题解析)\s*[:：]\s*(.+)$/.exec(text);
+  return m?m[1]:null;
+}
+function looksLikeChapter(text){
+  const m=/^第[一二三四五六七八九十百]+章[\s　]*(.*)$/.exec(text);
+  if(!m) return null;
+  let name=text.replace(/[★☆]/g,"").split(/（|\(/)[0].trim();
+  if(name.length>34) name=name.slice(0,34);
+  return name;
+}
+
+function parseBlocks(blocks, defaultChapter){
+  const questions=[];
+  let cur=null, chapter=defaultChapter||"未分类", pendingOpts=[];
+  const answerMap={};
+
+  function finish(){
+    if(!cur) return;
+    const stem=(cur.stem||"").trim();
+    if(stem.length>=4){
+      if(cur.opts.length<2 && pendingOpts.length>=2 && cur.opts.length===0) cur.opts=pendingOpts.slice();
+      if(cur.opts.length<2 && questions.length){
+        const last=questions[questions.length-1];
+        if(last.opts.length>=2 && last.chapter===cur.chapter) cur.opts=last.opts.slice();
+      }
+      questions.push(cur);
+    }
+    cur=null;
+  }
+
+  function feedLine(raw){
+    let text=cleanInline(raw).trim();
+    if(!text) return;
+
+    // B1 型“共用备选答案”分组标记
+    if(text.indexOf("共用备选答案")>=0){
+      finish(); pendingOpts=[];
+      return;
+    }
+
+    const ch=looksLikeChapter(text);
+    if(ch && text.length<40){
+      finish(); pendingOpts=[]; chapter=ch; return;
+    }
+    if(/^[一二三四五六七八九十]+[、\.]/.test(text) && text.length<24) return; // 一、A1型题
+
+    const ans=looksLikeAnswer(text);
+    if(ans!==null && cur){
+      cur.ans=ans;
+      const tail=/^(?:参考)?答案\s*[:：]?\s*[A-Ea-e][\s，,。;；]*(.*)$/.exec(text);
+      if(tail&&tail[1]&&!cur.exp) cur.exp=tail[1].trim();
+      return;
+    }
+    const exp=looksLikeExplain(text);
+    if(exp!==null && cur){ cur.exp=(cur.exp?cur.exp+"\n":"")+exp; return; }
+
+    const qs=looksLikeQuestionStart(text);
+    if(qs){
+      finish();
+      cur={num:qs.num,stem:qs.rest,opts:pendingOpts.slice(),ans:"",exp:"",chapter:chapter};
+      // 同一行里塞了选项的情况
+      splitInlineOptions(cur);
+      return;
+    }
+
+    const op=looksLikeOption(text);
+    if(op){
+      if(!cur){
+        pendingOpts.push(op.text);
+        return;
+      }
+      if(cur.opts.length>=5){
+        pendingOpts=[op.text];
+        cur=null;
+        return;
+      }
+      cur.opts.push(op.text);
+      return;
+    }
+
+    if(cur){
+      if(cur.opts.length===0) cur.stem+=(cur.stem?"\n":"")+text;
+      else cur.opts[cur.opts.length-1]+=" "+text;
+    }
+  }
+
+  function splitInlineOptions(q){
+    const parts=q.stem.split(/\s+(?=[A-E][\.、．])/);
+    if(parts.length>1 && /^[A-E][\.、．]/.test(parts[1])){
+      q.stem=parts[0].trim();
+      for(let i=1;i<parts.length;i++){
+        const m=/^([A-E])[\.、．]\s*([\s\S]*)$/.exec(parts[i].trim());
+        if(m) q.opts.push(m[2].trim());
+      }
+    }
+  }
+
+  for(const b of blocks){
+    if(b.type==="tbl"){
+      for(const row of b.rows){
+        if(row.length>=2){
+          const n=parseInt(String(row[0]).replace(/[^\d]/g,""),10);
+          const a=String(row[1]).trim().toUpperCase();
+          if(n>=1&&n<=500&&/^[A-E]$/.test(a)){
+            answerMap[n]={ans:a, exp:(row[2]||"").trim()};
+          }
+        }
+      }
+      continue;
+    }
+    const lines=String(b.text).split("\n");
+    for(const line of lines) feedLine(line);
+  }
+  finish();
+
+  // 答案表回填
+  for(const q of questions){
+    const a=answerMap[q.num];
+    if(a && !q.ans){ q.ans=a.ans; if(!q.exp) q.exp=a.exp; }
+  }
+  return questions;
+}
+
+function parsePlainText(text, defaultChapter){
+  const lines=text.split(/\r?\n/);
+  const blocks=[];
+  let tbl=[];
+  const flush=()=>{
+    if(tbl.length){ blocks.push({type:"tbl",rows:tbl}); tbl=[]; }
+  };
+  for(const line of lines){
+    const t=line.trim();
+    if(t.startsWith("|")){
+      if(/^\|[\s:\-\|]+\|?$/.test(t)) continue;   // 表格分隔行
+      const cells=t.replace(/^\|/,"").replace(/\|$/,"").split("|").map(s=>s.trim());
+      tbl.push(cells);
+      continue;
+    }
+    flush();
+    blocks.push({type:"p",text:line});
+  }
+  flush();
+  return parseBlocks(blocks, defaultChapter);
+}
+
+/* 供 Node 测试 */
+if(typeof module!=="undefined" && module.exports){
+  module.exports={xmlToBlocks,docxToBlocks,parseBlocks,parsePlainText,cleanInline};
+  return;
+}
+
+/* ============================================================
+ * 2. 数据层
+ * ============================================================ */
+const SEED = [
+ {
+  "num": 1,
+  "chapter": "绪论",
+  "note": "ch1-s1",
+  "stem": "现代麻醉学开始的标志是",
+  "opts": [
+   "1844 年 Wells 用氧化亚氮拔牙",
+   "1846 年 Morton 公开演示乙醚麻醉",
+   "1847 年 Simpson 将氯仿用于分娩镇痛",
+   "1884 年 Koller 将可卡因用于表面麻醉",
+   "1942 年 Griffith 将箭毒用于全身麻醉"
+  ],
+  "ans": "B",
+  "exp": "1846 年 10 月 16 日 Morton 在麻省总医院公开演示乙醚麻醉，被视为现代麻醉学开端。"
+ },
+ {
+  "num": 2,
+  "chapter": "绪论",
+  "note": "ch1-s2",
+  "stem": "下列不属于麻醉学专业任务范围的是",
+  "opts": [
+   "临床麻醉",
+   "重症监测治疗",
+   "急救与复苏",
+   "疼痛诊疗",
+   "医院感染管理"
+  ],
+  "ans": "E",
+  "exp": "麻醉学四大任务：临床麻醉、重症监测治疗、急救与复苏、疼痛诊疗；院感管理属于医院管理范畴。"
+ },
+ {
+  "num": 3,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s2",
+  "stem": "ASA 病情分级的主要依据是",
+  "opts": [
+   "手术创伤大小",
+   "病人全身健康状况及系统性疾病严重程度",
+   "拟采用的麻醉方法",
+   "病人年龄",
+   "预计手术时间"
+  ],
+  "ans": "B",
+  "exp": "ASA 分级依据全身健康状况与系统性疾病严重程度，与手术大小无关。"
+ },
+ {
+  "num": 4,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s2",
+  "stem": "病人有持续威胁生命的重度系统性疾病，如失代偿性心力衰竭，其 ASA 分级为",
+  "opts": [
+   "Ⅰ级",
+   "Ⅱ级",
+   "Ⅲ级",
+   "Ⅳ级",
+   "Ⅴ级"
+  ],
+  "ans": "D",
+  "exp": "Ⅳ级：持续威胁生命的重度系统性疾病；Ⅴ级为濒死、不手术不能存活。"
+ },
+ {
+  "num": 5,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s4",
+  "stem": "冠心病病人发生急性心肌梗死后，择期手术一般应至少推迟",
+  "opts": [
+   "2 周",
+   "1 个月",
+   "3 个月",
+   "6 个月",
+   "1 年"
+  ],
+  "ans": "D",
+  "exp": "教材口径：择期手术推迟至心梗后 6 个月。"
+ },
+ {
+  "num": 6,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s4",
+  "stem": "高血压病人择期手术前，血压达到下列哪一水平应延期手术",
+  "opts": [
+   "140/90 mmHg",
+   "150/95 mmHg",
+   "160/100 mmHg",
+   "170/105 mmHg",
+   "180/110 mmHg"
+  ],
+  "ans": "E",
+  "exp": "≥180/110 mmHg 属重度高血压，应延期手术、控制血压并评估靶器官。"
+ },
+ {
+  "num": 7,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s4",
+  "stem": "术前评估心功能储备时，代谢当量（METs）低于多少提示手术风险明显增加",
+  "opts": [
+   "10 METs",
+   "7 METs",
+   "5 METs",
+   "4 METs",
+   "2 METs"
+  ],
+  "ans": "D",
+  "exp": "<4 METs 提示储备差、围术期心血管风险明显增加。"
+ },
+ {
+  "num": 8,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s3",
+  "stem": "屏气试验时间短于多少提示心肺储备功能差",
+  "opts": [
+   "60 s",
+   "45 s",
+   "30 s",
+   "25 s",
+   "20 s"
+  ],
+  "ans": "E",
+  "exp": "屏气 >30 s 正常，20~30 s 尚可，<20 s 提示储备差。"
+ },
+ {
+  "num": 9,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s7",
+  "stem": "长期服用单胺氧化酶抑制药（MAOI）的病人，术前应停药",
+  "opts": [
+   "1 天",
+   "3 天",
+   "1 周",
+   "2~3 周",
+   "不必停药"
+  ],
+  "ans": "D",
+  "exp": "MAOI 术前 2~3 周停用，避免与哌替啶、升压药发生高血压危象。"
+ },
+ {
+  "num": 10,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s3",
+  "stem": "成人择期手术前，清饮料的最短禁食时间为",
+  "opts": [
+   "1 h",
+   "2 h",
+   "4 h",
+   "6 h",
+   "8 h"
+  ],
+  "ans": "B",
+  "exp": "清饮料 2 h、母乳 4 h、配方奶/固体 6 h、高脂 8 h。"
+ },
+ {
+  "num": 11,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s6",
+  "stem": "下列不属于麻醉前用药目的的是",
+  "opts": [
+   "消除紧张焦虑，产生遗忘",
+   "提高痛阈，增强麻醉效果",
+   "抑制腺体分泌，保持气道通畅",
+   "抑制不良神经反射",
+   "直接产生肌肉松弛"
+  ],
+  "ans": "E",
+  "exp": "肌松由肌松药完成，不是麻醉前用药目的。"
+ },
+ {
+  "num": 12,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s6",
+  "stem": "病人合并甲状腺功能亢进、心率快、体温偏高，术前抗胆碱药宜选用",
+  "opts": [
+   "阿托品",
+   "东莨菪碱",
+   "山莨菪碱",
+   "新斯的明",
+   "毛果芸香碱"
+  ],
+  "ans": "B",
+  "exp": "东莨菪碱对心率影响小，兼有镇静遗忘，适合甲亢、高热、心动过速者。"
+ },
+ {
+  "num": 13,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s6",
+  "stem": "咪达唑仑作为麻醉前用药，最具特点的作用是",
+  "opts": [
+   "镇痛",
+   "肌松",
+   "顺行性遗忘",
+   "抑制腺体分泌",
+   "升高血压"
+  ],
+  "ans": "C",
+  "exp": "咪达唑仑突出特点是顺行性遗忘，兼抗焦虑、抗惊厥。"
+ },
+ {
+  "num": 14,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s5",
+  "stem": "麻醉选择的原则不包括",
+  "opts": [
+   "病人年龄与病情",
+   "手术部位、大小与时间",
+   "麻醉者的技术经验与设备条件",
+   "病人的意愿与合作程度",
+   "手术室的排班顺序"
+  ],
+  "ans": "E",
+  "exp": "麻醉选择依据病人、手术、麻醉三方面，与手术室排班无关。"
+ },
+ {
+  "num": 15,
+  "chapter": "气管插管",
+  "note": "ch4-s1",
+  "stem": "下列情况中，最需要行气管内插管的是",
+  "opts": [
+   "体表脓肿切开引流",
+   "开胸行肺叶切除术",
+   "门诊无痛胃镜检查",
+   "腕部腱鞘囊肿切除",
+   "短小乳房肿块切除"
+  ],
+  "ans": "B",
+  "exp": "开胸手术需控制呼吸、保证气道，必须气管插管。"
+ },
+ {
+  "num": 16,
+  "chapter": "气管插管",
+  "note": "ch4-s8",
+  "stem": "下列不属于气管拔管指征的是",
+  "opts": [
+   "病人意识清醒，能按指令动作",
+   "自主呼吸恢复，潮气量正常",
+   "咳嗽、吞咽反射活跃",
+   "TOF 比值 <0.7",
+   "血流动力学稳定"
+  ],
+  "ans": "D",
+  "exp": "TOF <0.7 提示残余肌松，是不能拔管的指征，不是拔管指征。"
+ },
+ {
+  "num": 17,
+  "chapter": "气管插管",
+  "note": "ch4-s3",
+  "stem": "成年男性经口气管插管，一般选择的导管内径为",
+  "opts": [
+   "6.0~6.5 mm",
+   "6.5~7.0 mm",
+   "7.0~7.5 mm",
+   "7.5~8.5 mm",
+   "8.5~9.5 mm"
+  ],
+  "ans": "D",
+  "exp": "成年男性 7.5~8.5，女性 7.0~7.5。"
+ },
+ {
+  "num": 18,
+  "chapter": "气管插管",
+  "note": "ch4-s2",
+  "stem": "术前评估困难气道，甲颏距离小于多少提示插管困难",
+  "opts": [
+   "4 cm",
+   "5 cm",
+   "6 cm",
+   "7 cm",
+   "8 cm"
+  ],
+  "ans": "C",
+  "exp": "甲颏距离 >6.5 cm 正常，<6 cm 提示插管困难。"
+ },
+ {
+  "num": 19,
+  "chapter": "气管插管",
+  "note": "ch4-s7",
+  "stem": "下列最适合行支气管内插管（肺隔离）的是",
+  "opts": [
+   "单纯胆囊切除术",
+   "支气管扩张大咯血行肺叶切除",
+   "甲状腺次全切除",
+   "剖宫产",
+   "膝关节置换"
+  ],
+  "ans": "B",
+  "exp": "大咯血/湿肺需肺隔离，防止血液流入健侧肺。"
+ },
+ {
+  "num": 20,
+  "chapter": "气管插管",
+  "note": "ch4-s3",
+  "stem": "小儿气管导管内径（不带套囊）的估算公式为",
+  "opts": [
+   "年龄/2 + 2",
+   "年龄/3 + 3",
+   "年龄/4 + 4",
+   "年龄/4 + 3.5",
+   "年龄/5 + 5"
+  ],
+  "ans": "C",
+  "exp": "不带套囊：ID = 年龄/4 + 4；带套囊：年龄/4 + 3.5。"
+ },
+ {
+  "num": 21,
+  "chapter": "全麻概念",
+  "note": "ch5-s1",
+  "stem": "全身麻醉状态不包括下列哪一项",
+  "opts": [
+   "意识消失",
+   "痛觉消失",
+   "反射抑制",
+   "一定程度的肌肉松弛",
+   "记忆功能保留"
+  ],
+  "ans": "E",
+  "exp": "全麻包括意识消失、镇痛、遗忘、反射抑制与肌松，记忆应被抑制而非保留。"
+ },
+ {
+  "num": 22,
+  "chapter": "全麻概念",
+  "note": "ch5-s2",
+  "stem": "静脉快速诱导最常用的药物组合是",
+  "opts": [
+   "镇静催眠药 + 阿片类镇痛药 + 肌松药",
+   "镇静催眠药 + 抗胆碱药",
+   "阿片类镇痛药 + 抗胆碱药",
+   "肌松药 + 抗胆碱药",
+   "吸入麻醉药 + 肌松药"
+  ],
+  "ans": "A",
+  "exp": "镇静/催眠 + 阿片类 + 肌松，是快速诱导的经典组合。"
+ },
+ {
+  "num": 23,
+  "chapter": "全麻概念",
+  "note": "ch5-s5",
+  "stem": "目前临床判断全身麻醉深度最常用的脑电监测指标是",
+  "opts": [
+   "动脉血压",
+   "心率变异性",
+   "脑电双频指数（BIS）",
+   "呼气末二氧化碳",
+   "体温"
+  ],
+  "ans": "C",
+  "exp": "BIS 40~60 为适宜麻醉深度，是最常用的脑电监测指标。"
+ },
+ {
+  "num": 24,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s3",
+  "stem": "肺泡最低有效浓度（MAC）的定义是",
+  "opts": [
+   "使 50% 病人意识消失的肺泡浓度",
+   "使 50% 病人对切皮刺激不发生体动反应的肺泡浓度",
+   "使 95% 病人对切皮无反应的肺泡浓度",
+   "血中麻醉药达到稳态的浓度",
+   "使 50% 病人呼吸抑制的浓度"
+  ],
+  "ans": "B",
+  "exp": "MAC：1 个大气压下，50% 病人对切皮无体动反应时的肺泡浓度。"
+ },
+ {
+  "num": 25,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s2",
+  "stem": "吸入麻醉药的血/气分配系数越小，说明",
+  "opts": [
+   "麻醉效能越强",
+   "血中溶解度越低，诱导与苏醒越快",
+   "对循环抑制越重",
+   "代谢率越高",
+   "越容易引起肝毒性"
+  ],
+  "ans": "B",
+  "exp": "血/气分配系数小 → 血中溶解度低 → 肺泡浓度上升快 → 诱导苏醒快；麻醉强度看 MAC。"
+ },
+ {
+  "num": 26,
+  "chapter": "肌松药",
+  "note": "ch8-s5",
+  "stem": "琥珀胆碱的绝对禁忌证是",
+  "opts": [
+   "大面积烧伤后 1 周",
+   "高血压",
+   "糖尿病",
+   "支气管哮喘",
+   "青光眼"
+  ],
+  "ans": "A",
+  "exp": "烧伤、截瘫、大面积软组织损伤、长期卧床者使用琥珀胆碱可致致命性高钾。"
+ },
+ {
+  "num": 27,
+  "chapter": "肌松药",
+  "note": "ch8-s3",
+  "stem": "非去极化肌松药的预给量一般为插管剂量的",
+  "opts": [
+   "1/2",
+   "1/3",
+   "1/5",
+   "1/10~1/6",
+   "1/20"
+  ],
+  "ans": "D",
+  "exp": "预给量为插管剂量的 1/10~1/6，可缩短起效 30~60 s。"
+ },
+ {
+  "num": 28,
+  "chapter": "肌松药",
+  "note": "ch8-s7",
+  "stem": "判断肌松药作用完全恢复，四个成串刺激（TOF）比值应达到",
+  "opts": [
+   "≥0.5",
+   "≥0.6",
+   "≥0.7",
+   "≥0.8",
+   "≥0.9"
+  ],
+  "ans": "E",
+  "exp": "TOF 比值 ≥0.9 为恢复标准；<0.7 为残余阻滞。"
+ },
+ {
+  "num": 29,
+  "chapter": "肌松药",
+  "note": "ch8-s6",
+  "stem": "用新斯的明拮抗非去极化肌松药残余作用时，必须合用",
+  "opts": [
+   "麻黄碱",
+   "阿托品",
+   "纳洛酮",
+   "氟马西尼",
+   "丹曲林"
+  ],
+  "ans": "B",
+  "exp": "新斯的明 0.04~0.07 mg/kg 必须合用阿托品 0.02 mg/kg，对抗心动过缓与分泌物增多。"
+ },
+ {
+  "num": 30,
+  "chapter": "肌松药",
+  "note": "ch8-s5",
+  "stem": "肝功能衰竭病人需行全麻手术，下列肌松药最合适的是",
+  "opts": [
+   "泮库溴铵",
+   "维库溴铵",
+   "罗库溴铵",
+   "阿曲库铵",
+   "筒箭毒碱"
+  ],
+  "ans": "D",
+  "exp": "阿曲库铵经 Hofmann 消除，不依赖肝肾功能，肝衰竭者首选。"
+ },
+ {
+  "num": 31,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s4",
+  "stem": "男，65 岁。3 个月前发生急性前壁心肌梗死，现病情稳定，拟行择期腹股沟疝修补术。最恰当的处理是",
+  "opts": [
+   "立即手术",
+   "推迟至心梗后 6 个月再评估手术",
+   "改为局部麻醉即可手术",
+   "术前停用所有心脏药物",
+   "术中不用监测"
+  ],
+  "ans": "B",
+  "exp": "心梗后 6 个月内择期手术风险高，应推迟并重新评估。"
+ },
+ {
+  "num": 32,
+  "chapter": "麻醉前评估",
+  "note": "ch2-s4",
+  "stem": "女，55 岁。拟行择期腹腔镜胆囊切除，术前访视血压 185/115 mmHg，无自觉症状。最恰当的处理是",
+  "opts": [
+   "按计划手术",
+   "延期手术，先控制血压并评估靶器官",
+   "术前给镇静药后手术",
+   "改为局麻",
+   "术中不必处理血压"
+  ],
+  "ans": "B",
+  "exp": "185/115 mmHg 属重度高血压，应延期、控制血压、评估靶器官损害。"
+ },
+ {
+  "num": 33,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s3",
+  "stem": "男，2 岁。拟行择期疝囊高位结扎术，术前禁食禁饮。按加速康复理念，术前禁饮清饮料至少",
+  "opts": [
+   "1 h",
+   "2 h",
+   "4 h",
+   "6 h",
+   "8 h"
+  ],
+  "ans": "B",
+  "exp": "清饮料 2 h；2 岁小儿同样适用，避免长时间禁饮致脱水、低血糖。"
+ },
+ {
+  "num": 34,
+  "chapter": "麻醉前准备与用药",
+  "note": "ch3-s6",
+  "stem": "男，45 岁。十二指肠溃疡病史，拟行急诊全麻手术，术前用药中使用 H₂ 受体拮抗剂的主要目的是",
+  "opts": [
+   "镇静",
+   "镇痛",
+   "减少胃液量、提高胃液 pH，预防误吸",
+   "抑制唾液分泌",
+   "预防术后恶心呕吐"
+  ],
+  "ans": "C",
+  "exp": "H₂ 受体拮抗剂提高胃液 pH、减少胃液量，降低误吸后肺损伤。"
+ },
+ {
+  "num": 35,
+  "chapter": "气管插管",
+  "note": "ch4-s4",
+  "stem": "男，30 岁。饱胃，拟行急诊阑尾切除术。全麻诱导最恰当的方法是",
+  "opts": [
+   "慢诱导，保留自主呼吸",
+   "快速顺序诱导 + 环状软骨压迫",
+   "吸入诱导",
+   "清醒插管后不诱导",
+   "直接面罩通气"
+  ],
+  "ans": "B",
+  "exp": "饱胃急诊：快速顺序诱导 + 环状软骨压迫（Sellick 手法），避免正压通气致胃胀气反流。"
+ },
+ {
+  "num": 36,
+  "chapter": "气管插管",
+  "note": "ch4-s9",
+  "stem": "女，40 岁。全麻诱导经口气管插管后，SpO₂ 由 99% 降至 92%，EtCO₂ 波形低平，听诊右肺呼吸音强、左肺明显减弱。最可能的原因是",
+  "opts": [
+   "麻醉过深",
+   "导管过深进入右主支气管",
+   "恶性高热",
+   "过敏反应",
+   "低血糖"
+  ],
+  "ans": "B",
+  "exp": "导管过深多进入右主支气管（右主支气管短、粗、与气管夹角小），致左肺通气不足、SpO₂ 下降；应退管后重新听诊、看 EtCO₂ 波形确认深度。"
+ },
+ {
+  "num": 37,
+  "chapter": "气管插管",
+  "note": "ch4-s9",
+  "stem": "男，6 岁。全麻拔管后立即出现吸气性喉鸣、三凹征，SpO₂ 降至 88%。最可能的诊断是",
+  "opts": [
+   "支气管痉挛",
+   "喉痉挛",
+   "肺水肿",
+   "气胸",
+   "肺栓塞"
+  ],
+  "ans": "B",
+  "exp": "拔管后立即出现吸气性喉鸣、三凹征，为喉痉挛；处理：纯氧正压通气，必要时小剂量琥珀胆碱。"
+ },
+ {
+  "num": 38,
+  "chapter": "气管插管",
+  "note": "ch4-s7",
+  "stem": "男，58 岁。支气管扩张症，反复大咯血，拟行右肺下叶切除术。麻醉首选",
+  "opts": [
+   "喉罩通气全麻",
+   "双腔支气管导管行肺隔离",
+   "面罩通气全麻",
+   "单纯硬膜外阻滞",
+   "局部浸润麻醉"
+  ],
+  "ans": "B",
+  "exp": "大咯血需确切肺隔离，双腔支气管导管是首选。"
+ },
+ {
+  "num": 39,
+  "chapter": "全麻概念",
+  "note": "ch5-s3",
+  "stem": "女，32 岁。剖宫产全麻，术中使用了肌松药但吸入麻醉药浓度偏低，术后病人能清晰回忆术中牵拉与对话。最可能的原因是",
+  "opts": [
+   "恶性高热",
+   "麻醉过浅致术中知晓",
+   "苏醒延迟",
+   "术后认知功能障碍",
+   "局麻药中毒"
+  ],
+  "ans": "B",
+  "exp": "肌松掩盖了浅麻醉，病人术中知晓；应监测麻醉深度、避免肌松下麻醉过浅。"
+ },
+ {
+  "num": 40,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s4",
+  "stem": "男，3 岁。需行全麻下唇裂修补，静脉穿刺困难、患儿极不合作。最合适的诱导方式是",
+  "opts": [
+   "静脉快速诱导",
+   "七氟烷吸入诱导",
+   "清醒插管",
+   "肌注氯胺酮后不行气道管理",
+   "单纯面罩给氧"
+  ],
+  "ans": "B",
+  "exp": "小儿不合作、静脉开放困难，七氟烷吸入诱导最合适（对气道刺激小）。"
+ },
+ {
+  "num": 41,
+  "chapter": "静脉麻醉",
+  "note": "ch7-s2",
+  "stem": "男，70 岁。感染性休克，需行急诊剖腹探查。诱导时最合适的静脉麻醉药是",
+  "opts": [
+   "丙泊酚",
+   "依托咪酯",
+   "硫喷妥钠",
+   "氯胺酮（大剂量）",
+   "咪达唑仑（大剂量）"
+  ],
+  "ans": "B",
+  "exp": "依托咪酯对循环影响最小，适合休克、心血管功能差者；注意其肾上腺皮质抑制作用。"
+ },
+ {
+  "num": 42,
+  "chapter": "肌松药",
+  "note": "ch8-s5",
+  "stem": "男，25 岁。全身大面积烧伤后 3 周，拟行切痂植皮术。全麻诱导时禁用的肌松药是",
+  "opts": [
+   "罗库溴铵",
+   "维库溴铵",
+   "顺阿曲库铵",
+   "琥珀胆碱",
+   "阿曲库铵"
+  ],
+  "ans": "D",
+  "exp": "烧伤后 24 h 至 1~2 年内，琥珀胆碱可致致命性高钾，禁用。"
+ },
+ {
+  "num": 43,
+  "chapter": "静脉麻醉",
+  "note": "ch7-s2",
+  "stem": "门诊无痛胃镜，要求起效快、苏醒迅速、抗呕吐，首选",
+  "opts": [
+   "丙泊酚",
+   "依托咪酯",
+   "氯胺酮",
+   "瑞芬太尼",
+   "右美托咪定"
+  ],
+  "ans": "A",
+  "exp": "丙泊酚起效快、苏醒迅速完全、有抗呕吐作用，是门诊短小操作首选。"
+ },
+ {
+  "num": 44,
+  "chapter": "静脉麻醉",
+  "note": "ch7-s2",
+  "stem": "高血压、颅内压增高病人禁用的静脉麻醉药是",
+  "opts": [
+   "丙泊酚",
+   "依托咪酯",
+   "氯胺酮",
+   "瑞芬太尼",
+   "右美托咪定"
+  ],
+  "ans": "C",
+  "exp": "氯胺酮升高血压、颅内压、眼压，高血压、颅内压增高、缺血性心脏病禁用。"
+ },
+ {
+  "num": 45,
+  "chapter": "静脉麻醉",
+  "note": "ch7-s2",
+  "stem": "超短效、经非特异性酯酶水解、不依赖肝肾功能的是",
+  "opts": [
+   "丙泊酚",
+   "依托咪酯",
+   "氯胺酮",
+   "瑞芬太尼",
+   "右美托咪定"
+  ],
+  "ans": "D",
+  "exp": "瑞芬太尼被非特异性酯酶水解，不依赖肝肾功能，停药后作用迅速消失。"
+ },
+ {
+  "num": 46,
+  "chapter": "静脉麻醉",
+  "note": "ch7-s2",
+  "stem": "脓毒症休克病人单次诱导可用，但反复使用会抑制肾上腺皮质功能的是",
+  "opts": [
+   "丙泊酚",
+   "依托咪酯",
+   "氯胺酮",
+   "瑞芬太尼",
+   "右美托咪定"
+  ],
+  "ans": "B",
+  "exp": "依托咪酯抑制肾上腺皮质功能，脓毒症/休克病人反复使用需谨慎，单次诱导可用。"
+ },
+ {
+  "num": 47,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s4",
+  "stem": "小儿吸入诱导首选",
+  "opts": [
+   "氧化亚氮",
+   "七氟烷",
+   "地氟烷",
+   "恩氟烷",
+   "氟烷"
+  ],
+  "ans": "B",
+  "exp": "七氟烷血/气分配系数低、对气道无刺激，是小儿吸入诱导首选。"
+ },
+ {
+  "num": 48,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s4",
+  "stem": "气胸、肠梗阻、中耳手术病人禁用",
+  "opts": [
+   "氧化亚氮",
+   "七氟烷",
+   "地氟烷",
+   "恩氟烷",
+   "氟烷"
+  ],
+  "ans": "A",
+  "exp": "氧化亚氮弥散入气腔使其膨胀，气胸、肠梗阻、中耳手术禁用。"
+ },
+ {
+  "num": 49,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s4",
+  "stem": "血气分配系数最低、苏醒最快，但刺激性最强的是",
+  "opts": [
+   "氧化亚氮",
+   "七氟烷",
+   "地氟烷",
+   "恩氟烷",
+   "氟烷"
+  ],
+  "ans": "C",
+  "exp": "地氟烷血/气分配系数 0.42，苏醒最快；刺激性最强，不用于吸入诱导。"
+ },
+ {
+  "num": 50,
+  "chapter": "吸入麻醉",
+  "note": "ch6-s4",
+  "stem": "可致肝毒性、增加心肌对儿茶酚胺敏感性的是",
+  "opts": [
+   "氧化亚氮",
+   "七氟烷",
+   "地氟烷",
+   "恩氟烷",
+   "氟烷"
+  ],
+  "ans": "E",
+  "exp": "氟烷可致氟烷性肝炎，并增加心肌对儿茶酚胺敏感性，忌与肾上腺素合用。"
+ }
+];
+const NOTES = [{"id":"intro","title":"〇、先搞清这套卷子怎么出","meta":"","sections":[{"id":"intro-s0","title":"导语","meta":"","blocks":[{"t":"q","x":"范围：绪论、麻醉前对病情的评估、麻醉前准备与麻醉前用药、气管和支气管内插管、全身麻醉的基本概念、吸入全身麻醉、静脉全身麻醉、肌肉松弛药的临床应用"},{"t":"q","x":"依据：郭曲练、姚尚龙主编《临床麻醉学》第4版 + 本校《临床麻醉学》教学大纲（2023修订）"},{"t":"q","x":"命题结构：掌握 60%~70%、熟悉 20%~30%、了解 <10%；50 道选择题，以 A1 型为主，穿插 A2 病例型与 B1 配伍型"},{"t":"p","x":"这 8 章是麻醉的“地基章”，出题风格很稳定，几乎不会考偏门机制，而是反复考四类东西："},{"t":"p","x":"1. **数字与分级**：ASA 分级、禁食时间、气管导管型号与深度、MAC、ED95、插管/维持剂量、TOF 恢复标准、BIS 范围。"},{"t":"p","x":"2. **首选与禁忌**：哪种情况选什么药、什么病禁用什么药（琥珀胆碱的高钾、氯胺酮的禁忌、阿托品的青光眼）。"},{"t":"p","x":"3. **并发症的识别与处理**：插管三类并发症、局麻药中毒（属第 9 章，本次不考）、恶性高热、术中知晓、苏醒延迟。"},{"t":"p","x":"4. **概念辨析**：复合麻醉/联合麻醉、MAC 与血/气分配系数、去极化与非去极化、诱导与维持、清醒插管与快速诱导。"},{"t":"p","x":"一句话策略：**把“掌握”条目背成条件反射，把数字做成一张表，把易混概念做成两列对比。** 下面每章末尾都给了“命题预测”，时间不够就按星级和预测点背。"}]}]},{"id":"ch1","title":"第一章 绪论","meta":"★☆☆（预计 1~2 题）","sections":[{"id":"ch1-s1","title":"一、麻醉学发展三阶段","meta":"了解，但爱考“标志性事件”","blocks":[{"t":"table","rows":[["阶段","时间","标志"],["古代","—","砭石、骨针止痛；《内经》针灸；华佗“麻沸散”"],["近代","19 世纪中叶","==1846 年 Morton 在麻省总医院公开演示乙醚麻醉==，现代麻醉学开端"],["现代","20 世纪 50 年代后","从“术中止痛”扩展为临床麻醉、ICU、急救复苏、疼痛诊疗"]]},{"t":"p","x":"补充时间点（选择题常拿来当干扰项）：1844 年 Wells 笑气拔牙；1847 年 Simpson 氯仿分娩镇痛；1884 年 Koller 可卡因表面麻醉；1898 年 Bier 脊麻；1942 年 Griffith 箭毒用于全麻。"}]},{"id":"ch1-s2","title":"二、麻醉学的任务与范围","meta":"掌握","blocks":[{"t":"p","x":"**四大任务**："},{"t":"p","x":"1. **临床麻醉**：消除手术疼痛与不适，为手术创造良好条件，保障围术期安全。"},{"t":"p","x":"2. **重症监测治疗（ICU）**：危重病人的监测、支持与治疗。"},{"t":"p","x":"3. **急救与复苏**：心跳呼吸骤停的心肺脑复苏及围术期抢救。"},{"t":"p","x":"4. **疼痛诊疗**：急慢性疼痛、癌痛、分娩镇痛、舒适化医疗。"},{"t":"p","x":"**学科定位**：麻醉学已从“术中镇痛技术”转变为**围术期医学**，麻醉医师是围术期病人安全的主要管理者之一。"}]},{"id":"ch1-s3","title":"三、麻醉亚学科","meta":"了解","blocks":[{"t":"p","x":"临床麻醉（心血管、胸科、神经外科、小儿、产科、老年等）、重症医学、疼痛诊疗、急救复苏、体外循环、麻醉药理与设备等。"},{"t":"q","x":"**命题预测**：①现代麻醉学开始的标志（1846 乙醚）；②麻醉学四大任务；③“围术期医学”定位。都是送分题，别丢。"}]}]},{"id":"ch2","title":"第二章 麻醉前对病情的评估","meta":"★★★（预计 7~9 题）","sections":[{"id":"ch2-s0","title":"导语","meta":"","blocks":[{"t":"p","x":"这一章是全卷的“分值大户”，掌握点只有两个：**ASA 分级**和**呼吸、心血管系统的术前评估**。"}]},{"id":"ch2-s1","title":"一、术前访视与评估的目的","meta":"熟悉，常考多选式单选","blocks":[{"t":"p","x":"1. 获取病史、查体、实验室与特殊检查中有价值的信息；"},{"t":"p","x":"2. 术前教育与沟通，减轻焦虑恐惧，取得知情同意与配合；"},{"t":"p","x":"3. 就围术期风险与管理方案与外科医师达成共识；"},{"t":"p","x":"4. 优化术前准备，把风险降到最低。"},{"t":"q","x":"记忆：**问病史、做沟通、定方案、降风险**。"}]},{"id":"ch2-s2","title":"二、ASA 分级","meta":"掌握，必考 1~2 题","blocks":[{"t":"p","x":"美国麻醉医师协会（ASA）按病人**全身健康状态**分级："},{"t":"table","rows":[["分级","定义","举例"],["I","健康，无系统性疾病","体健、无吸烟饮酒嗜好"],["II","轻度系统性疾病，无功能受限","控制良好的高血压、糖尿病、轻度贫血、吸烟"],["III","重度系统性疾病，功能受限","控制不佳的糖尿病、COPD、心梗史、肥胖"],["IV","持续威胁生命的重度疾病","心衰、不稳定心绞痛、肝肾功能衰竭"],["V","濒死，不手术不能存活","主动脉破裂、严重多发伤"],["VI","脑死亡，拟行器官捐献","—"]]},{"t":"p","x":"**急诊手术加“E”**：如 ASA ⅢE。"},{"t":"p","x":"**临床意义**：Ⅰ~Ⅱ级耐受良好；Ⅲ级有一定危险，需充分准备；Ⅳ级危险性极大；Ⅴ级不宜择期手术。"},{"t":"q","x":"**易错**：ASA 分级看的是“全身健康状况”，不是手术大小；同一个病人做不同手术，ASA 级别不变。加 E 只表示急诊，不改变分级数字。"}]},{"id":"ch2-s3","title":"三、呼吸系统评估","meta":"掌握","blocks":[{"t":"p","x":"**术后肺部并发症的高危因素**："},{"t":"li","x":"病人因素：吸烟、肥胖、年龄 >70 岁、COPD、哮喘、阻塞性睡眠呼吸暂停（OSA）、近期呼吸道感染、营养不良；"},{"t":"li","x":"手术因素：**上腹部与胸部手术**、手术时间长、需要长时间机械通气。"},{"t":"p","x":"**术前肺功能判断的常用指标**："},{"t":"table","rows":[["指标","正常/安全","提示风险"],["屏气试验","30 s","<20 s 提示心肺储备差"],["血气","PaO₂ >80 mmHg，PaCO₂ 35~45","PaO₂ <60、PaCO₂ >50 风险大"],["FEV₁","2 L 或 >50% 预计值","<50% 预计值、<0.8 L 风险高"],["FEV₁/FVC","70%","<70% 提示阻塞性通气障碍"],["最大自主通气量（MVV）","50% 预计值","<50% 预计值风险高"]]},{"t":"p","x":"**术前优化**：戒烟 ≥2 周（最好 4~8 周）、控制呼吸道感染、支气管扩张剂与祛痰、呼吸功能锻炼、治疗哮喘。"}]},{"id":"ch2-s4","title":"四、心血管系统评估","meta":"掌握","blocks":[{"t":"p","x":"**心功能分级（NYHA）**：Ⅰ级日常活动不受限；Ⅱ级一般活动轻度受限；Ⅲ级低于一般活动即受限；Ⅳ级静息亦有症状。"},{"t":"p","x":"**代谢当量（METs）**：1 MET ≈ 静息耗氧量 3.5 ml/(kg·min)。"},{"t":"li","x":"7 METs（能爬 2 层楼、跑步）——储备好；"},{"t":"li","x":"4~7 METs（能爬 1 层楼、做家务）——中等；"},{"t":"li","x":"**<4 METs（不能平卧、穿衣即喘）——风险高**。"},{"t":"p","x":"**冠心病的围术期风险**："},{"t":"li","x":"==择期手术一般应推迟至心梗后 6 个月==（现代指南可缩短至 60 天，但教材口径按 6 个月记）；"},{"t":"li","x":"不稳定心绞痛、近期心梗、失代偿心衰、严重心律失常为择期手术禁忌或需先处理；"},{"t":"li","x":"术前继续使用 β 受体阻滞剂、他汀；阿司匹林视出血风险决定是否停用。"},{"t":"p","x":"**高血压**："},{"t":"li","x":"轻中度（<180/110 mmHg）一般可手术，但需控制平稳；"},{"t":"li","x":"==≥180/110 mmHg 应延期手术，先控制血压==；"},{"t":"li","x":"注意靶器官损害（心、脑、肾、眼底）。"},{"t":"p","x":"**心律失常**：房颤需控制心室率与抗凝评估；频发室早、二度Ⅱ型以上房室传导阻滞、病态窦房结综合征需警惕，必要时术前安装起搏器。"}]},{"id":"ch2-s5","title":"五、其他系统评估","meta":"熟悉，抓“一句话”","blocks":[{"t":"table","rows":[["系统","关键点"],["肝","Child-Pugh 分级（A/B/C）；凝血酶原时间、白蛋白、胆红素；肝功能 C 级手术风险极高"],["肾","肌酐、尿素氮、eGFR、尿量；透析病人术前应透析、纠正高钾"],["内分泌","糖尿病控制血糖、警惕低血糖与酮症；甲亢控制心率与基础代谢率；肾上腺功能不全者补充激素"],["中枢神经","意识、颅内压、癫痫史、抗癫痫药是否停用"],["胃肠道","**饱胃、肠梗阻、胃排空延迟是误吸高危**；术前需禁食、必要时胃肠减压"],["水电解质酸碱","低钾、低钠、酸中毒增加心律失常与肌松药作用"],["血液","贫血（Hb）、血小板、凝血功能；血小板 <50×10⁹/L 一般禁忌椎管内穿刺"]]}]},{"id":"ch2-s6","title":"六、麻醉与手术的风险因素","meta":"了解","blocks":[{"t":"p","x":"三个方面：**病人因素**（病情严重程度、年龄、合并症）、**手术因素**（部位、创伤大小、时间、失血、急诊）、**麻醉因素**（方法选择、技术条件、人员经验）。"}]},{"id":"ch2-s7","title":"七、麻醉前治疗用药的评估","meta":"了解，但常考“停不停”","blocks":[{"t":"table","rows":[["药物","处理原则"],["抗高血压药","一般用到术晨；**利血平**宜术前 1~2 周停用；ACEI/ARB 有争议，多数主张手术当日停用"],["β 受体阻滞剂","**继续使用**，突然停药可致反跳性心动过速、心肌缺血"],["单胺氧化酶抑制药（MAOI）","**术前 2~3 周停用**，避免与哌替啶、升压药发生高血压危象"],["三环类抗抑郁药","一般不停，但注意与麻醉药的循环协同作用"],["抗血小板药","阿司匹林择期手术前停 5~7 天；氯吡格雷停 5~7 天（视血栓风险）"],["抗凝药","华法林术前停 5 天左右，INR 降至 1.5 以下；肝素、低分子肝素按半衰期停用"],["降糖药","手术当日停口服降糖药与长效胰岛素，改用短效胰岛素调控"]]},{"t":"q","x":"**命题预测**：ASA 分级判断（给病例选级别）、加 E 的含义、METs 与心功能、心梗后择期手术时间、高血压延期界限、屏气试验、必停药物（MAOI、利血平）。这一章至少 7 题，别只背 ASA。"}]}]},{"id":"ch3","title":"第三章 麻醉前准备与麻醉前用药","meta":"★★★（预计 6~8 题）","sections":[{"id":"ch3-s1","title":"一、麻醉前准备的目的与任务","meta":"了解","blocks":[{"t":"p","x":"使病人在**体格与精神**两方面都处于最佳状态，增强对麻醉手术的耐受，减少并发症，保障安全。任务包括：纠正生理紊乱、治疗合并症、禁食禁饮、心理准备、麻醉选择、设备药品检查、入室复核。"}]},{"id":"ch3-s2","title":"二、体格方面的准备","meta":"熟悉","blocks":[{"t":"p","x":"1. **纠正水、电解质与酸碱失衡**；"},{"t":"p","x":"2. 纠正贫血、低蛋白血症，改善营养；"},{"t":"p","x":"3. 控制感染、治疗心衰与心律失常；"},{"t":"p","x":"4. **戒烟 ≥2 周**，控制呼吸道感染；"},{"t":"p","x":"5. **禁食禁饮**（防误吸）；"},{"t":"p","x":"6. 胃肠道准备（胃肠减压、灌肠）；"},{"t":"p","x":"7. 备血、药物过敏试验、取下义齿与饰品。"}]},{"id":"ch3-s3","title":"三、禁食禁饮","meta":"掌握，必考数字","blocks":[{"t":"table","rows":[["摄入物","最短禁食时间（ASA 2017）"],["清饮料（水、无渣果汁、茶）","==2 h=="],["母乳","==4 h=="],["配方奶、牛奶、固体食物（轻食）","==6 h=="],["油炸、高脂、肉类（难消化）","==8 h=="]]},{"t":"li","x":"教材传统口径：成人择期手术**禁食 8~12 h、禁饮 4 h**；小儿禁奶 4~6 h、禁水 2~3 h。"},{"t":"li","x":"急诊饱胃：视为“饱胃”处理，快速顺序诱导 + 环状软骨压迫。"},{"t":"li","x":"清饮料 2 h 的现代理念是**缩短禁饮、减少脱水与低血糖**，不是“随便喝”。"}]},{"id":"ch3-s4","title":"四、精神方面的准备","meta":"熟悉","blocks":[{"t":"p","x":"术前访视沟通，解释麻醉过程，减轻焦虑恐惧；过度紧张者术前晚给镇静催眠药；小儿可允许家长陪同、术前口服咪达唑仑。"}]},{"id":"ch3-s5","title":"五、麻醉选择的原则","meta":"掌握","blocks":[{"t":"p","x":"综合三方面，在**保证安全**的前提下选对病人最有利的方法："},{"t":"p","x":"1. **病人情况**：年龄、病情严重程度、心肺功能、合作程度、意愿；"},{"t":"p","x":"2. **手术方面**：部位、大小、深浅、时间长短、体位、是否需要肌松与单肺通气；"},{"t":"p","x":"3. **麻醉方面**：麻醉者的技术经验、设备条件、药品供应。"},{"t":"q","x":"原则：**安全第一、满足手术、个体化、能简不繁**。能用部位麻醉完成且对病人有利的，不必全麻；反之不能为省事而勉强局麻。"}]},{"id":"ch3-s6","title":"六、麻醉前用药","meta":"掌握，重点","blocks":[{"t":"p","x":"**目的（4 条，常考）**："},{"t":"p","x":"1. **镇静、抗焦虑、消除恐惧，产生遗忘**；"},{"t":"p","x":"2. **镇痛、提高痛阈**，增强麻醉效果，减少全麻药用量；"},{"t":"p","x":"3. **抑制腺体分泌**（唾液、呼吸道分泌物），保持气道通畅；"},{"t":"p","x":"4. **抑制不良神经反射**（迷走反射、交感过度兴奋），维持循环稳定。"},{"t":"p","x":"**常用药物**："},{"t":"table","rows":[["类别","代表药","剂量（成人）","作用与注意"],["苯二氮䓬类","地西泮","0.1~0.2 mg/kg 口服","抗焦虑、遗忘、抗惊厥；作用较长"],["苯二氮䓬类","咪达唑仑","0.05~0.1 mg/kg 肌注","起效快、顺行性遗忘，最常用"],["巴比妥类","苯巴比妥钠","0.1~0.2 g 肌注","镇静催眠，已少用"],["阿片类","吗啡","0.1 mg/kg 肌注","镇痛、镇静；抑制呼吸、致恶心呕吐、胆道痉挛"],["阿片类","哌替啶","1 mg/kg 肌注","镇痛，兼有阿托品样作用"],["抗胆碱药","阿托品","0.5 mg 肌注","抑制腺体分泌、防迷走反射；**心动过速、甲亢、高热、青光眼慎用/禁用**"],["抗胆碱药","东莨菪碱","0.3 mg 肌注","镇静、遗忘、抑制分泌；**甲亢、高热、心动过速者首选**"],["抗胆碱药","格隆溴铵","0.2~0.4 mg","抗分泌，不易透过血脑屏障，无中枢兴奋"],["H₂ 受体拮抗药","西咪替丁、雷尼替丁","—","提高胃液 pH、减少胃液量，防误吸"],["抗呕吐药","昂丹司琼等","—","高危病人预防 PONV"]]},{"t":"p","x":"**用药基本原则**："},{"t":"li","x":"根据**病情、麻醉方法、手术种类**个体化；"},{"t":"li","x":"老人、小儿、体弱、危重者**减量**；"},{"t":"li","x":"全麻侧重镇静镇痛+抗胆碱；椎管内麻醉侧重镇静；"},{"t":"li","x":"心动过速、甲亢、高热、青光眼**不用阿托品**，改用东莨菪碱或格隆溴铵；"},{"t":"li","x":"产妇、颅内压增高、呼吸功能不全者慎用阿片类。"},{"t":"q","x":"**易错**：阿托品与东莨菪碱的选择是高频考点——**东莨菪碱有中枢镇静与遗忘作用，且对心率影响小**；阿托品升心率明显，故甲亢、心动过速、高热选东莨菪碱。"}]},{"id":"ch3-s7","title":"七、麻醉设备的准备与检查","meta":"了解","blocks":[{"t":"li","x":"**气源**：氧气（绿）、氧化亚氮（蓝）、压缩空气（黄黑）；备吸引装置；"},{"t":"li","x":"**麻醉机**：回路气密性、呼吸机、流量计、挥发罐、钠石灰；"},{"t":"li","x":"**插管用具**：喉镜、导管、管芯、牙垫、吸引管、面罩、简易呼吸器；"},{"t":"li","x":"**监测仪器**：ECG、SpO₂、NIBP、EtCO₂、体温；"},{"t":"li","x":"**药品**：急救药、肌松拮抗药、血管活性药。"}]},{"id":"ch3-s8","title":"八、病人入手术室后的复核","meta":"了解，考“三查七对”","blocks":[{"t":"p","x":"核对**姓名、性别、年龄、住院号、诊断、手术部位与方式、禁食、术前用药、过敏史、义齿与饰品**；检查静脉通路、备血、知情同意；与手术医师、护士三方核查。"},{"t":"q","x":"**命题预测**：禁食时间表（清饮料 2 h）、麻醉前用药目的 4 条、阿托品 vs 东莨菪碱、麻醉选择三原则、咪达唑仑剂量与“顺行性遗忘”。至少 5~6 题。"}]}]},{"id":"ch4","title":"第四章 气管和支气管内插管","meta":"★★★★（预计 9~11 题）","sections":[{"id":"ch4-s0","title":"导语","meta":"","blocks":[{"t":"p","x":"全卷第二大分值区。掌握点是**适应证、拔管指征、三类并发症**；难点是**困难气道**，但选择题通常只考“识别指标”和“处理原则”。"}]},{"id":"ch4-s1","title":"一、气管内插管的适应证","meta":"掌握","blocks":[{"t":"p","x":"1. **全身麻醉**：需要控制呼吸、防止误吸、保证气道通畅者，尤其是开胸、颅脑、心血管、俯卧位、腹腔镜等手术；"},{"t":"p","x":"2. **呼吸功能衰竭**：需长时间机械通气；"},{"t":"p","x":"3. **心肺复苏**：保证有效通气；"},{"t":"p","x":"4. **气道保护**：饱胃、肠梗阻、上消化道出血、昏迷、气道梗阻风险者。"},{"t":"p","x":"**相对禁忌**：急性喉炎、喉水肿、严重呼吸道感染、主动脉瘤压迫气管（插管可致破裂）、严重凝血障碍（经鼻插管尤甚）。"}]},{"id":"ch4-s2","title":"二、插管前评估与困难气道识别","meta":"熟悉，考指标","blocks":[{"t":"table","rows":[["评估项目","正常","困难提示"],["张口度","≥3 指（约 4~5 cm）","<3 cm 或 <2 指"],["甲颏距离","6.5 cm","<6 cm"],["Mallampati 分级（坐位、伸舌）","Ⅰ~Ⅱ级","==Ⅲ~Ⅳ级=="],["颈部活动度","后仰 >35°","后仰受限（颈椎病、强直性脊柱炎）"],["下颌前伸","能前伸","不能前伸（小下颌）"],["牙齿","完整","松动、义齿、突牙、张口受限"]]},{"t":"li","x":"**Mallampati**：Ⅰ级见软腭、咽腭弓、悬雍垂；Ⅱ级见软腭、咽腭弓，悬雍垂被舌根遮盖；Ⅲ级仅见软腭；Ⅳ级软腭也看不见。"},{"t":"li","x":"**困难气道定义**：经过正规训练的麻醉医师发生**面罩通气困难**和/或**气管插管困难**。"},{"t":"li","x":"**处理原则**：预充氧 → 首选喉镜暴露 → 失败则声门上气道（喉罩）→ 纤支镜/视频喉镜 → 最终**环甲膜穿刺/切开**。核心：**病人不会死于插管失败，只会死于缺氧**，任何时候保留后备方案。"}]},{"id":"ch4-s3","title":"三、插管用具与准备","meta":"熟悉","blocks":[{"t":"li","x":"**喉镜**：Macintosh 弯镜片（成人常用）、Miller 直镜片（小儿、会厌长）；"},{"t":"li","x":"**气管导管**：成人男性 ==ID 7.5~8.5==，女性 ==ID 7.0~7.5==；小儿（不带套囊）==ID = 年龄/4 + 4==，（带套囊）ID = 年龄/4 + 3.5；"},{"t":"li","x":"**插管深度**：成人男性约 ==23 cm==、女性约 ==21 cm==（门齿）；小儿 ==深度(cm) = 年龄/2 + 12==；"},{"t":"li","x":"管芯、牙垫、吸引器、面罩、简易呼吸器、喷雾表面麻醉药、备用小半号导管。"}]},{"id":"ch4-s4","title":"四、插管前麻醉","meta":"熟悉","blocks":[{"t":"li","x":"**全麻诱导**：静脉快速诱导（镇痛药 + 丙泊酚 + 肌松药），最常用；"},{"t":"li","x":"**清醒插管**：表面麻醉（口咽、喉、气管）+ 适度镇静，用于困难气道、饱胃、颈椎不稳；"},{"t":"li","x":"**吸入诱导**：小儿、不合作者。"}]},{"id":"ch4-s5","title":"五、经口明视插管法","meta":"熟悉步骤","blocks":[{"t":"p","x":"头后仰、肩下垫薄枕使口、咽、喉三轴线接近一条直线 → 左手持喉镜从右口角置入，镜片沿舌面推进至会厌谷 → **上提喉镜（不能以门齿为支点撬）** 暴露声门 → 右手持导管沿镜片右侧送入，见套囊过声门 → 套囊充气 → 接呼吸机，**听诊双肺、观察胸廓、EtCO₂ 波形确认位置** → 固定、放牙垫。"}]},{"id":"ch4-s6","title":"六、经鼻插管","meta":"熟悉","blocks":[{"t":"p","x":"适用于**张口困难、口腔颌面手术、需长期留管**者。分盲探法与纤支镜引导法；经鼻插管易致鼻出血，凝血障碍者慎用。"}]},{"id":"ch4-s7","title":"七、支气管内插管","meta":"熟悉，考适应证","blocks":[{"t":"p","x":"**目的**：实现**肺隔离**，使健侧肺与患侧肺分别通气。"},{"t":"p","x":"**适应证**："},{"t":"p","x":"1. **湿肺**：肺脓肿、支气管扩张、大咯血——防止患侧血液/脓液流入健肺；"},{"t":"p","x":"2. **支气管胸膜瘘**；"},{"t":"p","x":"3. **单侧肺囊肿、肺大疱**；"},{"t":"p","x":"4. **食管手术、胸主动脉瘤手术**；"},{"t":"p","x":"5. 需要**单肺通气**的胸科手术。"},{"t":"p","x":"**常用导管**：**双腔支气管导管（DLT，左/右型）**最常用；单侧支气管堵塞导管、单侧支气管插管为备选。"},{"t":"p","x":"**优缺点**：肺隔离确切、便于手术暴露；导管粗、对位要求高、易移位，需纤支镜定位。"}]},{"id":"ch4-s8","title":"八、拔管指征","meta":"掌握，必考","blocks":[{"t":"p","x":"1. **意识清醒**，能按指令动作；"},{"t":"p","x":"2. **自主呼吸恢复**：潮气量 >6~8 ml/kg，呼吸频率 12~20 次/分，SpO₂ 吸空气下 >95%；"},{"t":"p","x":"3. **咳嗽、吞咽反射活跃**，能抬头 >5 s、握力恢复；"},{"t":"p","x":"4. **血流动力学稳定**；"},{"t":"p","x":"5. **无残余肌松**（TOF 比值 ≥0.9）；"},{"t":"p","x":"6. 无活动性出血、无胃内容物反流风险。"},{"t":"p","x":"**拔管方法**：清醒拔管（最安全，常用）、深麻醉拔管（用于哮喘、心血管病人，需保证气道）、交换导管拔管。"}]},{"id":"ch4-s9","title":"九、气管、支气管内插管的并发症","meta":"掌握，考分类","blocks":[{"t":"table","rows":[["时期","常见并发症"],["**即时**","牙齿/口唇/咽喉损伤、声带损伤、**高血压与心动过速**、心律失常、**导管误入食管**、**误入一侧支气管**、反流误吸、缺氧"],["**留置期间**","导管扭曲/堵塞、导管移位、套囊漏气或疝、**气道黏膜缺血损伤**、肺部感染、呛咳致颅内压/眼压升高、气管食管瘘（长期）"],["**拔管及拔管后**","**喉痉挛**、支气管痉挛、误吸、**喉水肿（小儿多见）**、声带麻痹、咽喉痛、声音嘶哑、**负压性肺水肿**、术后低氧"]]},{"t":"p","x":"**防治要点**：插管前充分评估与预充氧；动作轻柔、避免以门齿为支点；套囊压力 <25~30 cmH₂O；拔管前充分吸引、深麻醉或清醒拔管按情况选择；喉水肿可用激素、雾化肾上腺素；备好再插管用具。"}]},{"id":"ch4-s10","title":"十、非气管导管性通气道","meta":"了解","blocks":[{"t":"li","x":"**面罩通气**：短小手术、诱导期；"},{"t":"li","x":"**口咽/鼻咽通气道**：解除舌后坠；"},{"t":"li","x":"**喉罩（LMA）**：声门上气道，适用于短小手术、困难气道救援；**禁忌**饱胃、气道梗阻、长时间手术、张口受限；"},{"t":"li","x":"**食管-气管联合导管**：紧急气道备用。"},{"t":"q","x":"**命题预测**：插管适应证、拔管指征（数字）、三类并发症归类、困难气道评估指标（甲颏距离 6.5 cm、Mallampati）、导管型号公式、支气管内插管适应证（湿肺）。这章 9~10 题，必须拿满。"}]}]},{"id":"ch5","title":"第五章 全身麻醉的基本概念","meta":"★★☆（预计 4~5 题）","sections":[{"id":"ch5-s1","title":"一、全身麻醉的概念","meta":"掌握","blocks":[{"t":"p","x":"全身麻醉是麻醉药经**呼吸道吸入、静脉或肌内注射**进入体内，产生**中枢神经系统抑制**，使病人**意识消失、痛觉消失、反射抑制、一定程度的肌肉松弛**，且这种抑制**完全可逆**的状态。"},{"t":"p","x":"四个要素：**意识消失、镇痛、遗忘、肌松（反射抑制）**。全麻药本身不镇痛（氯胺酮除外），故需复合镇痛药。"}]},{"id":"ch5-s2","title":"二、全麻诱导","meta":"掌握","blocks":[{"t":"p","x":"**概念**：病人从**清醒状态**转为**可进行手术操作的麻醉状态**的过程。"},{"t":"p","x":"**注意事项**："},{"t":"p","x":"1. 预充氧（去氮给氧 3~5 min），提高氧储备；"},{"t":"p","x":"2. 保持气道通畅，备好插管用具、吸引器、急救药；"},{"t":"p","x":"3. 给药速度与剂量个体化，避免血压剧烈波动；"},{"t":"p","x":"4. 饱胃者快速顺序诱导 + 环状软骨压迫；"},{"t":"p","x":"5. 监测 ECG、SpO₂、血压。"},{"t":"p","x":"**常用诱导方法**："},{"t":"table","rows":[["方法","适用","要点"],["**静脉快速诱导**","最常用","镇静/催眠药 + 阿片类 + 肌松药，30~60 s 后插管"],["**吸入麻醉诱导**","小儿、不合作、静脉开放困难","七氟烷（对气道刺激小），逐渐加深"],["**保持自主呼吸的诱导（慢诱导）**","气道不畅、预计插管困难","保留自主呼吸，表面麻醉后插管"],["**清醒插管后再诱导**","困难气道、饱胃","先表面麻醉插管，确认位置后再加深麻醉"]]}]},{"id":"ch5-s3","title":"三、全麻维持","meta":"熟悉","blocks":[{"t":"p","x":"**概念**：从插管完成到手术结束、准备拔管的过程。"},{"t":"p","x":"**注意事项**："},{"t":"p","x":"1. 与诱导**密切衔接**，避免麻醉过浅；"},{"t":"p","x":"2. 关注手术进程与刺激强度，及时调整；"},{"t":"p","x":"3. 保持气道通畅与足够通气（监测 EtCO₂、气道压）；"},{"t":"p","x":"4. 合理使用肌松药，避免残余；"},{"t":"p","x":"5. 及时处理术中突发情况（低血压、过敏、气栓）；"},{"t":"p","x":"6. **避免术中知晓**（尤其肌松下的浅麻醉），也避免过深致苏醒延迟。"}]},{"id":"ch5-s4","title":"四、全麻苏醒","meta":"熟悉","blocks":[{"t":"p","x":"手术结束停用麻醉药，病人意识、通气、保护性反射逐渐恢复。需**评估拔管风险、掌握拔管指征**，防止苏醒期躁动、低氧、误吸、高血压。"}]},{"id":"ch5-s5","title":"五、全麻深度的判断","meta":"了解，考“现代指标”","blocks":[{"t":"li","x":"**传统乙醚分期**（已少用）：镇痛期、兴奋期、**手术麻醉期（分 4 级）**、延髓麻痹期。"},{"t":"li","x":"**现代指标**：临床体征（呼吸、循环、眼征、体动、出汗）+ 监测（**BIS 40~60** 为适宜麻醉深度、熵指数、Narcotrend、听觉诱发电位）。"},{"t":"li","x":"**术中知晓**：全麻过浅致病人术后能回忆术中事件，危害大，需保证足够麻醉深度、合理使用肌松、必要时用苯二氮䓬类。"},{"t":"q","x":"**命题预测**：全麻概念四要素、诱导概念与“静脉快速诱导”组合、BIS 范围、清醒插管适应证、术中知晓的原因。"}]}]},{"id":"ch6","title":"第六章 吸入全身麻醉","meta":"★★★（预计 6~8 题）","sections":[{"id":"ch6-s1","title":"一、吸入麻醉的概念","meta":"掌握","blocks":[{"t":"p","x":"麻醉药经**呼吸道吸入**，在肺泡内与血液间形成分压差，进入血液循环并到达脑组织，产生全麻作用。麻醉深度与**肺泡内麻醉药浓度（FAC）**密切相关。"}]},{"id":"ch6-s2","title":"二、影响肺泡浓度的因素","meta":"熟悉，理解即可","blocks":[{"t":"p","x":"1. **通气量**：分钟通气量越大，肺泡浓度上升越快；"},{"t":"p","x":"2. **浓度效应**：吸入浓度越高，肺泡浓度上升越快（“第二气体效应”指高浓度 N₂O 加速同用吸入药摄取）；"},{"t":"p","x":"3. **心排血量**：心排量越大，血液带走药物越多，肺泡浓度上升越慢；"},{"t":"p","x":"4. **血/气分配系数**：**越小，血中溶解度越低，肺泡浓度上升越快，诱导与苏醒越快**；"},{"t":"p","x":"5. **组织摄取**：脑/血分配系数、油/气分配系数决定麻醉强度。"}]},{"id":"ch6-s3","title":"三、MAC","meta":"掌握，必考概念","blocks":[{"t":"p","x":"**最低肺泡有效浓度（MAC）**：在一个大气压下，**50% 病人对切皮刺激不发生体动反应**时的肺泡内麻醉药浓度（体积百分比）。"},{"t":"li","x":"**MAC 越小，麻醉效能越强**；"},{"t":"li","x":"MAC 具**相加作用**（0.5 MAC A + 0.5 MAC B ≈ 1 MAC）；"},{"t":"li","x":"影响因素：**年龄增大 MAC 降低**、体温降低 MAC 降低、妊娠降低、饮酒者升高、阿片类与镇静药降低 MAC。"}]},{"id":"ch6-s4","title":"四、常用吸入麻醉药的评价","meta":"掌握，考对比","blocks":[{"t":"table","rows":[["药物","MAC（%）","血/气","特点与注意"],["**氧化亚氮（N₂O）**","==105==","0.47","麻醉效能弱，需复合；**镇痛作用较好**；可致**缺氧（弥散性缺氧）**、**气腔膨胀**（肠梗阻、气胸、中耳手术禁用）、**骨髓抑制**（长期）"],["**氟烷**","0.75","2.3","效能强、无刺激性；**肝毒性**（氟烷性肝炎）、抑制循环、**增加心肌对儿茶酚胺敏感性**（禁与肾上腺素合用）"],["**恩氟烷**","1.68","1.9","肌松作用好；**高浓度可致癫痫样脑电**，癫痫、颅内压高者慎用"],["**异氟烷**","1.15","1.4","肌松好、循环抑制较轻；有**刺激性气味**，可致呛咳、喉痉挛；**冠脉窃血**争议"],["**七氟烷**","1.71","0.65","**血气分配系数低，诱导苏醒快**；**对气道无刺激，小儿吸入诱导首选**；与钠石灰反应生成**化合物 A**（肾毒性，低流量慎用）；可致**恶性高热**"],["**地氟烷**","6.0","0.42","**苏醒最快**；**刺激性最强**，不用于吸入诱导；需专用挥发罐；**降解产生 CO**"]]},{"t":"p","x":"**临床评价的维度**：麻醉强度（MAC）、可控性（血/气分配系数）、对循环呼吸的抑制、肌松作用、对肝肾的影响、代谢率、燃烧爆炸性、不良反应。"}]},{"id":"ch6-s5","title":"五、吸入麻醉装置与方法","meta":"熟悉","blocks":[{"t":"li","x":"装置：麻醉机、挥发罐、螺纹管、**CO₂ 吸收罐（钠石灰）**、储气囊、废气排放系统；"},{"t":"li","x":"方法：**开放法、半开放法、半紧闭法、紧闭法**（循环回路）；"},{"t":"li","x":"低流量麻醉：节省麻醉药与气体、减少污染，但需注意化合物 A 与 CO 蓄积。"}]},{"id":"ch6-s6","title":"六、吸入麻醉期间的观察与管理","meta":"掌握","blocks":[{"t":"p","x":"1. **麻醉前准备**：设备检查、病人评估、禁食；"},{"t":"p","x":"2. **麻醉深度监测**：临床体征 + BIS；"},{"t":"p","x":"3. **保持气道通畅**：舌后坠、分泌物、反流误吸、喉痉挛、支气管痉挛；"},{"t":"p","x":"4. **呼吸管理**：通气量、EtCO₂、SpO₂、气道压；"},{"t":"p","x":"5. **循环管理**：血压、心率、心律、尿量；"},{"t":"p","x":"6. **体温与内环境**：保温、监测血气与电解质；"},{"t":"p","x":"7. **预防恶性高热**：避免触发药，备丹曲林。"},{"t":"q","x":"**命题预测**：MAC 定义（50% 病人切皮无体动）、MAC 与强度关系、血/气分配系数与诱导苏醒、七氟烷小儿诱导、N₂O 禁忌（气胸/肠梗阻）、氟烷肝毒性、地氟烷刺激性、恩氟烷癫痫样脑电、恶性高热触发药。"}]}]},{"id":"ch7","title":"第七章 静脉全身麻醉","meta":"★★★（预计 7~9 题）","sections":[{"id":"ch7-s1","title":"一、静脉麻醉的特点","meta":"了解","blocks":[{"t":"p","x":"**优点**：诱导迅速、病人舒适、无呼吸道刺激、不燃烧爆炸、无环境污染、可用于门诊。"},{"t":"p","x":"**缺点**：**镇痛作用弱、肌松差**；给药过量后**难以迅速排出**，可控性不如吸入；注射痛；个体差异大。"},{"t":"p","x":"**分类**：单一静脉麻醉、复合静脉麻醉（临床主流）、**全凭静脉麻醉（TIVA）**、**靶控输注（TCI）**。"}]},{"id":"ch7-s2","title":"二、常用静脉麻醉药","meta":"掌握，核心表","blocks":[{"t":"table","rows":[["药物","诱导量","主要特点","注意/禁忌"],["**丙泊酚**","==1.5~2.5 mg/kg==","起效快（约 30 s）、**苏醒迅速完全**、**抗呕吐**、降低颅内压与眼内压；维持可用 TCI（血浆靶浓度 3~4 μg/ml）","**循环抑制明显**（低血压）、**呼吸抑制**、**注射痛**；禁用于对大豆/鸡蛋过敏、休克、严重心衰"],["**依托咪酯**","==0.2~0.3 mg/kg==","**对循环影响最小**，适用于**心血管功能差、休克、老年**病人；降低颅内压","**抑制肾上腺皮质功能**（脓毒症、休克慎用/单次可用）、**肌阵挛**、术后恶心呕吐"],["**氯胺酮**","==1~2 mg/kg 静注==（4~6 mg/kg 肌注）","**“分离麻醉”**（抑制丘脑-新皮质、兴奋边缘系统）；**镇痛强**；**交感兴奋**（血压↑、心率↑）；**支气管扩张**","**苏醒期精神症状**（幻觉、噩梦）、**唾液分泌增多**、**颅内压/眼压升高**；**高血压、颅内压增高、缺血性心脏病、精神病史者禁用**"],["**咪达唑仑**","0.05~0.1 mg/kg","苯二氮䓬类，**抗焦虑、遗忘、抗惊厥**；**顺行性遗忘**","呼吸循环抑制（与阿片类协同）、起效较慢"],["**硫喷妥钠**","3~5 mg/kg","超短效巴比妥类，**降低脑代谢与颅内压**、抗惊厥","**呼吸抑制强**、**喉敏感易喉痉挛**、卟啉症禁用；已少用"],["**右美托咪定**","0.5~1 μg/kg（10 min 泵入）","**高选择性 α₂ 受体激动剂**；**镇静可唤醒**、镇痛、**呼吸抑制轻**、抗交感","心动过缓、低血压；负荷量过快可致高血压"],["**芬太尼**","2~5 μg/kg","镇痛强、起效快、抑制应激","**胸壁强直**、呼吸抑制、恶心呕吐、心动过缓"],["**舒芬太尼**","0.3~0.5 μg/kg","镇痛最强、**血流动力学稳定**、适合心脏手术","呼吸抑制（延迟性）"],["**瑞芬太尼**","0.5~1 μg/kg（维持 0.1~0.2 μg/kg/min）","**超短效**，被**非特异性酯酶**水解，**不依赖肝肾功能**，**苏醒快、无蓄积**","**停药后疼痛立即出现**，需提前镇痛；呼吸抑制、肌强直"],["**纳洛酮**","0.1~0.4 mg","阿片类拮抗药","可致急性疼痛、高血压、肺水肿"]]},{"t":"q","x":"**易混三兄弟**：**丙泊酚降血压最明显、依托咪酯最“稳”循环、氯胺酮升血压**。病例题给“休克/心功能差”选依托咪酯，“高血压/颅内压高”避开氯胺酮，“门诊/日间手术”选丙泊酚。"}]},{"id":"ch7-s3","title":"三、靶控输注（TCI）","meta":"熟悉","blocks":[{"t":"li","x":"**原理**：以**药代动力学模型**为基础，由微机控制输注泵，按体重、年龄等参数计算，维持设定的**靶血浆浓度**或**靶效应室浓度**。"},{"t":"li","x":"**类型**：血浆靶控、效应室靶控。"},{"t":"li","x":"**优点**：血药浓度稳定、可控性好、苏醒可预测、便于个体化。"},{"t":"li","x":"**缺点**：依赖模型准确性（个体差异）、设备成本、需专人管理。"}]},{"id":"ch7-s4","title":"四、监测下的麻醉管理（MAC）","meta":"了解","blocks":[{"t":"p","x":"病人在**镇静/镇痛**状态下保留自主呼吸与气道保护反射，用于局麻、内镜、介入等操作；需持续监测 SpO₂、ECG、血压，备好气道与急救设备。"},{"t":"q","x":"**命题预测**：丙泊酚剂量与特点、依托咪酯“循环最稳/肾上腺抑制”、氯胺酮“分离麻醉/升压/禁忌”、瑞芬太尼“非特异性酯酶/苏醒快/停药痛”、右美“可唤醒镇静”、TCI 概念。每章 7~8 题，药物对比表要背熟。"}]}]},{"id":"ch8","title":"第八章 肌肉松弛药的临床应用","meta":"★★★（预计 6~8 题）","sections":[{"id":"ch8-s1","title":"一、概述","meta":"掌握前提","blocks":[{"t":"p","x":"肌松药作用于**骨骼肌神经肌肉接头后膜的 N₂ 胆碱受体**，阻断乙酰胆碱的传递，产生骨骼肌松弛。"},{"t":"p","x":"**重要原则**：肌松药**无镇静、无镇痛、无遗忘作用**，**必须在病人意识消失后使用**，且必须**建立人工气道、控制呼吸**。"}]},{"id":"ch8-s2","title":"二、分类","meta":"掌握","blocks":[{"t":"table","rows":[["分类","代表药","时效"],["**去极化**","**琥珀胆碱（司可林）**","超短效（30~60 s 起效，维持 5~10 min）"],["非去极化·氨基甾体","罗库溴铵、维库溴铵、泮库溴铵","罗库中短效；维库中效；泮库长效"],["非去极化·苄异喹啉","阿曲库铵、顺阿曲库铵、米库氯铵、筒箭毒碱","阿曲/顺阿中效；米库短效；筒箭长效"]]}]},{"id":"ch8-s3","title":"三、临床应用","meta":"掌握，考数字","blocks":[{"t":"p","x":"1. **气管插管**："},{"t":"li","x":"琥珀胆碱 ==1~2 mg/kg== 静注，**约 60 s** 可插管，为**快速诱导插管首选**（无禁忌时）；"},{"t":"li","x":"罗库溴铵 ==0.6~1.2 mg/kg==，0.9~1.2 mg/kg 可在 **60~90 s** 内插管，是**无琥珀胆碱禁忌时的替代**；"},{"t":"li","x":"其他非去极化药插管量为 **2~3 倍 ED95**（如维库溴铵 0.1 mg/kg、阿曲库铵 0.5~0.6 mg/kg、顺阿曲库铵 0.15 mg/kg）。"},{"t":"p","x":"2. **预给量（ priming）**：插管剂量的 ==1/10~1/6==，先给一小量占据部分受体，可**缩短起效时间 30~60 s**；需在病人清醒时给，注意呼吸抑制风险。"},{"t":"p","x":"3. **肌松维持**：**颤搐抑制 90%** 可满足多数手术；腹腔镜、精细手术需更深（PTC ≤3）。中效药追加量为首量的 **1/5~1/3**，间隔 **20~30 min**；长效药间隔 45 min 以上。"},{"t":"p","x":"4. **复合应用**：去极化与非去极化药**不宜混用**（相互影响）；同类不同时效药先后使用，前者的时效会影响后者。"}]},{"id":"ch8-s4","title":"四、常用肌松药的 ED95","meta":"了解，但选择题爱考","blocks":[{"t":"table","rows":[["药物","ED95（mg/kg）","插管量（mg/kg）","起效"],["琥珀胆碱","0.3","1~2","60 s"],["维库溴铵","0.05","0.1","3~5 min"],["阿曲库铵","0.25","0.5~0.6","3~5 min"],["顺阿曲库铵","0.05","0.15","3~5 min"],["罗库溴铵","0.3","0.6~1.2","60~90 s（大剂量）"],["泮库溴铵","0.07","0.1","3~5 min"]]}]},{"id":"ch8-s5","title":"五、不良反应","meta":"掌握，高频","blocks":[{"t":"p","x":"**琥珀胆碱（去极化）**："},{"t":"p","x":"1. **高钾血症**——**烧伤、截瘫、大面积软组织损伤、长期卧床、上/下运动神经元损伤者禁用**（可致致命性高钾）；"},{"t":"p","x":"2. **眼内压、胃内压、颅内压升高**——青光眼、颅内压增高、饱胃者慎用/禁用；"},{"t":"p","x":"3. **恶性高热**——易感者的触发药；"},{"t":"p","x":"4. **心动过缓**（尤其儿童、重复给药）、**术后肌痛**（肌颤所致）；"},{"t":"p","x":"5. 假性胆碱酯酶缺乏者作用延长。"},{"t":"p","x":"**非去极化药**："},{"t":"li","x":"**阿曲库铵**：释放组胺（低血压、心动过速、皮疹）；**Hofmann 消除**（不依赖肝肾功能，适合肝肾衰竭者）；"},{"t":"li","x":"**顺阿曲库铵**：组胺释放少，Hofmann 消除；"},{"t":"li","x":"**泮库溴铵**：**解迷走作用**，致心率增快、血压升高；"},{"t":"li","x":"**罗库溴铵**：起效快，可有注射痛、过敏反应；"},{"t":"li","x":"**筒箭毒碱**：组胺释放明显，致低血压。"}]},{"id":"ch8-s6","title":"六、肌松药的拮抗","meta":"掌握，考指征与方法","blocks":[{"t":"p","x":"**指征**：手术结束仍有**残余肌松**——临床表现为肌张力未恢复、抬头困难、**TOF 比值 <0.9**、通气不足。"},{"t":"p","x":"**方法**："},{"t":"p","x":"1. **胆碱酯酶抑制药**：**新斯的明 0.04~0.07 mg/kg**（最大 5 mg），必须合用**阿托品 0.02 mg/kg** 或格隆溴铵，对抗心动过缓与分泌物增多；起效 5~10 min，需有自主呼吸恢复、有一定肌张力时使用。"},{"t":"p","x":"2. **舒更葡糖（sugammadex）**：特异性结合**氨基甾体类**（罗库溴铵、维库溴铵），2~4 mg/kg 可快速逆转深度阻滞；对阿曲库铵等无效。"},{"t":"p","x":"**注意事项**：**不能在完全无反应（深阻滞）时拮抗**；拮抗后仍需监测 TOF ≥0.9；避免过量致胆碱能危象（心动过缓、分泌物多、支气管痉挛）。"}]},{"id":"ch8-s7","title":"七、神经肌肉传递功能监测","meta":"了解，考模式意义","blocks":[{"t":"table","rows":[["模式","意义"],["**单次颤搐（ST）**","基础值，评估阻滞深度"],["**四个成串刺激（TOF）**","最常用；T4/T1 比值（TOF 比值）**≥0.9 为恢复标准**；<0.7 提示残余阻滞"],["**强直刺激**","评估深度阻滞，疼痛明显"],["**双短强直刺激（DBS）**","无需基础值，用于清醒病人残余肌松判断"],["**强直后计数（PTC）**","评估**深度阻滞**，PTC ≤3 表示满足腹腔镜等深肌松"]]}]},{"id":"ch8-s8","title":"八、影响肌松药作用的因素","meta":"熟悉","blocks":[{"t":"li","x":"**肝肾功能不全**：经肝肾代谢/排泄的药作用延长（阿曲库铵除外）；"},{"t":"li","x":"**吸入麻醉药**：增强非去极化肌松药作用；"},{"t":"li","x":"**酸碱与电解质**：**呼吸性酸中毒、低钾**增强肌松；高钙拮抗；"},{"t":"li","x":"**低温**：延长作用；"},{"t":"li","x":"**药物相互作用**：氨基糖苷类、镁剂、利多卡因、钙通道阻滞剂增强肌松；"},{"t":"li","x":"**年龄**：小儿对琥珀胆碱不敏感、对非去极化药敏感；老年作用延长；"},{"t":"li","x":"**假性胆碱酯酶异常**：琥珀胆碱作用显著延长。"},{"t":"q","x":"**命题预测**：琥珀胆碱禁忌（烧伤/截瘫高钾）、罗库溴铵快诱导、预给量 1/10~1/6、TOF ≥0.9、新斯的明剂量与合用阿托品、舒更葡糖只对氨基甾体、阿曲库铵 Hofmann 消除、恶性高热。这章 6~7 题，数字题占一半。"}]}]},{"id":"app","title":"附录　考前 60 分钟 · 数字与结论速览","meta":"","sections":[{"id":"app-s0","title":"导语","meta":"","blocks":[{"t":"q","x":"只看这一页也能捞回 10 分以上。红色加粗的是最容易被出成选择题的“死数字”。"}]},{"id":"app-s1","title":"一、分级与评估","meta":"","blocks":[{"t":"table","rows":[["项目","内容"],["ASA Ⅰ","健康"],["ASA Ⅱ","轻度系统性疾病，无功能受限"],["ASA Ⅲ","重度系统性疾病，功能受限"],["ASA Ⅳ","持续威胁生命"],["ASA Ⅴ","濒死，不手术不能存活"],["ASA Ⅵ","脑死亡，器官捐献"],["急诊","级别后加 **E**"],["METs","**<4 高风险**；4~7 中等；>7 好"],["心梗后择期手术","**推迟 6 个月**"],["高血压延期","**≥180/110 mmHg**"],["屏气试验","30 s 正常；**<20 s 差**"],["血小板（椎管内）","**<50×10⁹/L 禁忌**"]]}]},{"id":"app-s2","title":"二、禁食与术前用药","meta":"","blocks":[{"t":"table","rows":[["项目","时间/剂量"],["清饮料","**2 h**"],["母乳","4 h"],["配方奶、固体","6 h"],["高脂、油炸","8 h"],["咪达唑仑","0.05~0.1 mg/kg 肌注（顺行性遗忘）"],["阿托品","0.5 mg（青光眼、甲亢、高热、心动过速不用）"],["东莨菪碱","0.3 mg（甲亢/高热/心动过速首选，镇静遗忘）"],["吗啡","0.1 mg/kg"],["哌替啶","1 mg/kg"],["MAOI","术前 **2~3 周**停"],["利血平","术前 1~2 周停"],["β 阻滞剂","**继续用**"]]}]},{"id":"app-s3","title":"三、气道与插管","meta":"","blocks":[{"t":"table","rows":[["项目","数值"],["成人男性导管 ID","**7.5~8.5**"],["成人女性导管 ID","**7.0~7.5**"],["小儿不带套囊","**ID = 年龄/4 + 4**"],["小儿带套囊","ID = 年龄/4 + 3.5"],["插管深度（男/女）","23 cm / 21 cm"],["小儿插管深度","年龄/2 + 12 cm"],["甲颏距离","6.5 cm 正常；**<6 cm 困难**"],["张口度","≥3 指（4~5 cm）"],["Mallampati","**Ⅲ~Ⅳ级提示困难**"],["套囊压力","<25~30 cmH₂O"]]},{"t":"p","x":"**困难气道原则**：预充氧 → 喉镜 → 喉罩 → 纤支镜/视频喉镜 → 环甲膜穿刺。**死于缺氧，不是死于插管失败。**"},{"t":"p","x":"**三类并发症**："},{"t":"li","x":"即时：损伤、血压升高/心律失常、误入食管、误入一侧支气管、误吸、缺氧；"},{"t":"li","x":"留置：扭曲堵塞、移位、套囊漏气、黏膜缺血、感染；"},{"t":"li","x":"拔管后：**喉痉挛、喉水肿、声带麻痹、误吸、负压性肺水肿**。"}]},{"id":"app-s4","title":"四、吸入麻醉药","meta":"","blocks":[{"t":"table","rows":[["药","MAC(%)","血/气","一句话"],["N₂O","105","0.47","效能弱、镇痛好；**气腔膨胀、缺氧、骨髓抑制**"],["氟烷","0.75","2.3","**肝毒性**、心肌对儿茶酚胺敏感"],["恩氟烷","1.68","1.9","肌松好；**癫痫样脑电**"],["异氟烷","1.15","1.4","肌松好；气味刺激、冠脉窃血争议"],["七氟烷","1.71","0.65","**小儿诱导首选**；化合物 A；可致恶性高热"],["地氟烷","6.0","0.42","**苏醒最快、刺激最强**；产生 CO"]]},{"t":"p","x":"**MAC**：1 atm 下 50% 病人切皮无体动的肺泡浓度；**越小越强**；年龄↑、体温↓、妊娠 → MAC↓。"}]},{"id":"app-s5","title":"五、静脉麻醉药","meta":"","blocks":[{"t":"table","rows":[["药","诱导量","关键词"],["丙泊酚","**1.5~2.5 mg/kg**","苏醒快、抗呕吐、降颅压眼压；**循环呼吸抑制、注射痛**"],["依托咪酯","**0.2~0.3 mg/kg**","**循环最稳**；**抑制肾上腺皮质**；肌阵挛"],["氯胺酮","**1~2 mg/kg**","**分离麻醉**、镇痛强、**升压**、支扩；**精神症状**；高血压/颅高压/冠心病禁用"],["咪达唑仑","0.05~0.1 mg/kg","抗焦虑、**顺行性遗忘**"],["硫喷妥钠","3~5 mg/kg","降颅压、抗惊厥；**喉痉挛**、卟啉症禁用"],["右美托咪定","0.5~1 μg/kg（10 min）","α₂ 激动、**可唤醒镇静**、呼吸抑制轻"],["芬太尼","2~5 μg/kg","胸壁强直"],["舒芬太尼","0.3~0.5 μg/kg","镇痛最强、循环稳定"],["瑞芬太尼","0.5~1 μg/kg，维持 0.1~0.2 μg/kg/min","**非特异性酯酶、超短效、停药即痛**"]]},{"t":"p","x":"**TCI**：药代动力学模型 + 微机泵，维持靶血浆/效应室浓度。"}]},{"id":"app-s6","title":"六、肌松药","meta":"","blocks":[{"t":"table","rows":[["药","ED95","插管量","备注"],["琥珀胆碱","0.3","**1~2 mg/kg，60 s**","去极化；**高钾（烧伤/截瘫）、恶性高热、眼压胃压颅压升高、肌痛**"],["罗库溴铵","0.3","0.6~1.2","非去极化中起效最快，60~90 s"],["维库溴铵","0.05","0.1","中效"],["阿曲库铵","0.25","0.5~0.6","**Hofmann 消除**、组胺释放"],["顺阿曲库铵","0.05","0.15","Hofmann、组胺少"],["泮库溴铵","0.07","0.1","**解迷走**、心率快"]]},{"t":"li","x":"**预给量**：插管量的 **1/10~1/6**；"},{"t":"li","x":"**维持**：颤搐抑制 90%，追加首量 1/5~1/3，间隔 20~30 min；"},{"t":"li","x":"**拮抗**：**新斯的明 0.04~0.07 mg/kg + 阿托品 0.02 mg/kg**；舒更葡糖仅对**氨基甾体类**；"},{"t":"li","x":"**恢复标准**：**TOF ≥0.9**；PTC ≤3 为深肌松。"}]},{"id":"app-s7","title":"七、最后三句","meta":"","blocks":[{"t":"p","x":"1. **休克/心功能差选依托咪酯，高血压/颅高压躲开氯胺酮，门诊选丙泊酚。**"},{"t":"p","x":"2. **饱胃 = 快速顺序诱导 + 环状软骨压迫；湿肺 = 双腔管。**"},{"t":"p","x":"3. **肌松药没有镇静镇痛，必须意识消失后用、必须控制呼吸。**"}]}]}];
+const NOTES_EQUIP = [{"id":"e1","title":"第一章 绪论","meta":"","sections":[{"id":"e1-s1","title":"一、麻醉设备学的研究对象（熟悉）","meta":"","blocks":[{"t":"p","x":"研究**临床麻醉、急救复苏、疼痛诊疗**中所用设备与器械的**结构、原理、性能、使用和维护**，以及设备与人体相互作用规律的一门学科。"},{"t":"p","x":"一句话：**研究“麻醉用什么设备、怎么用、为什么这样用”。**"}]},{"id":"e1-s2","title":"二、学科任务（了解）","meta":"","blocks":[{"t":"p","x":"1. 掌握各类麻醉设备的基本结构与工作原理；"},{"t":"p","x":"2. 正确选择、使用和调节设备；"},{"t":"p","x":"3. 设备用前检查、日常维护与消毒；"},{"t":"p","x":"4. 识别设备相关故障与安全隐患；"},{"t":"p","x":"5. 了解新设备、新技术的发展。"}]},{"id":"e1-s3","title":"三、麻醉设备与安全（掌握思想）","meta":"","blocks":[{"t":"li","x":"设备使用不当可直接导致缺氧、气压伤、电击、交叉感染等严重后果；"},{"t":"li","x":"麻醉前**设备检查**是制度，不是形式；"},{"t":"li","x":"遇到异常先排除设备故障，再考虑病人因素。"}]},{"id":"e1-s4","title":"四、学习方法（了解）","meta":"","blocks":[{"t":"p","x":"结合**解剖、生理、药理**理解设备；多看图、多动手；把“原理—参数—操作—故障”串起来记。"}]},{"id":"e1-s5","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"研究对象：**结构、原理、性能、使用、维护**"},{"t":"li","x":"学习法：**原理—参数—操作—故障**"}]}]},{"id":"e2","title":"第二章 医学仪器基础知识","meta":"","sections":[{"id":"e2-s1","title":"一、电路与传感器（了解）","meta":"","blocks":[{"t":"li","x":"电路由电源、负载、连接导线和控制元件组成；分模拟电路与数字电路。"},{"t":"li","x":"**传感器**：把物理量（压力、温度、流量、电位）转换成电信号的器件，是医学仪器的“感觉器官”。"},{"t":"li","x":"常见传感器：压力传感器、温度传感器（热敏电阻）、流量传感器、光电传感器、电极。"}]},{"id":"e2-s2","title":"二、医学仪器的基本组成（掌握）","meta":"","blocks":[{"t":"table","rows":[["部分","作用"],["传感器","拾取生理信号"],["信号处理","放大、滤波、模数转换"],["显示与记录","波形、数值、趋势"],["控制与报警","参数设置、越限报警"],["电源","供电、备电"]]},{"t":"p","x":"一句话：**拾取 → 处理 → 显示 → 报警**。"}]},{"id":"e2-s3","title":"三、主要技术指标（掌握）","meta":"","blocks":[{"t":"li","x":"**灵敏度**：输出变化与输入变化之比；"},{"t":"li","x":"**精度/准确度**：测量值与真实值的接近程度；"},{"t":"li","x":"**分辨率**：能分辨的最小变化；"},{"t":"li","x":"**量程**：可测范围；"},{"t":"li","x":"**响应时间**：跟随输入变化的速度；"},{"t":"li","x":"**稳定性/漂移**：长时间保持读数的能力。"}]},{"id":"e2-s4","title":"四、医疗器械分类（熟悉）","meta":"","blocks":[{"t":"p","x":"按风险程度分三类："},{"t":"li","x":"**Ⅰ类**：风险低，一般管理（如纱布、绷带）；"},{"t":"li","x":"**Ⅱ类**：风险中等，需严格控制（如监护仪、输液泵）；"},{"t":"li","x":"**Ⅲ类**：风险高，需特别措施（如心脏起搏器、人工心肺机）。"},{"t":"p","x":"麻醉机、呼吸机、监护仪多属Ⅱ类或Ⅲ类。"}]},{"id":"e2-s5","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"组成：**拾、处、显、报、电**"},{"t":"li","x":"指标：**灵、精、分、量、响、稳**"},{"t":"li","x":"分类：**Ⅰ低、Ⅱ中、Ⅲ高**"}]}]},{"id":"e3","title":"第三章 呼吸功能监测仪器","meta":"","sections":[{"id":"e3-s1","title":"一、监测项目一览（掌握）","meta":"","blocks":[{"t":"table","rows":[["项目","测什么","常用指标"],["通气频率","呼吸次数","12~20 次/分"],["气道压","气道内压力","峰压、平台压、平均压"],["通气量","潮气量、分钟通气量","VT 6~8 ml/kg，MV 6~8 L/min"],["旁流式肺通气","呼出气 CO2","EtCO2 35~45 mmHg"],["脉搏血氧","动脉血氧饱和度","SpO2 95%~100%"],["血气分析","PaO2、PaCO2、pH","抽血，间断"]]}]},{"id":"e3-s2","title":"二、通气频率与气道压（熟悉）","meta":"","blocks":[{"t":"li","x":"**通气频率**：胸壁阻抗法、气流法、CO2 波形计数。"},{"t":"li","x":"**气道压**："},{"t":"li","x":"**峰压**：吸气末最高压，反映气道阻力；"},{"t":"li","x":"**平台压**：吸气末停顿时的压力，反映肺顺应性；"},{"t":"li","x":"**平均气道压**：影响回心血量和氧合。"},{"t":"li","x":"气道压过高（峰压 >30~35 cmH2O）要查：管路打折、分泌物、支气管痉挛、气胸、人机对抗。"}]},{"id":"e3-s3","title":"三、通气量监测（熟悉）","meta":"","blocks":[{"t":"li","x":"**流量传感器**类型：热式（测温差）、压差式（Fleisch 筛网）、超声式、涡轮式。"},{"t":"li","x":"由流量对时间积分得到**潮气量**，乘以频率得到**分钟通气量**。"},{"t":"li","x":"注意：漏气、传感器积水、管道顺应性都会让读数偏低或偏高。"}]},{"id":"e3-s4","title":"四、旁流式肺通气监测（掌握，重点）","meta":"","blocks":[{"t":"p","x":"**原理一句话**：从呼吸回路**旁路持续抽气**（约 50~200 ml/min），送到红外传感器测 CO2 浓度。"},{"t":"img","alt":"二氧化碳波形","src":"figs/二氧化碳波形.png"},{"t":"p","x":"**正常波形四段**："},{"t":"p","x":"1. 吸气基线：吸入气 CO2≈0；"},{"t":"p","x":"2. 呼气上升支：解剖死腔气先排出；"},{"t":"p","x":"3. 肺泡平台：**平台末端的数值就是 EtCO2**；"},{"t":"p","x":"4. 吸气下降支：新鲜气体进入。"},{"t":"p","x":"**EtCO2 正常值**：35~45 mmHg，比 PaCO2 低 2~5 mmHg。"},{"t":"p","x":"**临床意义**："},{"t":"li","x":"确认气管导管在气管内（最可靠的指标之一）；"},{"t":"li","x":"反映通气是否足够；"},{"t":"li","x":"突然下降：导管脱出、心跳骤停、肺栓塞；"},{"t":"li","x":"突然升高：恶性高热、CO2 气腹、通气不足；"},{"t":"li","x":"波形消失：导管误入食管或回路断开。"},{"t":"q","x":"> 记忆：**一插管、二通气、三循环、四代谢**。"}]},{"id":"e3-s5","title":"五、脉搏血氧饱和度监测（掌握，重点）","meta":"","blocks":[{"t":"p","x":"**原理一句话**：利用氧合血红蛋白与还原血红蛋白对**红光（660 nm）和红外光（940 nm）**吸收不同，算出血氧饱和度。"},{"t":"p","x":"**影响因素**（简答常考）："},{"t":"p","x":"1. 末梢灌注差：休克、低温、血管收缩；"},{"t":"p","x":"2. 指甲油、染料、皮肤色素；"},{"t":"p","x":"3. **碳氧血红蛋白、高铁血红蛋白**：读数假性偏高或失真；"},{"t":"p","x":"4. 静脉淤血、过度活动、电刀干扰；"},{"t":"p","x":"5. 贫血时读数可能正常，但实际携氧量低。"},{"t":"p","x":"**意义**：连续、无创，是低氧的“最后防线”，但不能替代血气分析。"}]},{"id":"e3-s6","title":"六、小气道闭合压（了解，难点）","meta":"","blocks":[{"t":"p","x":"用小气道闭合压（closing pressure）反映小气道是否提前关闭；麻醉、肥胖、老年人在低肺容量时容易出现气道闭合，导致低氧。临床多用闭合容量/功能残气量比值判断。"}]},{"id":"e3-s7","title":"十、口诀","meta":"","blocks":[{"t":"li","x":"波形四段：**基线、上升、平台、下降**"},{"t":"li","x":"EtCO2 意义：**一插管、二通气、三循环、四代谢**"},{"t":"li","x":"SpO2 干扰：**灌注、光学、异常血红蛋白**"},{"t":"li","x":"气道压：**峰压看阻力，平台看顺应**"}]}]},{"id":"e4","title":"第四章 循环功能监测仪器","meta":"","sections":[{"id":"e4-s1","title":"一、心电监测（熟悉）","meta":"","blocks":[{"t":"p","x":"**原理一句话**：心脏电活动经体表电极拾取、放大、滤波后显示为心电图。"},{"t":"p","x":"**常用导联系统**："},{"t":"li","x":"**三电极**：可得到 I、II、III 导联；"},{"t":"li","x":"**五电极**：在三电极基础上加胸前电极，可监测 V 导联；"},{"t":"li","x":"**Wilson 中心电端**：把三个肢体电极各经 5 kΩ 电阻连在一起形成的“零电位”参考点，胸前导联以此为参考。"},{"t":"p","x":"**监护要点**：心率、心律、ST 段；注意肌电干扰、电刀干扰、电极脱落。"}]},{"id":"e4-s2","title":"二、血压监测（掌握）","meta":"","blocks":[{"t":"p","x":"**1. 无创血压（NIBP）**"},{"t":"li","x":"原理：**振荡法**——袖带充气后缓慢放气，检测袖带内压力振荡波，振幅最大处对应**平均动脉压**，再推算收缩压和舒张压。"},{"t":"li","x":"袖带宽度：约为上臂周径的 **40%**（太窄偏高、太宽偏低）。"},{"t":"li","x":"优点：无创、方便；缺点：不能连续、低血压时不准、活动干扰。"},{"t":"p","x":"**2. 有创血压（IBP）**"},{"t":"li","x":"穿刺部位：**桡动脉首选**，其次肱动脉、股动脉、足背动脉。"},{"t":"li","x":"穿刺前做 **Allen 试验**，评估尺动脉侧支循环。"},{"t":"li","x":"波形：上升支（快速射血）→ 收缩峰 → 降支上的**重搏切迹**。"},{"t":"li","x":"优点：连续、准确，可反复采血；缺点：有创，并发症包括**血栓、远端缺血、血肿、感染、空气栓塞**。"},{"t":"li","x":"测压系统需要**校零**（换能器与右心房同一水平）。"},{"t":"table","rows":[["项目","无创","有创"],["连续性","间断","连续"],["准确性（低血压）","差","好"],["创伤","无","有"],["适用","一般手术","大手术、休克、需频繁血气"]]}]},{"id":"e4-s3","title":"三、心排量监测（熟悉）","meta":"","blocks":[{"t":"table","rows":[["方法","原理一句话","特点"],["热稀释法","经 Swan-Ganz 导管注入冷盐水，测血温变化算 CO","经典、准确，需肺动脉导管"],["Fick 法","CO＝氧耗量 / 动静脉氧含量差","理论金标准，操作繁琐"],["脉搏轮廓分析","由动脉压波形推算每搏量","微创、可连续（PiCCO 等）"],["超声/经食管超声","测主动脉血流速度与截面积","无创、依赖操作者"]]}]},{"id":"e4-s4","title":"四、床旁监护仪（了解）","meta":"","blocks":[{"t":"p","x":"组成：显示与记录、参数模块（ECG、血压、SpO2、体温、EtCO2）、报警系统、电源与电池。要求：报警声可调、模块可扩展、断电续航。"}]},{"id":"e4-s5","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"主线：**电 → 压 → 流量**"},{"t":"li","x":"有创血压：**桡动脉首选、Allen 先做、换能器校零**"},{"t":"li","x":"无创血压：**袖带 40%、平均压最准**"},{"t":"li","x":"心排量：**热稀释、Fick、脉搏轮廓、超声**"}]}]},{"id":"e5","title":"第五章 麻醉深度监测仪器","meta":"","sections":[{"id":"e5-s1","title":"一、脑电功率谱分析（了解）","meta":"","blocks":[{"t":"p","x":"把脑电信号分解成不同频率成分，看各频段功率：δ（0.5~4 Hz）、θ（4~8）、α（8~13）、β（13~30）。麻醉加深时高频成分减少、低频成分增加。"}]},{"id":"e5-s2","title":"二、脑电双频谱指数（BIS）（掌握，重点）","meta":"","blocks":[{"t":"li","x":"**原理一句话**：在功率谱基础上分析脑电各频率成分之间的相位耦合，合成 0~100 的指数。"},{"t":"li","x":"**数值**：**100 清醒，40~60 适宜麻醉深度，<40 过深，>60 偏浅**。"},{"t":"li","x":"**影响因素**（简答常考）："},{"t":"p","x":"1. 肌电活动、体动；"},{"t":"p","x":"2. 电刀、起搏器、其他电器干扰；"},{"t":"p","x":"3. 低体温、低血压、低灌注；"},{"t":"p","x":"4. 某些药物（氯胺酮、笑气可升高 BIS）；"},{"t":"p","x":"5. 电极位置与阻抗。"},{"t":"li","x":"**局限**：个体差异大，不能单独作为麻醉深度依据，要结合临床体征。"}]},{"id":"e5-s3","title":"三、听觉诱发电位（AEP）（熟悉）","meta":"","blocks":[{"t":"li","x":"给声刺激后记录脑干/皮层诱发电位，反映麻醉对听觉通路的抑制。"},{"t":"li","x":"常用 **AEPindex**，数值越低麻醉越深；对**术中知晓**有一定预测价值。"},{"t":"li","x":"优点：受肌电影响小；缺点：需专用耳机、易受噪声干扰。"}]},{"id":"e5-s4","title":"四、熵指数（熟悉）","meta":"","blocks":[{"t":"li","x":"采集前额脑电，算 **反应熵（RE）** 和 **状态熵（SE）**；"},{"t":"li","x":"RE 反映额肌 + 脑电，SE 只反映脑电；两者差值大提示肌电干扰；"},{"t":"li","x":"数值 0~100，越低麻醉越深。"}]},{"id":"e5-s5","title":"五、四种方法对比","meta":"","blocks":[{"t":"table","rows":[["方法","测什么","优点","缺点"],["功率谱","频率分布","直观","不反映相位"],["BIS","双频谱指数","临床最常用","受肌电、电刀影响"],["AEP","听觉通路","抗肌电","需耳机、易受噪声"],["熵","RE/SE","区分肌电","个体差异"]]}]},{"id":"e5-s6","title":"九、口诀","meta":"","blocks":[{"t":"li","x":"数值：**100 醒、60 浅、40~60 正好、40 以下深**"},{"t":"li","x":"干扰：**肌电、电刀、低温、低灌注**"},{"t":"li","x":"方法：**谱、BIS、AEP、熵**"}]}]},{"id":"e6","title":"第六章 肌松监测仪器","meta":"","sections":[{"id":"e6-s1","title":"一、肌松监测的原理（熟悉）","meta":"","blocks":[{"t":"p","x":"刺激运动神经（多选尺神经），记录肌肉反应。按记录方式分四类："},{"t":"table","rows":[["类型","测什么","特点"],["EMG","肌电","不受手位影响"],["MMG","机械力","经典、需固定"],["AMG","加速度","便携、临床常用"],["PMG","压电","抗干扰较好"]]}]},{"id":"e6-s2","title":"二、五种电刺激方式（掌握，重点）","meta":"","blocks":[{"t":"table","rows":[["方式","怎么给","看什么"],["**单次颤搐（ST）**","单个超强刺激","与基础值比，抑制百分比"],["**强直刺激**","50 Hz 持续 5 s","有无衰减，疼痛明显"],["**四个成串（TOF）**","4 个刺激，间隔 0.5 s","**T4/T1 比值**"],["**强直后计数（PTC）**","强直后给单刺激计数","深度阻滞，PTC≤3"],["**双短强直（DBS）**","两组短强直","无需基础值"]]},{"t":"p","x":"**TOF 的意义**："},{"t":"li","x":"正常 T4/T1 ≈ 1；"},{"t":"li","x":"非去极化肌松药作用下 T4 先消失；"},{"t":"li","x":"**TOF 比值 ≥0.9 才算恢复**，<0.7 提示残余阻滞；"},{"t":"li","x":"是临床最常用的肌松监测指标。"}]},{"id":"e6-s3","title":"三、监测注意事项（熟悉）","meta":"","blocks":[{"t":"p","x":"1. 电极贴在尺神经走行处，同侧、固定；"},{"t":"p","x":"2. 测前**校准基础值**（清醒、未给药时）；"},{"t":"p","x":"3. 保持肢体温暖，低温会增强阻滞；"},{"t":"p","x":"4. 避免直接刺激肌肉、避免电极松动；"},{"t":"p","x":"5. 每次测同一侧、同一位置，便于比较。"}]},{"id":"e6-s4","title":"七、口诀","meta":"","blocks":[{"t":"li","x":"五种刺激：**单、强、TOF、PTC、DBS**"},{"t":"li","x":"数值：**TOF≥0.9 恢复，PTC≤3 深阻滞**"},{"t":"li","x":"注意：**位置、基础、温度、同侧**"}]}]},{"id":"e7","title":"第七章 超声诊断仪器","meta":"","sections":[{"id":"e7-s1","title":"一、超声成像原理（了解）","meta":"","blocks":[{"t":"li","x":"探头内的**压电晶体**通电后产生高频声波（2~15 MHz），声波在组织中传播，遇到不同声阻抗界面反射，返回探头形成图像。"},{"t":"li","x":"**频率越高，分辨率越高，穿透越浅**；频率越低，穿透越深，分辨率越低。"},{"t":"li","x":"常用探头："},{"t":"li","x":"**线阵**：高频，浅表（血管、神经、肌骨）；"},{"t":"li","x":"**凸阵**：低频，腹部、深部；"},{"t":"li","x":"**相控阵**：心脏。"}]},{"id":"e7-s2","title":"二、多普勒效应（熟悉）","meta":"","blocks":[{"t":"p","x":"声源与接收者相对运动时，回波频率发生改变，频移大小反映**血流速度**。彩色多普勒显示血流方向，频谱多普勒测速度。"}]},{"id":"e7-s3","title":"三、经食管超声（TEE）（熟悉）","meta":"","blocks":[{"t":"li","x":"探头经食管置于心脏后方，距离近、图像清晰；"},{"t":"li","x":"用途：心脏结构、瓣膜功能、容量状态、心内血栓、术中监测；"},{"t":"li","x":"适应证：心脏手术、危重病人血流动力学评估；"},{"t":"li","x":"禁忌/注意：食管病变、吞咽困难、活动性上消化道出血。"}]},{"id":"e7-s4","title":"四、超声引导下的麻醉操作（熟悉）","meta":"","blocks":[{"t":"li","x":"神经阻滞：直视针尖与目标神经，减少误穿血管、提高成功率；"},{"t":"li","x":"中心静脉/动脉穿刺：实时引导，减少并发症；"},{"t":"li","x":"优点：**实时、无创、可重复、无辐射**；"},{"t":"li","x":"注意：无菌、探头方向与屏幕方向一致、针尖始终可见。"}]},{"id":"e7-s5","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"频率：**高看浅、低看深**"},{"t":"li","x":"探头：**线阵浅表、凸阵腹部、相控心脏**"},{"t":"li","x":"多普勒：**频移看流速**"},{"t":"li","x":"TEE：**食管入、看心脏**"}]}]},{"id":"e8","title":"第八章 医学气体监测仪器","meta":"","sections":[{"id":"e8-s1","title":"一、气体采集方法（掌握）","meta":"","blocks":[{"t":"table","rows":[["方式","做法","优点","缺点"],["**旁流式**","从回路持续抽气到传感器","可用于自主呼吸、不增加死腔","采样管易堵、有延迟、需处理废气"],["**主流式**","传感器直接装在回路上","反应快、无采样延迟","增加死腔、探头重、小儿不适用"],["微流式","小流量采样","适合小儿","易受水汽影响"]]}]},{"id":"e8-s2","title":"二、常用检测技术（熟悉）","meta":"","blocks":[{"t":"table","rows":[["气体","技术","一句话"],["CO2、麻醉气体","**红外吸收法**","不同气体吸收特定波长红外线"],["O2","电化学（氧电池）","氧气参与反应产生电流"],["O2","顺磁法","氧分子顺磁性，测磁化率"],["多种气体","质谱、拉曼光谱","可同时测多种成分"]]}]},{"id":"e8-s3","title":"四、校准（熟悉）","meta":"","blocks":[{"t":"li","x":"**零点校准**：通入不含该气体的气体（如空气/氮气）；"},{"t":"li","x":"**量程校准**：通入已知浓度标准气；"},{"t":"li","x":"定期校准，尤其在读数异常、更换传感器后。"}]},{"id":"e8-s4","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"采样：**旁流不占死腔，主流反应快**"},{"t":"li","x":"技术：**CO2 红外、O2 电化学/顺磁**"},{"t":"li","x":"干扰：**管、水、压、漂、交叉**"},{"t":"li","x":"校准：**零点 + 量程**"}]}]},{"id":"e9","title":"第九章 血液电解质、酸碱和血气监测仪器","meta":"","sections":[{"id":"e9-s1","title":"一、血气与酸碱分析（掌握）","meta":"","blocks":[{"t":"p","x":"**正常值**：pH 7.35~7.45，PaCO2 35~45 mmHg，PaO2 80~100 mmHg，HCO3⁻ 22~27 mmol/L，BE ±3。"},{"t":"p","x":"**电极法原理**："},{"t":"li","x":"pH：玻璃电极；"},{"t":"li","x":"PCO2：Severinghaus 电极（CO2 改变 pH）；"},{"t":"li","x":"PO2：Clark 电极（氧透过膜产生电流）。"},{"t":"li","x":"仪器在 **37℃** 恒温下测定，再按体温校正。"}]},{"id":"e9-s2","title":"二、电解质分析（熟悉）","meta":"","blocks":[{"t":"li","x":"**离子选择电极（ISE）**：钠、钾、氯、钙等；"},{"t":"li","x":"直接法/间接法；注意溶血、输液污染会影响结果。"}]},{"id":"e9-s3","title":"三、血栓弹力图（TEG）（掌握，重点）","meta":"","blocks":[{"t":"p","x":"**一句话原理**：全血在体外凝固过程中黏弹性变化，描记成图，反映**凝血全貌**（凝血因子、纤维蛋白原、血小板、纤溶）。"},{"t":"p","x":"**主要参数**："},{"t":"table","rows":[["参数","正常","反映"],["R（反应时间）","4~8 min","凝血因子活性"],["K（凝血时间）","1~3 min","纤维蛋白原"],["α 角","45~74°","纤维蛋白原"],["MA（最大振幅）","50~70 mm","血小板功能"],["LY30","<8%","纤溶"]]},{"t":"p","x":"**图形解读**："},{"t":"li","x":"R 延长 → 凝血因子不足（可补血浆）；"},{"t":"li","x":"K 延长、α 减小 → 纤维蛋白原低（补冷沉淀/纤维蛋白原）；"},{"t":"li","x":"MA 降低 → 血小板少或功能差（补血小板）；"},{"t":"li","x":"LY30 升高 → 纤溶亢进（抗纤溶）。"}]},{"id":"e9-s4","title":"七、口诀","meta":"","blocks":[{"t":"li","x":"血气三样：**pH、CO2、O2**"},{"t":"li","x":"TEG 四看：**R 因子、K 和 α 纤维蛋白原、MA 血小板、LY30 纤溶**"},{"t":"li","x":"标本：**排气泡、少肝素、快送检**"}]}]},{"id":"e10","title":"第十章 麻醉喉镜和光导纤维内镜","meta":"","sections":[{"id":"e10-s1","title":"一、人工气道的分类（掌握）","meta":"","blocks":[{"t":"table","rows":[["类型","代表","是否进入气管"],["面罩/鼻罩","普通面罩","否"],["通气道","口咽、鼻咽通气道","否（到咽部）"],["声门上气道","喉罩、喉管、食管气管联合导管","否"],["气管导管","经口/经鼻气管导管","是"],["支气管导管","双腔管、堵塞管","是（到支气管）"]]}]},{"id":"e10-s2","title":"二、面罩与通气道（熟悉）","meta":"","blocks":[{"t":"li","x":"**面罩**：扣紧口鼻，需托下颌、双手扣面罩；死腔较大，长时间用易压伤面部。"},{"t":"li","x":"**口咽通气道**：解除舌后坠；**清醒、有咽反射者禁用**（易恶心、喉痉挛）。"},{"t":"li","x":"**鼻咽通气道**：用于张口受限、牙关紧闭；凝血障碍、鼻部畸形慎用。"}]},{"id":"e10-s3","title":"三、喉罩（掌握）","meta":"","blocks":[{"t":"li","x":"声门上气道，经口盲插，尖端停在食管上口，不进入声门。"},{"t":"li","x":"优点：刺激小、置入快、血流动力学平稳。"},{"t":"li","x":"**适应证**：短小手术、门诊手术、困难气道救援。"},{"t":"li","x":"**禁忌**：**饱胃**、气道梗阻、长时间手术、张口受限、扁桃体肥大。"},{"t":"li","x":"注意：密封压有限，正压通气压力过高会漏气、胃胀气。"}]},{"id":"e10-s4","title":"四、气管导管（掌握）","meta":"","blocks":[{"t":"p","x":"**结构**：管体、套囊、充气管与指示球、**墨菲孔**（侧孔）、接头、深度刻度。"},{"t":"p","x":"**型号（内径 ID）**："},{"t":"li","x":"成人男性 **7.5~8.5**，女性 **7.0~7.5**；"},{"t":"li","x":"小儿（不带套囊）**ID＝年龄/4＋4**，（带套囊）年龄/4＋3.5。"},{"t":"p","x":"**插管深度**（门齿）：男约 **23 cm**，女约 **21 cm**；小儿 **深度＝年龄/2＋12**。"},{"t":"p","x":"**特殊导管**：加强型（抗折）、异型（口腔手术）、带吸痰通道型、气切导管。"}]},{"id":"e10-s5","title":"五、支气管导管（掌握）","meta":"","blocks":[{"t":"li","x":"**双腔支气管导管（DLT）**：分左侧管、右侧管，可分别通气或单肺通气；"},{"t":"li","x":"**支气管堵塞导管**：把球囊送入患侧支气管堵住；"},{"t":"li","x":"**单侧支气管插管**：导管直接进入一侧主支气管。"},{"t":"p","x":"**适应证**：湿肺（肺脓肿、支气管扩张、大咯血）、支气管胸膜瘘、单侧肺囊肿、食管手术、需单肺通气的胸科手术。"},{"t":"p","x":"**注意**：导管粗、对位要求高，**要用纤支镜定位**；右侧双腔管更易移位。"}]},{"id":"e10-s6","title":"六、喉镜与光导纤维内镜（掌握）","meta":"","blocks":[{"t":"li","x":"**喉镜**："},{"t":"li","x":"Macintosh **弯镜片**：成人常用，镜片置于会厌谷；"},{"t":"li","x":"Miller **直镜片**：小儿、会厌长，直接挑起会厌。"},{"t":"li","x":"**光导纤维支气管镜**：困难气道插管、双腔管定位、气道检查；需表面麻醉和吸引设备。"}]},{"id":"e10-s7","title":"七、辅助器械（了解）","meta":"","blocks":[{"t":"p","x":"管芯、牙垫、吸痰管、喷雾器、插管钳、舌钳、开口器。"}]},{"id":"e10-s8","title":"十一、口诀","meta":"","blocks":[{"t":"li","x":"人工气道：**面罩 → 通气道 → 喉罩 → 气管导管 → 支气管导管**"},{"t":"li","x":"导管型号：**男 7.5~8.5，女 7.0~7.5；小儿 年龄/4＋4**"},{"t":"li","x":"深度：**男 23、女 21；小儿 年龄/2＋12**"},{"t":"li","x":"喉罩禁忌：**饱胃、梗阻、长时间、张口难**"},{"t":"li","x":"双腔管：**湿肺、瘘、囊肿、食管手术；纤支镜定位**"}]}]},{"id":"e11","title":"第十一章 麻醉机","meta":"","sections":[{"id":"e11-s1","title":"一、先看全貌：麻醉机由六部分组成","meta":"","blocks":[{"t":"img","alt":"麻醉机组成","src":"figs/麻醉机组成.png"},{"t":"table","rows":[["部分","一句话作用","常考点"],["供气系统","提供氧气、空气、氧化亚氮","气源压力、氧气防错"],["流量控制","精确调节新鲜气体流量","流量计读数、快速充氧"],["麻醉蒸发器","把液态麻醉药变成可控浓度蒸气","影响因素、使用注意"],["麻醉回路","把气体送给病人并回收呼出气","组成、分类、钠石灰"],["残气清除","排走麻醉废气","三部分组成"],["监测报警","氧浓度、气道压、通气量等","报警处理"]]},{"t":"p","x":"口诀：**气、流、蒸、回、残、监**。"}]},{"id":"e11-s2","title":"二、关键部件（掌握）","meta":"","blocks":[{"t":"p","x":"**1. 供气系统**"},{"t":"li","x":"**气源**：中心供氧（管道压力约 0.4 MPa）、氧气钢瓶（满瓶约 15 MPa）、空气压缩机、氧化亚氮钢瓶。"},{"t":"li","x":"**钢瓶标识**：氧气瓶淡蓝色、氧化亚氮瓶灰色（以本院标识为准）。"},{"t":"li","x":"**氧气供应错误的防范**（简答高频）："},{"t":"p","x":"1. 接头不可互换：氧气、笑气、空气用专用接头，插不错；"},{"t":"p","x":"2. 氧气流量计放最下游：其他气体泄漏也不会把氧冲淡；"},{"t":"p","x":"3. 氧浓度监测 + 低氧报警：FiO2 低于设定就报警；"},{"t":"p","x":"4. 术前核对气源、备好备用氧。"},{"t":"q","x":"> 记忆：**接头不通、氧气在下、浓度报警、术前核对**。"},{"t":"p","x":"**2. 流量控制**"},{"t":"li","x":"**流量控制阀**：针阀，调各气体流量。"},{"t":"li","x":"**转子流量计**：读**浮子顶端**对应刻度，必须垂直放置。"},{"t":"li","x":"**快速充氧**：不经蒸发器，直接给氧，约 **35~75 L/min**；用于预充氧、紧急通气。"},{"t":"li","x":"注意：长时间按压可致**气压伤**，小儿尤其小心。"},{"t":"p","x":"**3. 麻醉蒸发器**"},{"t":"img","alt":"蒸发器分流","src":"figs/蒸发器分流.png"},{"t":"li","x":"**一句话原理**：载气分两路，一路经蒸发室带出药蒸气，一路走旁路，两路混合后输出；改变分流比就改变浓度。"},{"t":"li","x":"**使用四条**："},{"t":"p","x":"1. 药物专用、有颜色标识，加药口防错；"},{"t":"p","x":"2. 装在**回路外、新鲜气体入口处**；"},{"t":"p","x":"3. 有**防倒灌**装置，不能串联使用；"},{"t":"p","x":"4. 用前查药名、液位、是否锁定、有无泄漏。"},{"t":"li","x":"**影响输出浓度的因素**：温度、载气流量、压力（大气压/背压）、药物本身、载气组成。"},{"t":"p","x":"口诀：**温、流、压、药、载**。"},{"t":"p","x":"**4. 麻醉回路**"},{"t":"img","alt":"循环回路","src":"figs/循环回路.png"},{"t":"p","x":"**循环回路组成**：新鲜气体入口、吸气单向阀、波纹管、Y 型接头、呼气单向阀、储气囊、CO2 吸收罐、APL 阀、呼气流量传感器。"},{"t":"table","rows":[["分类","新鲜气流量","重复吸入"],["开放","大","无"],["半开放","较大","部分"],["半紧闭","小于分钟通气量","部分 + CO2 吸收"],["紧闭","接近氧耗量","全部 + CO2 吸收"]]},{"t":"li","x":"**优点**：省药省气、保温保湿、减少污染。"},{"t":"li","x":"**缺点**：阻力和死腔增加、钠石灰失效不易发现、结构复杂、消毒麻烦。"},{"t":"li","x":"**钠石灰**：吸收 CO2，反应放热；失效表现为变色、变硬、产热减少；理想吸收剂要求“容量大、速度快、无有害产物、粉尘少、变色明显”。"},{"t":"li","x":"注意：钠石灰与七氟烷可生成**化合物 A**，低流量麻醉时留意。"},{"t":"p","x":"**5. 残气清除系统**"},{"t":"p","x":"收集装置（靠近病人端）→ 输送管道 → 排放装置（排风口/活性炭），配有正压/负压释放阀。"},{"t":"p","x":"**6. 监测与报警**"},{"t":"p","x":"常规监测：FiO2、气道压、通气量（潮气量/分钟通气量）、麻醉气体浓度、呼末二氧化碳、气源与电源状态。"}]},{"id":"e11-s3","title":"三、用前检查（必考，按顺序背）","meta":"","blocks":[{"t":"table","rows":[["步骤","查什么","不合格怎么办"],["① 气源","氧气/空气/笑气压力、管道接对","压力不足换备用氧，接错立即纠正"],["② 备用氧","备用瓶是否满、快速充氧是否可用","换满瓶"],["③ 气密性","堵 Y 型接头加压，看是否漏气","查接头、更换漏气部件"],["④ 单向阀","吸、呼气阀活动是否正常","清洗或更换"],["⑤ 吸收罐","钠石灰是否充足、是否失效","更换钠石灰"],["⑥ 蒸发器","药名、液位、锁定、泄漏","加药、换药、停用故障蒸发器"],["⑦ 报警","氧浓度、气道压、通气量上下限","按病人情况重设"],["⑧ 监护","监护仪、EtCO2、气体监测","检修后再麻醉"]]},{"t":"p","x":"口诀：**源、备、密、阀、罐、药、报、监**。"}]},{"id":"e11-s4","title":"四、常见报警与处理","meta":"","blocks":[{"t":"table","rows":[["报警","常见原因","处理"],["氧浓度低","气源错误、氧流量不足、氧电池失效","查气源、加氧流量、校准或换氧电池"],["气道压高","管路打折、分泌物、支气管痉挛、气胸","查管路、吸痰、解痉、排查气胸"],["气道压低","接头脱落、套囊漏气、回路漏气","查接头与套囊、做气密"],["通气量低","漏气、呼吸抑制、肌松残余","查漏气、辅助通气、拮抗"],["气源压力低","中心供氧故障、钢瓶用尽","换备用氧、报修"]]}]},{"id":"e11-s5","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"组成：**气、流、蒸、回、残、监**"},{"t":"li","x":"用前检查：**源、备、密、阀、罐、药、报、监**"},{"t":"li","x":"蒸发器影响因素：**温、流、压、药、载**"},{"t":"li","x":"氧气防错：**接头不通、氧气在下、浓度报警、术前核对**"},{"t":"li","x":"回路分类：**开、半开、半紧、紧——看新鲜气量和重复吸入**"},{"t":"li","x":"钠石灰：**容量大、速度快、无有害物、粉尘少、变色明**"}]}]},{"id":"e12","title":"第十二章 呼吸机","meta":"","sections":[{"id":"e12-s1","title":"一、呼吸机的组成（掌握）","meta":"","blocks":[{"t":"table","rows":[["部分","作用","常考点"],["动力系统","气源驱动（压缩空气/氧气）或电机驱动","气源压力、断电断气保护"],["控制系统","空氧混合器、流量阀、呼气阀","空氧混合、吸气阀/呼气阀"],["病人回路","吸气支路、呼气支路、湿化器","管路连接、积水杯"],["监测与报警","压力、容量、氧浓度、窒息","报警原因与处理"]]},{"t":"p","x":"口诀：**动、控、回、监**。"}]},{"id":"e12-s2","title":"二、通气参数（掌握，数字要记）","meta":"","blocks":[{"t":"table","rows":[["参数","常用范围","说明"],["潮气量 VT","6~8 ml/kg（理想体重）","保护性通气；麻醉中常用 8~10"],["呼吸频率 f","12~20 次/分","成人"],["吸呼比 I:E","1:1.5~1:2","反比通气用于 ARDS"],["PEEP","3~5 cmH2O（生理性）","防止肺泡萎陷"],["触发灵敏度","-1~-2 cmH2O 或 2 L/min","太敏感→误触发；太迟钝→费力气"],["气道峰压","一般 <30 cmH2O","过高→气压伤"],["平台压","<30 cmH2O","反映肺泡压"]]},{"t":"p","x":"口诀：**量、率、比、压、触**（潮气量、频率、吸呼比、PEEP/压力、触发）。"}]},{"id":"e12-s3","title":"三、一个通气周期的四个过程（掌握）","meta":"","blocks":[{"t":"img","alt":"通气周期","src":"figs/通气周期.png"},{"t":"p","x":"1. **吸气启动**：时间触发（按频率送气）、压力触发、流量触发；"},{"t":"p","x":"2. **吸气相**：机器送气，压力上升（定容）或维持设定压力（定压）；"},{"t":"p","x":"3. **吸气→呼气切换**：时间切换、容量切换、压力切换、流量切换；"},{"t":"p","x":"4. **呼气相**：靠胸肺弹性回缩，呼气末由 PEEP 维持一定正压。"},{"t":"q","x":"> 记忆：**启、吸、切、呼**。"}]},{"id":"e12-s4","title":"四、通气模式（掌握，难点）","meta":"","blocks":[{"t":"img","alt":"通气模式","src":"figs/通气模式.png"},{"t":"p","x":"**1. 完全通气支持**"},{"t":"table","rows":[["模式","给什么","什么在变","特点"],["容量控制 VCV","定潮气量、定流速","压力随顺应性变","通气量有保证；压力可能过高"],["压力控制 PCV","定吸气压力","潮气量随顺应性变","人机同步好、减速波；潮气量不保证"]]},{"t":"p","x":"**2. 部分通气支持**"},{"t":"li","x":"**SIMV（同步间歇指令通气）**：按设定频率给指令通气，两次指令之间允许病人自主呼吸。"},{"t":"li","x":"**PSV（压力支持通气）**：病人触发后，机器给一个设定的压力支持，潮气量由病人自己决定。"},{"t":"li","x":"**CPAP（持续气道正压）**：全程自主呼吸，只维持一个恒定的气道正压，没有指令通气。"},{"t":"p","x":"**易混**："},{"t":"li","x":"**SIMV vs CPAP**：SIMV 有指令通气，CPAP 没有；"},{"t":"li","x":"**PCV vs PSV**：PCV 由机器按频率送气，PSV 必须由病人触发；"},{"t":"li","x":"**VCV vs PCV**：一个保证容量、一个保证压力。"},{"t":"p","x":"口诀：**容控看压力，压控看容量；SIMV 有指令，CPAP 全靠自己。**"}]},{"id":"e12-s5","title":"五、常见报警与处理（熟悉）","meta":"","blocks":[{"t":"table","rows":[["报警","常见原因","处理"],["气道压高","管路打折、分泌物、支气管痉挛、气胸、人机对抗","查管路、吸痰、解痉、镇静、排查气胸"],["气道压低/漏气","接头脱落、套囊漏气、回路漏气","查接头与套囊、做气密"],["通气量低","漏气、自主呼吸弱、参数设置不当","查漏气、调参数、辅助通气"],["窒息报警","病人无自主呼吸且机器未送气","立即手动通气、查模式与触发"],["氧浓度低","气源错误、空氧混合器故障","查气源、换备用氧"],["气源/电源报警","中心供气故障、停电","备用氧、备用电源"]]}]},{"id":"e12-s6","title":"六、用前检查（掌握）","meta":"","blocks":[{"t":"p","x":"1. **气源**：氧气、空气压力与连接；"},{"t":"p","x":"2. **管路**：吸气/呼气支路接对、无打折、积水杯清空；"},{"t":"p","x":"3. **模拟肺**：接模拟肺试通气，看潮气量与压力；"},{"t":"p","x":"4. **参数**：模式、潮气量、频率、吸呼比、PEEP、报警限；"},{"t":"p","x":"5. **报警**：窒息、压力上下限、氧浓度；"},{"t":"p","x":"6. **湿化与附件**：湿化罐、过滤器、呼末采样管。"},{"t":"p","x":"口诀：**源、路、肺、参、报、湿**。"}]},{"id":"e12-s7","title":"十、口诀","meta":"","blocks":[{"t":"li","x":"组成：**动、控、回、监**"},{"t":"li","x":"参数：**量、率、比、压、触**"},{"t":"li","x":"通气周期：**启、吸、切、呼**"},{"t":"li","x":"模式：**容控看压力，压控看容量；SIMV 有指令，CPAP 靠自己**"},{"t":"li","x":"报警：**压、量、窒、氧、源**"}]}]},{"id":"e13","title":"第十三章 医用输注设备","meta":"","sections":[{"id":"e13-s1","title":"一、分类与驱动（掌握）","meta":"","blocks":[{"t":"table","rows":[["类型","用途","驱动"],["输液泵","持续输注液体/药物","蠕动泵、活塞泵"],["注射泵","精确推注小容量药液","步进电机推动注射器"],["镇痛泵（PCA）","病人自控镇痛","电子泵/机械泵"],["靶控泵（TCI）","按靶浓度输注","微机控制注射泵"]]},{"t":"p","x":"**步进电机**：把电脉冲转换成角位移，每个脉冲走固定角度，因此推注量精确、可编程。"}]},{"id":"e13-s2","title":"二、输液泵（熟悉）","meta":"","blocks":[{"t":"li","x":"蠕动式：滚轮挤压管路，推动液体；"},{"t":"li","x":"优点：可大容量、可连续；缺点：精度受管路弹性影响。"},{"t":"li","x":"关键：**专用管路**、排气、防止空液报警失灵。"}]},{"id":"e13-s3","title":"三、注射泵（熟悉）","meta":"","blocks":[{"t":"li","x":"步进电机推动注射器活塞，按 ml/h 给药；"},{"t":"li","x":"精度高，适合血管活性药、麻醉药；"},{"t":"li","x":"注意：注射器规格要匹配、更换时防断开、避免堵塞报警延迟。"}]},{"id":"e13-s4","title":"四、镇痛泵（PCA）（熟悉）","meta":"","blocks":[{"t":"li","x":"病人按需给药，设定**单次剂量、锁定时间、背景输注、每小时限量**；"},{"t":"li","x":"优点：个体化镇痛；风险：过量、呼吸抑制。"}]},{"id":"e13-s5","title":"五、靶控输注（TCI）（掌握）","meta":"","blocks":[{"t":"li","x":"**原理一句话**：以药代动力学模型为基础，微机控制泵速，使**血浆或效应室浓度**达到并维持设定值。"},{"t":"li","x":"类型：血浆靶控、效应室靶控；"},{"t":"li","x":"优点：浓度平稳、可控、苏醒可预测；"},{"t":"li","x":"缺点：依赖模型、个体差异、设备成本。"}]},{"id":"e13-s6","title":"九、口诀","meta":"","blocks":[{"t":"li","x":"三类泵：**输、注、镇痛**"},{"t":"li","x":"TCI：**模型 + 微机 + 靶浓度**"},{"t":"li","x":"PCA 四参数：**单次、锁定、背景、限量**"}]}]},{"id":"e14","title":"第十四章 体外辅助循环设备","meta":"","sections":[{"id":"e14-s1","title":"一、人工心肺机（掌握）","meta":"","blocks":[{"t":"table","rows":[["部件","作用"],["血泵","代替心脏泵血：滚压泵、离心泵"],["氧合器","代替肺换气：鼓泡式、膜式（常用）"],["热交换器","调节血液温度"],["储血器/回收系统","收集、过滤、回输血液"],["监测与安全装置","压力、气泡、温度、流量"]]},{"t":"p","x":"**滚压泵**：挤压管路推进血液，流量与转速相关；**离心泵**：靠离心力，对血液破坏小。"}]},{"id":"e14-s2","title":"二、ECMO（掌握，重点）","meta":"","blocks":[{"t":"li","x":"**原理**：把静脉血引出体外，经**膜肺**氧合并排出 CO2，再由泵回输体内，暂时替代心肺功能。"},{"t":"li","x":"**模式**："},{"t":"li","x":"**V-V ECMO**：只替代肺（呼吸支持），用于严重呼吸衰竭；"},{"t":"li","x":"**V-A ECMO**：同时替代心和肺（循环 + 呼吸支持），用于心源性休克。"},{"t":"li","x":"主要设备：离心泵、膜式氧合器、管路、氧合监测、变温水箱。"},{"t":"li","x":"并发症：出血、血栓、感染、溶血、肢体缺血。"}]},{"id":"e14-s3","title":"三、主动脉内球囊反搏（IABP）（掌握）","meta":"","blocks":[{"t":"li","x":"**原理**：球囊置于降主动脉，**舒张期充气**→提高舒张压、增加冠脉灌注；**收缩期放气**→降低后负荷、减少心肌耗氧。"},{"t":"li","x":"触发：ECG 或压力触发，需与心动周期同步。"},{"t":"li","x":"适应证：心源性休克、高危冠脉介入、心脏术后低心排。"},{"t":"li","x":"禁忌：主动脉瓣关闭不全、主动脉夹层、严重外周血管病变。"}]},{"id":"e14-s4","title":"四、心室辅助装置（VAD）（了解）","meta":"","blocks":[{"t":"li","x":"定义：部分或全部替代心室泵血的机械装置；"},{"t":"li","x":"分类：左心室辅助（LVAD）、右心室辅助（RVAD）、双心室辅助（BiVAD）；按血流分搏动式、连续流式。"}]},{"id":"e14-s5","title":"八、口诀","meta":"","blocks":[{"t":"li","x":"心肺机：**泵、氧、温、储、监**"},{"t":"li","x":"ECMO：**V-V 管肺，V-A 管心肺**"},{"t":"li","x":"IABP：**舒充缩放**"}]}]},{"id":"e15","title":"第十五章 血液净化和血液回收设备","meta":"","sections":[{"id":"e15-s1","title":"一、连续性血液净化（CRRT）（掌握）","meta":"","blocks":[{"t":"p","x":"**概念**：缓慢、连续地清除体内多余水分和溶质，替代部分肾功能。"},{"t":"p","x":"**临床功能**："},{"t":"p","x":"1. 清除代谢废物（尿素氮、肌酐）；"},{"t":"p","x":"2. 清除中分子、炎症介质；"},{"t":"p","x":"3. 纠正水、电解质和酸碱失衡；"},{"t":"p","x":"4. 控制容量（脱水）；"},{"t":"p","x":"5. 营养支持时的液体管理。"},{"t":"p","x":"**系统组成**：血泵、滤器、置换液/透析液、抗凝（肝素/枸橼酸）、监测与报警。"},{"t":"p","x":"**滤器结构**：中空纤维膜，血液走纤维内、透析液走纤维外，靠**弥散、对流、吸附**清除溶质。"}]},{"id":"e15-s2","title":"二、血液净化类型（了解）","meta":"","blocks":[{"t":"li","x":"血液透析（HD）：以弥散为主，清除小分子；"},{"t":"li","x":"血液滤过（HF）：以对流为主，清除中分子；"},{"t":"li","x":"血液透析滤过（HDF）：两者结合；"},{"t":"li","x":"血浆置换：分离并替换血浆。"}]},{"id":"e15-s3","title":"三、自体血回收（掌握）","meta":"","blocks":[{"t":"p","x":"**原理**：术中收集术野失血 → 抗凝 → 过滤 → **离心分离并洗涤** → 得到浓缩红细胞 → 回输。"},{"t":"p","x":"**优点**：避免异体输血风险、节约血源、适合大出血手术。"},{"t":"p","x":"**禁忌/慎用**："},{"t":"li","x":"术野污染（感染、开放性创伤＞数小时）；"},{"t":"li","x":"恶性肿瘤术野（可能回输肿瘤细胞）；"},{"t":"li","x":"羊水、脂肪、凝血酶等污染；"},{"t":"li","x":"大量溶血、肝素化病人需谨慎。"}]},{"id":"e15-s4","title":"七、口诀","meta":"","blocks":[{"t":"li","x":"CRRT：**慢、连、稳**"},{"t":"li","x":"清除三方式：**弥散、对流、吸附**"},{"t":"li","x":"回收四步：**收、抗、滤、洗**"},{"t":"li","x":"回收禁忌：**污染、肿瘤、羊水脂肪**"}]}]},{"id":"e17","title":"第十七章 疼痛诊疗设备","meta":"","sections":[{"id":"e17-s1","title":"一、臭氧治疗设备（掌握）","meta":"","blocks":[{"t":"li","x":"**组成**：医用氧气源 → 臭氧发生器 → 浓度调节与显示 → 输出（注射器/导管）。"},{"t":"li","x":"**机理一句话**：臭氧是强氧化剂，可**抗炎、镇痛、改善局部循环、促进组织修复**。"},{"t":"li","x":"常用：关节腔注射、椎间盘内注射、软组织痛点注射。"},{"t":"li","x":"**注意**："},{"t":"li","x":"浓度要精确，过高损伤组织；"},{"t":"li","x":"**不能吸入**，操作环境要通风；"},{"t":"li","x":"现用现制，臭氧易分解。"}]},{"id":"e17-s2","title":"二、射频热凝（掌握）","meta":"","blocks":[{"t":"li","x":"**原理一句话**：高频交流电通过电极，使局部组织产热（通常 60~90℃），**选择性毁损痛觉神经纤维**，阻断疼痛传导。"},{"t":"li","x":"设备：射频仪、射频电极、套管、温度监测。"},{"t":"li","x":"优点：定位准确、创伤小、可重复。"},{"t":"li","x":"适应证：三叉神经痛、腰椎小关节痛、交感神经相关疼痛。"},{"t":"li","x":"注意：温度与时间要控制，避免损伤运动神经。"}]},{"id":"e17-s3","title":"三、椎间孔镜（了解）","meta":"","blocks":[{"t":"li","x":"定义：经椎间孔置入的内镜系统，用于椎间盘突出等疾病的微创手术。"},{"t":"li","x":"组成：内镜、光源、摄像、工作通道、器械。"},{"t":"li","x":"优点：创伤小、恢复快；要求术者经验。"}]},{"id":"e17-s4","title":"七、口诀","meta":"","blocks":[{"t":"li","x":"臭氧：**抗炎、镇痛、改善循环**"},{"t":"li","x":"射频：**高频产热、毁损痛觉**"},{"t":"li","x":"注意：**浓度、温度、别吸**"}]}]},{"id":"e18","title":"第十八章 医疗设备安全管理","meta":"","sections":[{"id":"e18-s1","title":"一、医疗器械安全管理（掌握）","meta":"","blocks":[{"t":"p","x":"**概念**：为保证医疗器械安全、有效使用，对设备的**采购、验收、使用、维护、报废**全过程进行管理。"},{"t":"p","x":"**涉及内容**：法规制度、人员培训、使用登记、维护保养、消毒灭菌、不良事件报告。"}]},{"id":"e18-s2","title":"三、法规与组织（了解）","meta":"","blocks":[{"t":"p","x":"依据《医疗器械监督管理条例》等法规；医院设备科/临床工程科负责采购、验收、维修；临床科室负责日常使用与保养。"}]},{"id":"e18-s3","title":"四、麻醉设备的保养（掌握）","meta":"","blocks":[{"t":"li","x":"**目的**：保证设备性能、延长寿命、防止故障。"},{"t":"li","x":"**要求**：专人负责、定期检查、做好记录。"},{"t":"li","x":"**内容**："},{"t":"p","x":"1. 每日：外观、气源、管路、报警；"},{"t":"p","x":"2. 每周/每月：气密性、传感器校准、电池；"},{"t":"p","x":"3. 定期：更换耗材（钠石灰、过滤器、管路）；"},{"t":"p","x":"4. 故障及时报修，禁止“带病工作”。"}]},{"id":"e18-s4","title":"五、消毒与灭菌（熟悉）","meta":"","blocks":[{"t":"table","rows":[["概念","含义"],["清洁","去除污物，是消毒灭菌的前提"],["消毒","杀灭病原微生物（不含芽孢）"],["灭菌","杀灭一切微生物，包括芽孢"]]},{"t":"p","x":"方法：高温高压、环氧乙烷、低温等离子、化学消毒剂。**喉镜片、导管等按说明书选择**；一次性器械不得重复使用。"}]},{"id":"e18-s5","title":"九、口诀","meta":"","blocks":[{"t":"li","x":"风险：**人、机、环、管**"},{"t":"li","x":"概念：**清洁 → 消毒 → 灭菌**（灭菌含芽孢）"},{"t":"li","x":"保养：**日查、期校、按期换、坏了修**"}]}]}];
+const SUBJECT_NOTES = {"anesth": NOTES, "equip": NOTES_EQUIP};
+
+/* 麻醉设备学 演示题库（第十一章 麻醉机） */
+const DEMO_EQUIP=[{"type":"term","chapter":"第一章 绪论","stem":"麻醉设备学","answer":"研究麻醉、复苏和疼痛诊疗相关设备的结构、原理、性能与使用维护，以及设备与人体相互作用的学科。 ---","keys":[],"note":"e1-s1"},{"type":"short","chapter":"第一章 绪论","stem":"麻醉设备学的任务是什么？","points":["① 掌握设备结构与原理。","② 正确选择、使用和调节设备。\n补充：包括参数设置和报警处理。","③ 做好用前检查、维护和消毒。\n补充：防止交叉感染和设备故障。","④ 识别设备隐患，了解新技术。---"],"note":"e1-s2"},{"type":"choice","chapter":"第一章 绪论","stem":"麻醉设备学主要研究","opts":["麻醉药物的代谢","麻醉设备的结构、原理与使用","手术操作技巧","护理常规","医院管理"],"ans":"B","exp":"研究对象是设备本身。","note":"e1-s1"},{"type":"choice","chapter":"第一章 绪论","stem":"下列不属于麻醉设备范畴的是","opts":["麻醉机","呼吸机","输注泵","手术刀片","监护仪"],"ans":"D","exp":"手术刀片属于手术器械，不是麻醉设备。","note":"e1-s1"},{"type":"choice","chapter":"第一章 绪论","stem":"设备使用不当最严重的后果之一是","opts":["病人紧张","缺氧","费用增加","手术时间延长","记录不全"],"ans":"B","exp":"设备故障可导致缺氧等致命后果。","note":"e1-s3"},{"type":"choice","chapter":"第一章 绪论","stem":"麻醉前设备检查的目的是","opts":["应付检查","保证设备正常、病人安全","缩短手术时间","节约耗材","提高收费"],"ans":"B","exp":"检查是为了保证安全和设备可用。","note":"e1-s3"},{"type":"term","chapter":"第二章 医学仪器基础知识","stem":"传感器","answer":"能把物理量或化学量转换成电信号输出的器件，是医学仪器获取生理信息的部分。","keys":[],"note":"e2-s1"},{"type":"term","chapter":"第二章 医学仪器基础知识","stem":"分辨率","answer":"仪器能够分辨的被测量的最小变化量，反映测量的精细程度。 ---","keys":[],"note":"e2-s3"},{"type":"short","chapter":"第二章 医学仪器基础知识","stem":"医学仪器由哪几部分组成？","points":["① 传感器：拾取生理信号。","② 信号处理：放大、滤波、转换。","③ 显示与记录：波形和数值。","④ 控制与报警：参数设置、越限报警。","⑤ 电源：供电与备电。"],"note":"e2-s2"},{"type":"short","chapter":"第二章 医学仪器基础知识","stem":"医疗器械如何分类？","points":["① Ⅰ类：风险低，一般管理。","② Ⅱ类：风险中等，严格控制。\n补充：监护仪、输液泵多属此类。","③ Ⅲ类：风险高，特别措施。\n补充：起搏器、人工心肺机等。---"],"note":"e2-s4"},{"type":"choice","chapter":"第二章 医学仪器基础知识","stem":"医学仪器中把生理信号转换成电信号的部分是","opts":["显示器","传感器","电源","报警器","记录仪"],"ans":"B","exp":"传感器负责拾取并转换信号。","note":"e2-s1"},{"type":"choice","chapter":"第二章 医学仪器基础知识","stem":"仪器能分辨的最小变化称为","opts":["量程","精度","分辨率","灵敏度","漂移"],"ans":"C","exp":"分辨率是最小可分辨变化。","note":"e2-s3"},{"type":"choice","chapter":"第二章 医学仪器基础知识","stem":"监护仪一般属于医疗器械分类中的","opts":["Ⅰ类","Ⅱ类","Ⅲ类","不属于医疗器械","无法分类"],"ans":"B","exp":"监护仪属Ⅱ类。","note":"e2-s4"},{"type":"choice","chapter":"第二章 医学仪器基础知识","stem":"下列属于Ⅲ类医疗器械的是","opts":["纱布","绷带","心脏起搏器","听诊器","体温计"],"ans":"C","exp":"起搏器风险高，属Ⅲ类。","note":"e2-s4"},{"type":"choice","chapter":"第二章 医学仪器基础知识","stem":"信号处理的主要作用是","opts":["放大、滤波、转换","显示图像","供电","报警","存储"],"ans":"A","exp":"放大、滤波、模数转换。","note":"e2-s2"},{"type":"choice","chapter":"第二章 医学仪器基础知识","stem":"仪器长时间使用后读数缓慢偏移称为","opts":["漂移","分辨率下降","量程不足","灵敏度高","响应快"],"ans":"A","exp":"零点或读数缓慢变化即漂移。","note":"e2-s3"},{"type":"term","chapter":"第三章 呼吸功能监测仪器","stem":"呼气末二氧化碳分压（EtCO2）","answer":"呼气末肺泡气的二氧化碳分压，正常 35~45 mmHg，反映通气、循环和代谢状态。","keys":["45 mmHg"],"note":"e3-s4"},{"type":"term","chapter":"第三章 呼吸功能监测仪器","stem":"脉搏血氧饱和度（SpO2）","answer":"通过红光与红外光吸收比，无创连续测得的动脉血氧饱和度，正常 95%~100%。","keys":["95%","100%"],"note":"e3-s1"},{"type":"term","chapter":"第三章 呼吸功能监测仪器","stem":"旁流式监测","answer":"从呼吸回路旁路持续抽取气样送入传感器分析的方法，常用于 CO2 和麻醉气体监测。 ---","keys":[],"note":"e3-s4"},{"type":"short","chapter":"第三章 呼吸功能监测仪器","stem":"EtCO2 波形消失或突然下降，常见于什么？","points":["① 导管脱出或误入食管：波形突然消失。\n补充：立即听诊、看胸廓、重新确认位置。","② 回路断开或漏气：EtCO2 迅速降到零。\n补充：查接头和管路。","③ 心跳骤停、肺栓塞：CO2 突然大幅下降。\n补充：结合血压、ECG 判断，立即抢救。"],"note":"e3-s4"},{"type":"short","chapter":"第三章 呼吸功能监测仪器","stem":"脉搏血氧监测的影响因素有哪些？","points":["① 末梢灌注：休克、低温、血管收缩时信号弱。\n补充：换部位、保暖后再测。","② 光学干扰：指甲油、染料、强光。\n补充：去掉指甲油、遮挡强光。","③ 异常血红蛋白：碳氧血红蛋白、高铁血红蛋白。\n补充：读数不可靠，需查血气。","④ 其他：静脉淤血、活动、电刀干扰。"],"note":"e3-s5"},{"type":"short","chapter":"第三章 呼吸功能监测仪器","stem":"监测气道压有什么意义？","points":["① 峰压升高：提示气道阻力增加或管路问题。\n补充：分泌物、痉挛、打折、气胸。","② 平台压升高：提示肺顺应性下降。\n补充：肺水肿、肺不张、腹胀。","③ 压力过低：提示漏气或脱管。\n补充：接头、套囊、回路。---"],"note":"e3-s2"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"成人 EtCO2 的正常范围是","opts":["20~25 mmHg","25~30 mmHg","35~45 mmHg","50~60 mmHg","60~70 mmHg"],"ans":"C","exp":"正常 EtCO2 35~45 mmHg。","note":"e3-s1"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"确认气管导管在气管内最可靠的指标是","opts":["胸廓起伏","听诊双肺","持续 EtCO2 波形","导管深度","套囊充气"],"ans":"C","exp":"持续 EtCO2 波形是确认导管在气管内最可靠的指标之一。","note":"e3-s4"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"脉搏血氧仪使用的两种光是","opts":["红光和红外光","紫外光和红光","蓝光和绿光","X 线和红外光","激光和微波"],"ans":"A","exp":"红光 660 nm、红外光 940 nm。","note":"e3-s5"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"下列最不影响 SpO2 读数的是","opts":["末梢灌注差","指甲油","碳氧血红蛋白","病人身高","静脉淤血"],"ans":"D","exp":"身高不影响 SpO2 读数。","note":"e3-s1"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"旁流式 CO2 监测的采样流量一般为","opts":["5~10 ml/min","50~200 ml/min","1~2 L/min","5 L/min","10 L/min"],"ans":"B","exp":"旁流采样 50~200 ml/min。","note":"e3-s4"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"平台压升高主要反映","opts":["气道阻力增加","肺顺应性下降","导管脱出","漏气","氧浓度低"],"ans":"B","exp":"平台压反映肺顺应性，升高提示顺应性下降。","note":"e3-s2"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"EtCO2 突然升高，最可能是","opts":["导管脱出","心跳骤停","恶性高热","回路断开","肺栓塞"],"ans":"C","exp":"恶性高热时 CO2 产生增加，EtCO2 升高。","note":"e3-s4"},{"type":"choice","chapter":"第三章 呼吸功能监测仪器","stem":"通气量监测中，潮气量由什么得到","opts":["流量对时间积分","压力乘以时间","频率乘以压力","氧浓度换算","直接测量胸围"],"ans":"A","exp":"流量对时间积分得到潮气量。","note":"e3-s3"},{"type":"term","chapter":"第四章 循环功能监测仪器","stem":"无创血压监测（NIBP）","answer":"用袖带充放气、以振荡法间接测量动脉血压的方法，间断、无创。","keys":[],"note":"e4-s2"},{"type":"term","chapter":"第四章 循环功能监测仪器","stem":"有创血压监测（IBP）","answer":"经动脉穿刺置管、连接换能器直接测量动脉压的方法，可连续监测并反复采血。","keys":[],"note":"e4-s2"},{"type":"term","chapter":"第四章 循环功能监测仪器","stem":"Wilson 中心电端","answer":"由三个肢体导联各经 5 kΩ 电阻连接形成的参考电位，用作胸前导联的“零”点。 ---","keys":[],"note":"e4-s1"},{"type":"short","chapter":"第四章 循环功能监测仪器","stem":"有创动脉压监测的适应证和并发症？","points":["① 适应证：大手术、休克、需频繁血气、用血管活性药。\n补充：体外循环、嗜铬细胞瘤、严重创伤。","② 并发症：血栓、远端缺血、血肿、感染。\n补充：还有空气栓塞、假性动脉瘤。","③ 预防：严格无菌、固定牢靠、定期观察末梢。\n补充：发现末梢苍白、发凉要及时处理。"],"note":"e4-s2"},{"type":"short","chapter":"第四章 循环功能监测仪器","stem":"无创血压和有创血压各有什么优缺点？","points":["① 无创：无创伤、方便，但不连续。\n补充：低血压、心律失常时读数不准。","② 有创：连续、准确，可采血，但有创伤。\n补充：需要置管和校零，有并发症风险。","③ 选择：一般手术用无创，危重和大手术用有创。"],"note":"e4-s2"},{"type":"short","chapter":"第四章 循环功能监测仪器","stem":"测量心排量有哪些方法？","points":["① 热稀释法：注冷盐水测温度变化。\n补充：需要肺动脉导管，是经典方法。","② Fick 法：按氧耗和动静脉氧差计算。\n补充：理论金标准，临床少用。","③ 脉搏轮廓分析：由动脉波形推算。\n补充：微创连续，近年常用。","④ 超声：测主动脉血流。\n补充：无创，依赖操作者经验。---"],"note":"e4-s3"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"有创动脉压监测首选的穿刺部位是","opts":["股动脉","桡动脉","肱动脉","足背动脉","颈动脉"],"ans":"B","exp":"桡动脉位置表浅、易穿刺、并发症少，首选。","note":"e4-s2"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"桡动脉穿刺前应做的试验是","opts":["Allen 试验","屏气试验","抬腿试验","压迫试验","冷加压试验"],"ans":"A","exp":"Allen 试验评估尺动脉侧支循环。","note":"e4-s2"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"无创血压袖带宽度一般约为上臂周径的","opts":["10%","20%","40%","60%","80%"],"ans":"C","exp":"袖带宽度约为上臂周径 40%。","note":"e4-s2"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"无创血压振荡法测得最准的是","opts":["收缩压","舒张压","平均动脉压","脉压","中心静脉压"],"ans":"C","exp":"振荡法振幅最大处对应平均动脉压，最准。","note":"e4-s2"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"关于有创血压，错误的是","opts":["可连续监测","可反复采血","需要校零","没有并发症","休克时更准确"],"ans":"D","exp":"有创监测有血栓、感染等并发症。","note":"e4-s2"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"Wilson 中心电端由几个肢体电极组成","opts":["1 个","2 个","3 个","4 个","5 个"],"ans":"C","exp":"三个肢体电极经 5 kΩ 电阻相连。","note":"e4-s1"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"热稀释法测心排量需要","opts":["中心静脉导管","肺动脉导管","动脉穿刺","超声探头","食道探头"],"ans":"B","exp":"热稀释法需 Swan-Ganz 肺动脉导管。","note":"e4-s3"},{"type":"choice","chapter":"第四章 循环功能监测仪器","stem":"动脉压波形降支上的切迹称为","opts":["重搏切迹","上升支","收缩峰","平台","基线"],"ans":"A","exp":"降支上的切迹为重搏切迹。","note":"e4-s2"},{"type":"term","chapter":"第五章 麻醉深度监测仪器","stem":"脑电双频谱指数（BIS）","answer":"由脑电双频谱分析得到的 0~100 指数，反映麻醉深度，40~60 为适宜范围。","keys":[],"note":"e5-s2"},{"type":"term","chapter":"第五章 麻醉深度监测仪器","stem":"听觉诱发电位（AEP）","answer":"给声刺激后记录的脑电诱发电位，用于评估麻醉深度和术中知晓风险。","keys":[],"note":"e5-s3"},{"type":"term","chapter":"第五章 麻醉深度监测仪器","stem":"熵指数","answer":"由前额脑电计算的反应熵（RE）和状态熵（SE），数值越低麻醉越深。 ---","keys":[],"note":"e5-s4"},{"type":"short","chapter":"第五章 麻醉深度监测仪器","stem":"BIS 的临床意义和影响因素？","points":["① 意义：反映镇静/麻醉深度，降低术中知晓风险。\n补充：40~60 为适宜，>60 偏浅，<40 过深。","② 影响因素：肌电、电刀、低温、低灌注。\n补充：氯胺酮、笑气可使 BIS 升高。","③ 局限：个体差异大，需结合临床体征。\n补充：不能只凭 BIS 判断麻醉深度。"],"note":"e5-s2"},{"type":"short","chapter":"第五章 麻醉深度监测仪器","stem":"麻醉深度监测的方法有哪些？","points":["① 脑电功率谱：看频率分布。","② 双频谱指数：临床最常用。","③ 听觉诱发电位：抗肌电干扰。","④ 熵指数：RE/SE 区分肌电。\n补充：都只是辅助，不能替代临床观察。---"],"note":"e5-s5"},{"type":"choice","chapter":"第五章 麻醉深度监测仪器","stem":"BIS 适宜麻醉深度一般为","opts":["80~100","60~80","40~60","20~40","0~20"],"ans":"C","exp":"40~60 为适宜麻醉深度。","note":"e5-s2"},{"type":"choice","chapter":"第五章 麻醉深度监测仪器","stem":"下列可使 BIS 升高的是","opts":["丙泊酚","七氟烷","氯胺酮","咪达唑仑","低温"],"ans":"C","exp":"氯胺酮可升高 BIS。","note":"e5-s2"},{"type":"choice","chapter":"第五章 麻醉深度监测仪器","stem":"听觉诱发电位监测的优点是","opts":["不受肌电影响","不需要电极","不需要声刺激","可替代血压监测","适用于所有病人"],"ans":"A","exp":"AEP 受肌电影响小。","note":"e5-s3"},{"type":"choice","chapter":"第五章 麻醉深度监测仪器","stem":"熵指数中 RE 与 SE 差值增大提示","opts":["麻醉过深","肌电干扰","体温过低","血压过高","电极脱落"],"ans":"B","exp":"RE 含额肌电，差值大提示肌电干扰。","note":"e5-s4"},{"type":"choice","chapter":"第五章 麻醉深度监测仪器","stem":"关于 BIS，错误的是","opts":["范围 0~100","反映镇静深度","完全不受电刀干扰","可降低术中知晓风险","需结合临床体征"],"ans":"C","exp":"BIS 会受电刀等电器干扰。","note":"e5-s2"},{"type":"choice","chapter":"第五章 麻醉深度监测仪器","stem":"麻醉加深时脑电功率谱的变化是","opts":["高频减少、低频增加","高频增加、低频减少","各频段不变","只有 α 波增加","频率整体升高"],"ans":"A","exp":"麻醉加深，高频减少、低频增加。","note":"e5-s1"},{"type":"term","chapter":"第六章 肌松监测仪器","stem":"四个成串刺激（TOF）","answer":"连续给 4 个间隔 0.5 s 的超强刺激，以第 4 个与第 1 个颤搐高度的比值评估肌松程度和残余阻滞。","keys":["0.5 s"],"note":"e6-s2"},{"type":"term","chapter":"第六章 肌松监测仪器","stem":"强直后计数（PTC）","answer":"强直刺激后间隔 1 s 再给单次刺激并计数，用于评估深度阻滞，PTC≤3 表示适合腹腔镜等深肌松。","keys":["1 s"],"note":"e6-s2"},{"type":"term","chapter":"第六章 肌松监测仪器","stem":"双短强直刺激（DBS）","answer":"两组短强直刺激，不需基础值即可判断残余肌松，适合清醒病人。 ---","keys":[],"note":"e6-s2"},{"type":"short","chapter":"第六章 肌松监测仪器","stem":"TOF 监测有什么临床意义？","points":["① 判断阻滞深度：T4 先消失，比值下降。\n补充：可指导插管和维持用药。","② 判断恢复：TOF≥0.9 才算完全恢复。\n补充：<0.7 提示残余阻滞，需拮抗。","③ 指导拔管：避免肌松残余导致通气不足。\n补充：结合临床（抬头、握力）综合判断。"],"note":"e6-s2"},{"type":"short","chapter":"第六章 肌松监测仪器","stem":"肌松监测的注意事项有哪些？","points":["① 电极位置：尺神经走行、同侧固定。\n补充：位置不对会测不到或读数偏低。","② 基础值：给药前校准。\n补充：没有基础值无法比较。","③ 温度：保持肢体温暖。\n补充：低温会增强肌松作用。","④ 一致性：每次同侧同位置。\n补充：便于前后比较。---"],"note":"e6-s3"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"临床最常用的肌松监测方式是","opts":["单次颤搐","强直刺激","四个成串刺激","强直后计数","双短强直刺激"],"ans":"C","exp":"TOF 最常用，能反映阻滞深度和恢复。","note":"e6-s2"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"TOF 的四个刺激间隔为","opts":["0.1 s","0.5 s","1 s","5 s","10 s"],"ans":"B","exp":"间隔 0.5 s，共 4 个刺激。","note":"e6-s2"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"判断肌松完全恢复，TOF 比值应达到","opts":["≥0.5","≥0.6","≥0.7","≥0.8","≥0.9"],"ans":"E","exp":"TOF≥0.9 为恢复标准。","note":"e6-s2"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"评估深度阻滞用","opts":["单次颤搐","TOF","PTC","DBS","强直刺激"],"ans":"C","exp":"PTC≤3 表示深度阻滞。","note":"e6-s2"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"双短强直刺激的特点是","opts":["需要基础值","不需要基础值","用于深度阻滞","疼痛最轻","只用于小儿"],"ans":"B","exp":"DBS 无需基础值，适合清醒病人。","note":"e6-s2"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"低温对肌松监测的影响是","opts":["作用减弱","作用增强","无影响","无法监测","只影响 TOF"],"ans":"B","exp":"低温增强肌松药作用。","note":"e6-s2"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"肌松监测电极通常贴在","opts":["正中神经","尺神经","桡神经","股神经","面神经"],"ans":"B","exp":"多选尺神经，记录拇内收肌反应。","note":"e6-s1"},{"type":"choice","chapter":"第六章 肌松监测仪器","stem":"关于 TOF，错误的是","opts":["正常比值约 1","非去极化肌松时 T4 先消失","比值 <0.7 提示残余阻滞","可用于指导拔管","不需要任何基础值"],"ans":"E","exp":"TOF 需要基础值（或参考正常值）判断抑制程度。","note":"e6-s2"},{"type":"term","chapter":"第七章 超声诊断仪器","stem":"压电效应","answer":"某些晶体在电场作用下产生形变（发射超声），受压时产生电荷（接收超声）的现象，是超声探头工作的基础。","keys":[],"note":"e7-s1"},{"type":"term","chapter":"第七章 超声诊断仪器","stem":"多普勒效应","answer":"声源与接收体相对运动引起回波频率改变的现象，频移大小可反映血流速度。","keys":[],"note":"e7-s2"},{"type":"term","chapter":"第七章 超声诊断仪器","stem":"经食管超声（TEE）","answer":"将超声探头经食管置入、从心脏后方成像的检查方法，用于心脏结构和功能的术中评估。 ---","keys":[],"note":"e7-s3"},{"type":"short","chapter":"第七章 超声诊断仪器","stem":"超声引导神经阻滞有什么优点？","points":["① 实时看到针尖和神经：定位准确。\n补充：提高阻滞成功率。","② 减少误穿血管：看到血管可避开。\n补充：降低血肿、局麻药中毒风险。","③ 可用少量局麻药：扩散看得见。\n补充：减少总剂量。","④ 无辐射、可重复：适合床旁。\n补充：也便于教学。"],"note":"e7-s4"},{"type":"short","chapter":"第七章 超声诊断仪器","stem":"TEE 的适应证和注意事项？","points":["① 适应证：心脏手术、瓣膜评估、危重病人容量评估。\n补充：心内血栓、心包积液。","② 注意：食管病变、吞咽困难者慎用。\n补充：操作需轻柔，避免损伤食管。","③ 优点：图像清晰、可连续监测。\n补充：比经胸超声更接近心脏。---"],"note":"e7-s3"},{"type":"choice","chapter":"第七章 超声诊断仪器","stem":"超声探头工作的基础是","opts":["光电效应","压电效应","多普勒效应","磁效应","热效应"],"ans":"B","exp":"压电晶体发射和接收超声。","note":"e7-s1"},{"type":"choice","chapter":"第七章 超声诊断仪器","stem":"超声频率越高，则","opts":["穿透越深、分辨率越低","穿透越浅、分辨率越高","穿透和分辨率都提高","与分辨率无关","只影响彩色"],"ans":"B","exp":"频率高→分辨率高、穿透浅。","note":"e7-s1"},{"type":"choice","chapter":"第七章 超声诊断仪器","stem":"观察浅表血管和神经，最常用的探头是","opts":["线阵探头","凸阵探头","相控阵探头","经食管探头","腔内探头"],"ans":"A","exp":"线阵高频，适合浅表结构。","note":"e7-s1"},{"type":"choice","chapter":"第七章 超声诊断仪器","stem":"彩色多普勒主要显示","opts":["组织密度","血流方向和速度","温度","氧饱和度","神经传导"],"ans":"B","exp":"彩色多普勒显示血流方向和速度。","note":"e7-s2"},{"type":"choice","chapter":"第七章 超声诊断仪器","stem":"TEE 探头置于","opts":["胸壁","食管","气管","直肠","血管内"],"ans":"B","exp":"TEE 探头经食管置入。","note":"e7-s3"},{"type":"choice","chapter":"第七章 超声诊断仪器","stem":"关于超声引导穿刺，错误的是","opts":["可实时看到针尖","可减少误穿血管","无辐射","完全不需要解剖知识","需注意无菌"],"ans":"D","exp":"仍需要扎实的解剖知识。","note":"e7-s4"},{"type":"term","chapter":"第八章 医学气体监测仪器","stem":"旁流式气体监测","answer":"从呼吸回路旁路持续抽取气样送入传感器分析的方式，不增加回路死腔。","keys":[],"note":"e8-s1"},{"type":"term","chapter":"第八章 医学气体监测仪器","stem":"主流式气体监测","answer":"传感器直接安装在呼吸回路中、气体流经传感器进行测量的方式，反应快。","keys":[],"note":"e8-s1"},{"type":"term","chapter":"第八章 医学气体监测仪器","stem":"红外吸收法","answer":"利用不同气体对特定波长红外线吸收不同的原理测定气体浓度的方法。 ---","keys":[],"note":"e8-s2"},{"type":"short","chapter":"第八章 医学气体监测仪器","stem":"影响气体监测准确性的因素有哪些？","points":["① 采样系统：管长、积水、堵塞。\n补充：定期清积水、换采样管。","② 水蒸气：冷凝水吸收气体、损坏传感器。\n补充：用干燥剂、加热采样管。","③ 环境：海拔、大气压变化。\n补充：按体积百分比显示时尤其明显。","④ 仪器：零点漂移、交叉干扰。\n补充：定期校准，注意麻醉气体干扰。"],"note":"e8-s3"},{"type":"short","chapter":"第八章 医学气体监测仪器","stem":"气体监测仪怎样校准？","points":["① 零点：通入无被测气体校准零点。\n补充：如空气或氮气。","② 量程：通入已知浓度标准气。\n补充：确认读数与标准值一致。","③ 周期：定期校准，异常时立即校准。\n补充：更换传感器后必须重新校准。---"],"note":"e8-s3"},{"type":"choice","chapter":"第八章 医学气体监测仪器","stem":"旁流式气体监测的主要优点是","opts":["不增加回路死腔","反应最快","不需要采样管","不受水汽影响","只用于小儿"],"ans":"A","exp":"旁流不增加回路死腔。","note":"e8-s1"},{"type":"choice","chapter":"第八章 医学气体监测仪器","stem":"监测呼气末二氧化碳最常用的技术是","opts":["红外吸收法","电化学法","顺磁法","质谱法","拉曼法"],"ans":"A","exp":"CO2 用红外吸收法。","note":"e8-s2"},{"type":"choice","chapter":"第八章 医学气体监测仪器","stem":"氧电池属于","opts":["红外吸收","电化学","顺磁","质谱","压电"],"ans":"B","exp":"氧电池是电化学传感器。","note":"e8-s2"},{"type":"choice","chapter":"第八章 医学气体监测仪器","stem":"采样管积水会导致","opts":["读数偏高","读数偏低或波形异常","无影响","报警消失","自动校准"],"ans":"B","exp":"积水吸收气体，读数偏低、波形异常。","note":"e8-s1"},{"type":"choice","chapter":"第八章 医学气体监测仪器","stem":"关于主流式监测，错误的是","opts":["传感器在回路上","反应快","增加死腔","适合所有小儿","无采样延迟"],"ans":"D","exp":"主流探头重、死腔大，小儿不适用。","note":"e8-s1"},{"type":"choice","chapter":"第八章 医学气体监测仪器","stem":"气体监测仪校准通常包括","opts":["只校零点","只校量程","零点和量程","不需要校准","只换传感器"],"ans":"C","exp":"零点 + 量程校准。","note":"e8-s3"},{"type":"term","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"血栓弹力图（TEG）","answer":"记录全血凝固过程中黏弹性变化的图形方法，可全面评估凝血因子、纤维蛋白原、血小板和纤溶状态。","keys":[],"note":"e9-s3"},{"type":"term","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"离子选择电极（ISE）","answer":"对特定离子有选择性响应的电极，用于测定血中钠、钾、氯、钙等电解质浓度。","keys":[],"note":"e9-s2"},{"type":"term","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"血气分析仪","answer":"用电极法测定血液 pH、PCO2、PO2 等指标，评估氧合、通气和酸碱平衡的仪器。 ---","keys":[],"note":"e9-s1"},{"type":"short","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"TEG 各参数分别反映什么？","points":["① R：反应时间，反映凝血因子。\n补充：延长提示因子不足，可补血浆。","② K 和 α 角：反映纤维蛋白原。\n补充：K 延长、α 变小提示纤维蛋白原低。","③ MA：最大振幅，反映血小板。\n补充：降低提示血小板少或功能差。","④ LY30：反映纤溶。\n补充：升高提示纤溶亢进。"],"note":"e9-s3"},{"type":"short","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"血气标本的哪些因素会影响结果？","points":["① 气泡：标本混入空气，PO2 升高、PCO2 降低。\n补充：排气泡、立即封口。","② 肝素：过多会稀释、影响 pH。\n补充：用专用肝素化注射器。","③ 时间与温度：放置过久细胞代谢。\n补充：尽快送检，必要时冰浴。","④ 采血部位与操作：动脉血、避免溶血。---"],"note":"e9-s4"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"动脉血 pH 的正常范围是","opts":["7.15~7.25","7.25~7.35","7.35~7.45","7.45~7.55","7.55~7.65"],"ans":"C","exp":"正常 pH 7.35~7.45。","note":"e9-s1"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"测定 PaCO2 常用的电极是","opts":["玻璃电极","Severinghaus 电极","Clark 电极","离子选择电极","铂电极"],"ans":"B","exp":"PCO2 用 Severinghaus 电极。","note":"e9-s1"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"血气分析仪的测定温度一般为","opts":["25℃","30℃","37℃","40℃","室温"],"ans":"C","exp":"37℃ 恒温测定，再按体温校正。","note":"e9-s1"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"TEG 中反映血小板功能的参数是","opts":["R","K","α 角","MA","LY30"],"ans":"D","exp":"MA 反映血小板数量与功能。","note":"e9-s3"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"TEG 的 R 值延长提示","opts":["血小板减少","凝血因子不足","纤溶亢进","纤维蛋白原过多","采血错误"],"ans":"B","exp":"R 延长提示凝血因子不足。","note":"e9-s3"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"血气标本混入气泡，最可能出现","opts":["PO2 升高、PCO2 降低","PO2 降低、PCO2 升高","两者都升高","两者都降低","无变化"],"ans":"A","exp":"空气 PO2 高、PCO2 低，混入气泡使 PO2 升高、PCO2 降低。","note":"e9-s1"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"测定血钾常用的方法是","opts":["红外吸收","离子选择电极","质谱","压电","比色"],"ans":"B","exp":"电解质用离子选择电极。","note":"e9-s2"},{"type":"choice","chapter":"第九章 血液电解质、酸碱和血气监测仪器","stem":"TEG 的 MA 降低，最可能需要补充","opts":["血浆","血小板","冷沉淀","抗纤溶药","鱼精蛋白"],"ans":"B","exp":"MA 低提示血小板不足。","note":"e9-s3"},{"type":"term","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"喉罩（LMA）","answer":"一种声门上气道装置，经口置入后罩住喉口，不进入声门，可用于短小手术和困难气道救援。","keys":[],"note":"e10-s3"},{"type":"term","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"双腔支气管导管（DLT）","answer":"一种可分别对两侧肺通气的导管，用于肺隔离和单肺通气，需纤支镜定位。","keys":[],"note":"e10-s5"},{"type":"term","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"气管导管","answer":"经口或经鼻置入气管、用于通气和控制气道的导管，由管体、套囊、墨菲孔和接头组成。 ---","keys":[],"note":"e10-s1"},{"type":"short","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"双腔支气管导管的适应证有哪些？","points":["① 湿肺：肺脓肿、支气管扩张、大咯血。\n补充：防止患侧血液、脓液流入健肺。","② 支气管胸膜瘘：避免气体漏入胸腔。\n补充：保证健侧通气。","③ 单肺囊肿、肺大疱：防止患侧过度通气。\n补充：避免张力性气胸。","④ 食管、胸主动脉手术：需要单肺通气。\n补充：便于手术暴露。"],"note":"e10-s5"},{"type":"short","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"喉罩的适应证和禁忌证？","points":["① 适应证：短小手术、门诊手术、困难气道救援。\n补充：也可用于气管插管前的过渡。","② 禁忌：饱胃、气道梗阻、长时间手术。\n补充：张口受限、扁桃体肥大也不宜。","③ 注意：密封压有限，正压过高会漏气、胃胀气。"],"note":"e10-s3"},{"type":"short","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"如何选择气管导管型号和深度？","points":["① 成人：男 7.5~8.5，女 7.0~7.5。\n补充：根据身高、体型调整，备小半号。","② 小儿：ID＝年龄/4＋4（不带套囊）。\n补充：带套囊为年龄/4＋3.5。","③ 深度：成人男 23 cm、女 21 cm；小儿年龄/2＋12。\n补充：插管后听诊双肺、看 EtCO2 确认。---"],"note":"e10-s4"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"成人男性经口气管插管，导管内径一般选","opts":["6.0~6.5 mm","6.5~7.0 mm","7.0~7.5 mm","7.5~8.5 mm","9.0~9.5 mm"],"ans":"D","exp":"成年男性 7.5~8.5 mm。","note":"e10-s4"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"小儿不带套囊气管导管内径的估算公式是","opts":["年龄/2＋2","年龄/3＋3","年龄/4＋4","年龄/5＋5","年龄＋4"],"ans":"C","exp":"不带套囊 ID＝年龄/4＋4。","note":"e10-s4"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"喉罩的绝对禁忌证是","opts":["短小手术","饱胃","门诊手术","困难气道","高血压"],"ans":"B","exp":"饱胃易反流误吸，是喉罩禁忌。","note":"e10-s8"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"双腔支气管导管主要用于","opts":["肺隔离和单肺通气","小儿麻醉","门诊手术","气管切开","鼻咽通气"],"ans":"A","exp":"双腔管用于肺隔离、单肺通气。","note":"e10-s5"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"口咽通气道禁用于","opts":["昏迷病人","舌后坠","清醒、有咽反射者","全麻诱导后","鼾症病人"],"ans":"C","exp":"清醒有咽反射者置入口咽通气道易恶心、喉痉挛。","note":"e10-s2"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"双腔支气管导管定位最好用","opts":["听诊","胸片","纤支镜","导管刻度","套囊压力"],"ans":"C","exp":"纤支镜是双腔管定位的金标准。","note":"e10-s5"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"关于喉罩，错误的是","opts":["属于声门上气道","不进入声门","可用于困难气道救援","正压通气无漏气","置入刺激小"],"ans":"D","exp":"喉罩密封压有限，正压过高会漏气。","note":"e10-s3"},{"type":"choice","chapter":"第十章 麻醉喉镜和光导纤维内镜","stem":"Macintosh 喉镜属于","opts":["直镜片","弯镜片","纤维镜","视频镜","硬质支气管镜"],"ans":"B","exp":"Macintosh 是弯镜片，Miller 是直镜片。","note":"e10-s6"},{"type":"term","chapter":"第十一章 麻醉机","stem":"麻醉机","answer":"是实施吸入全身麻醉和机械通气的成套设备，由供气、流量控制、蒸发器、麻醉回路、残气清除和监测报警六部分组成。","keys":[],"note":"e11-s1"},{"type":"term","chapter":"第十一章 麻醉机","stem":"麻醉蒸发器","answer":"是把液态吸入麻醉药汽化，并与载气混合，输出可调、稳定浓度麻醉蒸气的装置。","keys":[],"note":"e11-s2"},{"type":"term","chapter":"第十一章 麻醉机","stem":"快速充氧","answer":"不经蒸发器，直接向回路或病人提供高流量氧气（约 35~75 L/min）的装置，用于预充氧和紧急通气。 ---","keys":["75 L/min"],"note":"e11-s2"},{"type":"short","chapter":"第十一章 麻醉机","stem":"麻醉机由哪几部分组成？","points":["① 供气系统：提供氧气、空气和氧化亚氮。\n补充：包括中心供氧、钢瓶、压力调节和管道。","② 流量控制系统：调节新鲜气体流量。\n补充：由流量控制阀和转子流量计组成。","③ 麻醉蒸发器：把液态麻醉药变成蒸气。\n补充：输出浓度可调，需要温度、流量、压力补偿。","④ 麻醉回路：输送气体并吸收 CO2。\n补充：循环回路由单向阀、储气囊、钠石灰、APL 阀等组成。","⑤ 残气清除系统：排出麻醉废气。\n补充：由收集、输送、排放三部分组成。","⑥ 监测与报警系统：监测氧浓度、气道压、通气量等。\n补充：异常时及时报警，是安全麻醉的保障。"],"note":"e11-s2"},{"type":"short","chapter":"第十一章 麻醉机","stem":"麻醉机用前检查包括哪些内容？","points":["① 气源：确认三种气体压力和连接。\n补充：压力不足先换备用氧。","② 气密性：堵住 Y 型接头加压试漏。\n补充：重点查各接头和钠石灰罐密封圈。","③ 单向阀：检查吸、呼气阀活动。\n补充：卡滞会导致重复吸入。","④ 吸收罐：钠石灰充足、未失效。\n补充：变色、变硬就要换。","⑤ 蒸发器：药名、液位、锁定、无泄漏。\n补充：加错药是严重事故。","⑥ 报警与监护：设好上下限，确认监护工作。\n补充：报警限要按病人情况个体化。"],"note":"e11-s3"},{"type":"short","chapter":"第十一章 麻醉机","stem":"影响蒸发器输出浓度的因素有哪些？","points":["① 温度：蒸发吸热使温度下降，浓度随之变化。\n补充：现代蒸发器有温度补偿。","② 载气流量：低流量时输出浓度偏高。\n补充：需要流量补偿。","③ 压力：回路背压和大气压变化会影响输出。\n补充：蒸发器要放在回路外。","④ 药物本身：不同药物饱和蒸气压不同。\n补充：专用蒸发器不能混用。","⑤ 载气组成：氧气与氧化亚氮的携带能力不同。\n补充：这也是浓度偏差的来源之一。"],"note":"e11-s2"},{"type":"short","chapter":"第十一章 麻醉机","stem":"循环回路的组成和优缺点？","points":["① 组成：新鲜气入口、吸/呼气单向阀、波纹管、Y 型接头、储气囊、CO2 吸收罐、APL 阀。\n补充：呼气侧还有流量传感器测通气量。","② 优点：省药省气、保温保湿、减少手术室污染。\n补充：适合长时间手术。","③ 缺点：阻力和死腔增加、钠石灰失效不易发现、结构复杂。\n补充：消毒不彻底还会引起交叉感染。"],"note":"e11-s2"},{"type":"short","chapter":"第十一章 麻醉机","stem":"怎样防止氧气供应错误？","points":["① 接头防错：使用不可互换的专用接头。\n补充：氧气、笑气、空气接口口径不同。","② 位置防错：氧气流量计放在最下游。\n补充：其他气体泄漏也不会把氧冲淡。","③ 监测报警：装氧浓度监测和低氧报警。\n补充：FiO2 低于设定值立即报警。","④ 流程防错：术前核对气源、做好用前检查、备好备用氧。\n补充：这是最便宜也最有效的一步。---"],"note":"e11-s2"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"麻醉机氧气流量计通常安装在","opts":["最上游","蒸发器之前","最下游（靠近新鲜气体出口）","残气清除系统内","与空气流量计并联即可"],"ans":"C","exp":"氧气流量计放在最下游，防止其他气体泄漏稀释氧浓度。","note":"e11-s2"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"快速充氧的流量一般为","opts":["5~10 L/min","10~20 L/min","35~75 L/min","100~150 L/min","0.5~1 L/min"],"ans":"C","exp":"快速充氧 35~75 L/min，不经过蒸发器。","note":"e11-s2"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"麻醉蒸发器输出浓度不受下列哪项影响","opts":["温度","载气流量","回路背压","蒸发器外壳颜色","载气组成"],"ans":"D","exp":"与温度、流量、压力、载气组成、药物性质有关，与外壳颜色无关。","note":"e11-s2"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"循环回路中吸收 CO2 的部件是","opts":["储气囊","单向阀","钠石灰罐","APL 阀","流量计"],"ans":"C","exp":"循环回路由钠石灰罐吸收 CO2。","note":"e11-s2"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"关于半紧闭回路，正确的是","opts":["新鲜气流量大于分钟通气量","呼出气全部排出","部分呼出气重复吸入并经过 CO2 吸收","不需要 CO2 吸收剂","只用于小儿"],"ans":"C","exp":"半紧闭：部分重复吸入 + CO2 吸收，新鲜气流量小于分钟通气量。","note":"e11-s2"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"麻醉机用前检查，首先应确认","opts":["钠石灰颜色","气源压力与连接","蒸发器液位","报警上限","监护仪电量"],"ans":"B","exp":"用前检查第一步是气源（源、备、密、阀、罐、药、报、监）。","note":"e11-s3"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"气道压突然升高，最不可能的原因是","opts":["管路打折","分泌物堵塞","支气管痉挛","接头脱落","气胸"],"ans":"D","exp":"接头脱落会漏气，气道压应降低。","note":"e11-s4"},{"type":"choice","chapter":"第十一章 麻醉机","stem":"钠石灰失效的表现不包括","opts":["颜色改变","变硬","产热减少","吸收 CO2 能力增强","粉尘增多"],"ans":"D","exp":"失效后吸收能力下降，不是增强。","note":"e11-s2"},{"type":"term","chapter":"第十二章 呼吸机","stem":"PEEP（呼气末正压）","answer":"呼气末人为维持高于大气压的气道压力，防止肺泡萎陷、改善氧合。","keys":[],"note":"e12-s2"},{"type":"term","chapter":"第十二章 呼吸机","stem":"SIMV（同步间歇指令通气）","answer":"按设定频率给予指令通气，并与病人自主呼吸同步，两次指令之间允许自主呼吸的通气模式。","keys":[],"note":"e12-s4"},{"type":"term","chapter":"第十二章 呼吸机","stem":"CPAP（持续气道正压）","answer":"在自主呼吸过程中持续维持恒定气道正压的通气方式，没有指令通气。 ---","keys":[],"note":"e12-s4"},{"type":"short","chapter":"第十二章 呼吸机","stem":"呼吸机由哪几部分组成？","points":["① 动力系统：提供送气动力。\n补充：气源驱动或电机驱动，要有断气断电保护。","② 控制系统：控制送气量、压力和时序。\n补充：包括空氧混合器、吸气阀、呼气阀。","③ 病人回路：把气体送到病人。\n补充：分吸气支路和呼气支路，带湿化。","④ 监测与报警：监测压力、容量、氧浓度。\n补充：异常时报警，是安全通气的前提。"],"note":"e12-s1"},{"type":"short","chapter":"第十二章 呼吸机","stem":"VCV 和 PCV 有什么区别？","points":["① VCV 定容：潮气量和流速恒定，压力随顺应性变化。\n补充：通气量有保证，但压力可能过高。","② PCV 定压：吸气压力恒定，潮气量随顺应性变化。\n补充：人机同步好、用减速波，但潮气量不保证。","③ 选择：肺顺应性差、要限压时选 PCV；要保证分钟通气量时选 VCV。"],"note":"e12-s4"},{"type":"short","chapter":"第十二章 呼吸机","stem":"SIMV 和 CPAP 有什么区别？","points":["① SIMV 有指令通气：按设定频率给病人送气。\n补充：两次指令之间允许自主呼吸。","② CPAP 没有指令通气：全程自主呼吸。\n补充：只维持恒定正压，防止肺泡萎陷。","③ 用途：SIMV 用于撤机过渡；CPAP 用于自主呼吸较好、需改善氧合者。"],"note":"e12-s4"},{"type":"short","chapter":"第十二章 呼吸机","stem":"PEEP 有什么作用？","points":["① 防止肺泡萎陷：维持功能残气量。\n补充：改善肺顺应性，减少肺不张。","② 改善氧合：减少肺内分流。\n补充：常用于 ARDS 和术后低氧。","③ 副作用：回心血量减少、气压伤。\n补充：要从低水平开始，逐步调整。"],"note":"e12-s2"},{"type":"short","chapter":"第十二章 呼吸机","stem":"气道压突然升高怎么处理？","points":["① 先看病人：有无呛咳、发绀、人机对抗。\n补充：先保证氧合，必要时手控通气。","② 查管路：打折、积水、分泌物堵塞。\n补充：吸痰、排积水、理顺管路。","③ 查气道：支气管痉挛、气胸、套囊疝。\n补充：解痉、听诊、必要时床旁影像。---"],"note":"e12-s5"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"成人机械通气，保护性通气的潮气量一般为","opts":["2~3 ml/kg","6~8 ml/kg","12~15 ml/kg","20 ml/kg","30 ml/kg"],"ans":"B","exp":"保护性通气 6~8 ml/kg 理想体重，避免容积伤。","note":"e12-s2"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"生理性 PEEP 一般为","opts":["0 cmH2O","3~5 cmH2O","10~15 cmH2O","20 cmH2O","30 cmH2O"],"ans":"B","exp":"生理性 PEEP 3~5 cmH2O，防止肺泡萎陷。","note":"e12-s2"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"容量控制通气（VCV）的特点是","opts":["吸气压力恒定","潮气量恒定，压力随顺应性变化","潮气量随顺应性变化","必须由病人触发","不需要设置潮气量"],"ans":"B","exp":"VCV 定容，压力随顺应性变化；PCV 才是定压。","note":"e12-s4"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"关于 SIMV，正确的是","opts":["没有指令通气","每次呼吸都由病人触发","按设定频率给指令通气，间隙允许自主呼吸","只维持恒定正压","只用于小儿"],"ans":"C","exp":"SIMV 指令通气 + 自主呼吸，常用于撤机过渡。","note":"e12-s4"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"CPAP 与 SIMV 最本质的区别是","opts":["CPAP 压力更高","CPAP 没有指令通气","SIMV 不需要触发","CPAP 只用于麻醉","两者完全相同"],"ans":"B","exp":"CPAP 全程自主呼吸，没有指令通气。","note":"e12-s4"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"气道压突然升高，最不可能是","opts":["管路打折","分泌物堵塞","支气管痉挛","接头脱落","气胸"],"ans":"D","exp":"接头脱落会漏气，气道压应降低。","note":"e12-s5"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"吸气触发灵敏度过高，容易出现","opts":["误触发","窒息","气压伤","氧中毒","肺不张"],"ans":"A","exp":"触发太敏感，轻微动作就会触发机器送气。","note":"e12-s2"},{"type":"choice","chapter":"第十二章 呼吸机","stem":"呼吸机用前检查，不包括","opts":["气源压力","管路连接与气密","模拟肺试通气","报警限设置","病人的血型"],"ans":"E","exp":"血型与呼吸机检查无关。","note":"e12-s6"},{"type":"term","chapter":"第十三章 医用输注设备","stem":"输液泵","answer":"由泵体挤压管路、按设定速度持续输注液体的设备，用于大容量或持续给药。","keys":[],"note":"e13-s1"},{"type":"term","chapter":"第十三章 医用输注设备","stem":"注射泵","answer":"由步进电机推动注射器活塞、精确输注小容量药液的设备。","keys":[],"note":"e13-s1"},{"type":"term","chapter":"第十三章 医用输注设备","stem":"靶控输注（TCI）","answer":"按药代动力学模型由微机控制输注速度、维持设定靶浓度的给药方式。 ---","keys":[],"note":"e13-s5"},{"type":"short","chapter":"第十三章 医用输注设备","stem":"输液泵和注射泵有什么区别？","points":["① 输液泵：挤压管路，容量大。\n补充：适合持续补液、普通药物。","② 注射泵：推注射器，精度高。\n补充：适合血管活性药、麻醉药。","③ 选择：看容量和精度需求。"],"note":"e13-s3"},{"type":"short","chapter":"第十三章 医用输注设备","stem":"TCI 的原理和优缺点？","points":["① 原理：药代模型 + 微机控泵，维持靶浓度。\n补充：分血浆靶控和效应室靶控。","② 优点：浓度平稳、苏醒可预测。\n补充：便于个体化调整。","③ 缺点：依赖模型准确性、成本高。---"],"note":"e13-s5"},{"type":"choice","chapter":"第十三章 医用输注设备","stem":"注射泵的驱动部件是","opts":["步进电机","蠕动泵","涡轮","活塞","电磁阀"],"ans":"A","exp":"步进电机推动注射器。","note":"e13-s1"},{"type":"choice","chapter":"第十三章 医用输注设备","stem":"病人自控镇痛泵的关键参数不包括","opts":["单次剂量","锁定时间","背景输注","每小时限量","血型"],"ans":"E","exp":"血型与 PCA 参数无关。","note":"e13-s1"},{"type":"choice","chapter":"第十三章 医用输注设备","stem":"TCI 维持的是","opts":["血压","靶浓度","心率","尿量","体温"],"ans":"B","exp":"TCI 维持设定的靶浓度。","note":"e13-s5"},{"type":"choice","chapter":"第十三章 医用输注设备","stem":"输液泵常用的输注方式是","opts":["蠕动挤压","高压喷射","重力滴注","离心","超声"],"ans":"A","exp":"输液泵多为蠕动挤压式。","note":"e13-s1"},{"type":"choice","chapter":"第十三章 医用输注设备","stem":"关于注射泵，错误的是","opts":["精度高","适合小容量给药","可完全替代输液泵","需匹配注射器规格","有堵塞报警"],"ans":"C","exp":"注射泵容量小，不能完全替代输液泵。","note":"e13-s1"},{"type":"choice","chapter":"第十三章 医用输注设备","stem":"PCA 的最大风险是","opts":["给药不足","药物过量、呼吸抑制","泵体过热","电池耗尽","管路太长"],"ans":"B","exp":"过量可致呼吸抑制。","note":"e13-s4"},{"type":"term","chapter":"第十四章 体外辅助循环设备","stem":"体外膜肺氧合（ECMO）","answer":"将静脉血引出体外，经膜肺氧合、清除 CO2 后再回输，暂时替代心肺功能的生命支持技术。","keys":[],"note":"e14-s2"},{"type":"term","chapter":"第十四章 体外辅助循环设备","stem":"主动脉内球囊反搏（IABP）","answer":"在降主动脉内置入球囊，舒张期充气增加冠脉灌注、收缩期放气降低后负荷的循环辅助装置。","keys":[],"note":"e14-s3"},{"type":"term","chapter":"第十四章 体外辅助循环设备","stem":"氧合器","answer":"人工心肺机中代替肺进行血液氧合和 CO2 清除的部件，常用膜式。 ---","keys":[],"note":"e14-s1"},{"type":"short","chapter":"第十四章 体外辅助循环设备","stem":"人工心肺机由哪些部分组成？","points":["① 血泵：代替心脏泵血。","② 氧合器：代替肺进行气体交换。","③ 热交换器：调节温度。","④ 储血与回收系统：收集、过滤血液。","⑤ 监测与安全装置：压力、气泡、温度监测。"],"note":"e14-s1"},{"type":"short","chapter":"第十四章 体外辅助循环设备","stem":"ECMO 的原理和模式？","points":["① 原理：静脉血引出→膜肺氧合→回输。\n补充：可部分或全部替代心肺。","② V-V 模式：只支持呼吸。\n补充：用于严重呼吸衰竭。","③ V-A 模式：支持循环和呼吸。\n补充：用于心源性休克。"],"note":"e14-s2"},{"type":"short","chapter":"第十四章 体外辅助循环设备","stem":"IABP 的工作原理？","points":["① 舒张期充气：提高舒张压、增加冠脉灌注。","② 收缩期放气：降低后负荷、减少心肌耗氧。","③ 需与心动周期同步。\n补充：ECG 或压力触发。---"],"note":"e14-s3"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"人工心肺机中代替肺的部件是","opts":["血泵","氧合器","热交换器","储血器","过滤器"],"ans":"B","exp":"氧合器代替肺换气。","note":"e14-s1"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"对血液破坏较小的血泵是","opts":["滚压泵","离心泵","活塞泵","蠕动泵","隔膜泵"],"ans":"B","exp":"离心泵对血液成分破坏小。","note":"e14-s1"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"V-V ECMO 主要支持","opts":["心脏","肺","肾","肝","脑"],"ans":"B","exp":"V-V 只替代肺功能。","note":"e14-s2"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"IABP 在舒张期","opts":["放气","充气","停止工作","高速旋转","报警"],"ans":"B","exp":"舒张期充气提高冠脉灌注。","note":"e14-s3"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"IABP 的禁忌证是","opts":["心源性休克","主动脉瓣关闭不全","心脏术后低心排","高危 PCI","心肌缺血"],"ans":"B","exp":"主动脉瓣关闭不全时反搏会加重反流。","note":"e14-s3"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"ECMO 的膜肺主要功能是","opts":["泵血","氧合和排出 CO2","调温","过滤白细胞","储血"],"ans":"B","exp":"膜肺完成氧合与 CO2 清除。","note":"e14-s2"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"关于离心泵，错误的是","opts":["靠离心力驱动","对血液破坏小","可长时间辅助","完全不会产生血栓","常用于 ECMO"],"ans":"D","exp":"离心泵仍有血栓风险，需抗凝。","note":"e14-s2"},{"type":"choice","chapter":"第十四章 体外辅助循环设备","stem":"心室辅助装置按血流类型分为","opts":["搏动式和连续流式","左心和右心","体内和体外","电动和气动","短期和长期"],"ans":"A","exp":"分搏动式与连续流式。","note":"e14-s4"},{"type":"term","chapter":"第十五章 血液净化和血液回收设备","stem":"连续性血液净化（CRRT）","answer":"缓慢、连续清除体内水分和溶质的治疗方式，用于危重病人的肾脏替代和容量管理。","keys":[],"note":"e15-s1"},{"type":"term","chapter":"第十五章 血液净化和血液回收设备","stem":"血液滤过","answer":"以对流方式清除溶质和水的血液净化方法，主要清除中分子物质。","keys":[],"note":"e15-s1"},{"type":"term","chapter":"第十五章 血液净化和血液回收设备","stem":"自体血回收","answer":"收集术野失血，经抗凝、过滤、离心洗涤后回输给病人的血液保护技术。 ---","keys":[],"note":"e15-s3"},{"type":"short","chapter":"第十五章 血液净化和血液回收设备","stem":"CRRT 有哪些临床功能？","points":["① 清除代谢废物：尿素氮、肌酐。","② 清除中分子和炎症介质。","③ 纠正水、电解质、酸碱失衡。","④ 控制容量、支持营养。"],"note":"e15-s1"},{"type":"short","chapter":"第十五章 血液净化和血液回收设备","stem":"自体血回收的原理和禁忌？","points":["① 原理：收集 → 抗凝 → 过滤 → 离心洗涤 → 回输。","② 优点：避免异体输血风险、节约血源。","③ 禁忌：污染术野、恶性肿瘤、羊水/脂肪污染。"],"note":"e15-s3"},{"type":"short","chapter":"第十五章 血液净化和血液回收设备","stem":"血液净化清除溶质的三种方式？","points":["① 弥散：靠浓度差，清小分子。","② 对流：靠跨膜压，清中分子。","③ 吸附：靠膜材料吸附。---"],"note":"e15-s1"},{"type":"choice","chapter":"第十五章 血液净化和血液回收设备","stem":"CRRT 的主要特点是","opts":["快速、间断","缓慢、连续","只清除水分","只用于慢性肾衰","不需要抗凝"],"ans":"B","exp":"CRRT 缓慢连续，血流动力学稳定。","note":"e15-s1"},{"type":"choice","chapter":"第十五章 血液净化和血液回收设备","stem":"血液滤过主要清除","opts":["小分子","中分子","红细胞","血小板","白蛋白"],"ans":"B","exp":"血液滤过以对流为主，清除中分子。","note":"e15-s2"},{"type":"choice","chapter":"第十五章 血液净化和血液回收设备","stem":"滤器的基本结构是","opts":["中空纤维膜","滤纸","活性炭","树脂","纱布"],"ans":"A","exp":"中空纤维膜是滤器核心。","note":"e15-s1"},{"type":"choice","chapter":"第十五章 血液净化和血液回收设备","stem":"自体血回收的关键步骤不包括","opts":["抗凝","过滤","离心洗涤","回输","冷冻保存"],"ans":"E","exp":"回收血一般即时回输，不冷冻保存。","note":"e15-s3"},{"type":"choice","chapter":"第十五章 血液净化和血液回收设备","stem":"下列不宜行自体血回收的是","opts":["脾破裂大出血","脊柱手术","恶性肿瘤术野","心脏手术","肝移植"],"ans":"C","exp":"肿瘤细胞可能被回输。","note":"e15-s3"},{"type":"choice","chapter":"第十五章 血液净化和血液回收设备","stem":"血液透析清除溶质主要靠","opts":["弥散","对流","吸附","离心","过滤"],"ans":"A","exp":"透析以弥散为主。","note":"e15-s2"},{"type":"term","chapter":"第十七章 疼痛诊疗设备","stem":"臭氧治疗","answer":"用一定浓度的臭氧气体注入病变部位，通过氧化、抗炎作用缓解疼痛的治疗方法。","keys":[],"note":"e17-s1"},{"type":"term","chapter":"第十七章 疼痛诊疗设备","stem":"射频热凝","answer":"利用高频电流使电极周围组织产热、选择性毁损神经的治疗技术。","keys":[],"note":"e17-s2"},{"type":"term","chapter":"第十七章 疼痛诊疗设备","stem":"椎间孔镜","answer":"经椎间孔置入、用于椎间盘疾病微创手术的内镜系统。 ---","keys":[],"note":"e17-s3"},{"type":"short","chapter":"第十七章 疼痛诊疗设备","stem":"臭氧治疗的作用机理？","points":["① 强氧化：氧化炎症介质。\n补充：减轻局部炎症。","② 改善循环：扩张血管、增加供氧。","③ 镇痛：抑制致痛物质释放。\n补充：也促进组织修复。"],"note":"e17-s1"},{"type":"short","chapter":"第十七章 疼痛诊疗设备","stem":"射频热凝的原理和优点？","points":["① 原理：高频电流产热，毁损痛觉神经。\n补充：温度一般 60~90℃。","② 优点：定位准、创伤小、可重复。\n补充：可先电刺激定位再加热。","③ 注意：避免损伤运动神经。---"],"note":"e17-s2"},{"type":"choice","chapter":"第十七章 疼痛诊疗设备","stem":"臭氧治疗的主要作用不包括","opts":["抗炎","镇痛","改善循环","杀菌灭活肿瘤","促进组织修复"],"ans":"D","exp":"臭氧主要用于抗炎、镇痛、改善循环。","note":"e17-s1"},{"type":"choice","chapter":"第十七章 疼痛诊疗设备","stem":"臭氧治疗时最需要注意的是","opts":["浓度和避免吸入","加热","高压","冷冻","磁疗"],"ans":"A","exp":"浓度过高损伤组织，且不能吸入。","note":"e17-s1"},{"type":"choice","chapter":"第十七章 疼痛诊疗设备","stem":"射频热凝治疗的温度一般为","opts":["20~30℃","37~40℃","60~90℃","100~120℃","150℃以上"],"ans":"C","exp":"常用 60~90℃。","note":"e17-s2"},{"type":"choice","chapter":"第十七章 疼痛诊疗设备","stem":"射频热凝的优点不包括","opts":["定位准确","创伤小","可重复","无任何风险","可电刺激定位"],"ans":"D","exp":"仍有神经损伤等风险。","note":"e17-s2"},{"type":"choice","chapter":"第十七章 疼痛诊疗设备","stem":"椎间孔镜主要用于","opts":["椎间盘疾病","心脏手术","肺部疾病","眼科手术","产科"],"ans":"A","exp":"用于椎间盘突出等。","note":"e17-s3"},{"type":"choice","chapter":"第十七章 疼痛诊疗设备","stem":"臭氧的制备原料是","opts":["医用氧气","空气","氮气","二氧化碳","氦气"],"ans":"A","exp":"由医用氧气经发生器产生臭氧。","note":"e17-s1"},{"type":"term","chapter":"第十八章 医疗设备安全管理","stem":"医疗器械安全管理","answer":"对医疗器械采购、验收、使用、维护、报废全过程进行管理，以保证其安全有效。","keys":[],"note":"e18-s1"},{"type":"term","chapter":"第十八章 医疗设备安全管理","stem":"消毒","answer":"用物理或化学方法杀灭物体上的病原微生物（不包括细菌芽孢）的处理。","keys":[],"note":"e18-s4"},{"type":"term","chapter":"第十八章 医疗设备安全管理","stem":"灭菌","answer":"杀灭物体上包括细菌芽孢在内的一切微生物的处理方法。 ---","keys":[],"note":"e18-s4"},{"type":"short","chapter":"第十八章 医疗设备安全管理","stem":"医疗设备安全应用的风险因素有哪些？","points":["① 设备：老化、故障、漂移。","② 人员：操作不熟、未检查。","③ 环境：电源、温湿度、电磁干扰。","④ 管理：制度、培训、维护不到位。"],"note":"e18-s1"},{"type":"short","chapter":"第十八章 医疗设备安全管理","stem":"麻醉设备保养包括哪些内容？","points":["① 每日检查外观、气源、管路、报警。","② 定期做气密性、校准、电池检查。","③ 按期更换耗材。","④ 故障及时报修并记录。"],"note":"e18-s3"},{"type":"short","chapter":"第十八章 医疗设备安全管理","stem":"消毒和灭菌有什么区别？","points":["① 消毒：杀灭病原微生物，不含芽孢。","② 灭菌：杀灭一切微生物，含芽孢。","③ 选择：进入无菌组织/血管的器械必须灭菌。---"],"note":"e18-s4"},{"type":"choice","chapter":"第十八章 医疗设备安全管理","stem":"医疗设备安全管理的环节不包括","opts":["采购","验收","使用","报废","定价"],"ans":"E","exp":"定价不属于安全管理环节。","note":"e18-s1"},{"type":"choice","chapter":"第十八章 医疗设备安全管理","stem":"下列属于人员因素风险的是","opts":["设备老化","操作不熟练","电源不稳","电磁干扰","温湿度高"],"ans":"B","exp":"操作不熟练属于人员因素。","note":"e18-s1"},{"type":"choice","chapter":"第十八章 医疗设备安全管理","stem":"能杀灭细菌芽孢的处理是","opts":["清洁","消毒","灭菌","冲洗","擦拭"],"ans":"C","exp":"只有灭菌能杀灭芽孢。","note":"e18-s4"},{"type":"choice","chapter":"第十八章 医疗设备安全管理","stem":"麻醉机钠石灰应","opts":["永久使用","定期更换","用清水冲洗","冷冻保存","暴晒"],"ans":"B","exp":"钠石灰会失效，需定期更换。","note":"e18-s3"},{"type":"choice","chapter":"第十八章 医疗设备安全管理","stem":"一次性医疗器械的正确做法是","opts":["消毒后重复使用","一人一用一废弃","用酒精擦拭后再用","可多人共用","高压灭菌后复用"],"ans":"B","exp":"一次性器械不得重复使用。","note":"e18-s4"},{"type":"choice","chapter":"第十八章 医疗设备安全管理","stem":"设备出现故障时应","opts":["继续使用","停用并报修","自行拆解","忽略报警","加大剂量"],"ans":"B","exp":"故障设备应停用报修。","note":"e18-s3"}];
+
+
+const LS_BANK="anesth_bank_v1", LS_STAT="anesth_stat_v1", LS_PREF="anesth_pref_v1";
+
+function uid(str){
+  let h=0x811c9dc5;
+  for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+  return "q"+h.toString(36);
+}
+function ensureIds(bank){
+  (bank.questions||[]).forEach(q=>{
+    if(!q.id) q.id=uid((q.stem||"")+"|"+(q.opts||[]).join("|"));
+    if(!Array.isArray(q.opts)) q.opts=[];
+    if(!q.chapter) q.chapter="未分类";
+    if(q.ans==null) q.ans="";
+    if(q.exp==null) q.exp="";
+  });
+}
+function norm(s){ return (s||"").replace(/\s+/g,"").replace(/[，。；：、""''（）()]/g,""); }
+
+function loadJSON(key, fallback){
+  try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch(e){ return fallback; }
+}
+function saveJSON(key,val){
+  try{ localStorage.setItem(key,JSON.stringify(val)); }
+  catch(e){ alert("保存失败：浏览器存储空间不足（可能是题目太多或图片太大）"); }
+}
+
+function migrateBank(b){
+  if(!b) return null;
+  if(Array.isArray(b.questions)){
+    return {version:2,currentId:"anesth",subjects:[{id:"anesth",name:"临床麻醉学",questions:b.questions}]};
+  }
+  if(!b.subjects||!b.subjects.length) return null;
+  if(!b.currentId||!b.subjects.some(s=>s.id===b.currentId)) b.currentId=b.subjects[0].id;
+  return b;
+}
+
+const PREF_DEFAULT={shuffle:true, size:"all", mode:"practice",
+  examDate:"2026-12-17", dailyNew:6, dailyReview:14, planRev:2};
+let state={
+  bank: migrateBank(loadJSON(LS_BANK, null)),
+  stats: loadJSON(LS_STAT, {}),
+  pref: Object.assign({}, PREF_DEFAULT, loadJSON(LS_PREF, {})),
+  view:"home",
+  session:null,
+  noteId:null,
+  noteQuery:"",
+  returnTo:null,
+  openCh:{},
+  openSec:{},
+  secExpanded:false
+};
+if(!state.bank){
+  state.bank={version:2,currentId:"anesth",subjects:[{id:"anesth",name:"临床麻醉学",questions:SEED.slice()}]};
+  saveJSON(LS_BANK,state.bank);
+}
+state.bank.subjects.forEach(ensureIds);
+(function syncEquipDemo(){
+  const fresh=DEMO_EQUIP.map(q=>Object.assign({},q));
+  const sub=state.bank.subjects.find(x=>x.id==="equip");
+  if(!sub){
+    state.bank.subjects.push({id:"equip",name:"麻醉设备学",questions:fresh});
+    ensureIds({questions:fresh});
+    saveJSON(LS_BANK,state.bank);
+    return;
+  }
+  // 旧版本创建的设备学演示题（缺 note/type 字段）自动升级
+  if(sub.questions.length<30){     // 旧版演示题库（12 题）自动换成正式题库
+    sub.questions=fresh;
+    ensureIds(sub);
+    saveJSON(LS_BANK,state.bank);
+  }
+})();
+if(state.pref.planRev2!==1){
+  const eq = state.pref.plans && state.pref.plans.equip;
+  if(eq && eq.dailyNew===10) eq.dailyNew=9;
+  state.pref.planRev2=1;
+  saveJSON(LS_PREF,state.pref);
+}
+if(state.pref.planRev!==2){          // 旧版本默认值（8/16）放宽成 6/14
+  if(state.pref.dailyNew===8) state.pref.dailyNew=6;
+  if(state.pref.dailyReview===16) state.pref.dailyReview=14;
+  state.pref.planRev=2;
+  saveJSON(LS_PREF,state.pref);
+}
+for(const k in state.stats){
+  const st=state.stats[k];
+  if(st && st.seen && !st.due) st.due=Date.now();
+}
+
+function subjects(){ return state.bank.subjects; }
+function curSubject(){
+  return subjects().find(s=>s.id===state.bank.currentId)||subjects()[0];
+}
+function notesOf(subjectId){ return SUBJECT_NOTES[subjectId]||[]; }
+function notesNow(){ return notesOf(curSubject().id); }
+function switchSubject(id){
+  state.bank.currentId=id;
+  saveJSON(LS_BANK,state.bank);
+  state.session=null;
+  state.noteId=null;
+  state.returnTo=null;
+  state.secExpanded=false;
+  render();
+}
+function newSubject(name){
+  const id="s"+Date.now().toString(36);
+  subjects().push({id:id,name:name,questions:[]});
+  state.bank.currentId=id;
+  saveJSON(LS_BANK,state.bank);
+  render();
+  return id;
+}
+
+function allQuestions(){ return curSubject().questions; }
+function byId(id){ return allQuestions().find(q=>q.id===id); }
+function chapters(){
+  const m=new Map();
+  for(const q of allQuestions()) m.set(q.chapter,(m.get(q.chapter)||0)+1);
+  return [...m.entries()];   // 按题库中出现的顺序（即教学顺序）
+}
+function wrongIds(){
+  return allQuestions().filter(q=>state.stats[q.id]&&state.stats[q.id].last==="wrong").map(q=>q.id);
+}
+function statOf(id){ return state.stats[id]||{seen:0,wrong:0,right:0,last:null}; }
+const REVIEW_STEPS=[1,2,4,7,15,30];   // 天后再次复习
+const DAY_MS=86400000;
+function schedule(id, ok){
+  const s=statOf(id);
+  if(ok){
+    s.lvl=Math.min((s.lvl||0)+1, REVIEW_STEPS.length);
+    s.due=Date.now()+REVIEW_STEPS[s.lvl-1]*DAY_MS;
+  }else{
+    s.lvl=1;
+    s.due=Date.now()+DAY_MS;      // 做错的题明天再见
+  }
+}
+function recordAnswer(id, ok){
+  const s=statOf(id);
+  s.seen=(s.seen||0)+1;
+  if(ok){ s.right=(s.right||0)+1; s.last="right"; }
+  else { s.wrong=(s.wrong||0)+1; s.last="wrong"; }
+  s.at=Date.now();
+  schedule(id, ok);
+  state.stats[id]=s; saveJSON(LS_STAT,state.stats);
+}
+function dueIds(){
+  const now=Date.now();
+  return allQuestions()
+    .filter(q=>{ const st=state.stats[q.id]; return st&&st.seen&&st.due&&st.due<=now; })
+    .sort((a,b)=>state.stats[a.id].due-state.stats[b.id].due)
+    .map(q=>q.id);
+}
+function newIds(){
+  return allQuestions().filter(q=>{ const st=state.stats[q.id]; return !st||!st.seen; }).map(q=>q.id);
+}
+function planPref(){
+  const id=curSubject().id;
+  state.pref.plans=state.pref.plans||{};
+  if(!state.pref.plans[id]){
+    state.pref.plans[id] = (id==="anesth")
+      ? {examDate: state.pref.examDate||"2026-12-17",
+         dailyNew: state.pref.dailyNew||6,
+         dailyReview: state.pref.dailyReview||14}
+      : {examDate: "2027-01-05", dailyNew: 9, dailyReview: 16};
+    saveJSON(LS_PREF, state.pref);
+  }
+  return state.pref.plans[id];
+}
+function savePlanPref(){
+  saveJSON(LS_PREF, state.pref);
+}
+
+function todayPlan(){
+  const due=dueIds(), neu=newIds();
+  const pv=planPref();
+  const maxR=pv.dailyReview||14;
+  const maxN=pv.dailyNew||6;
+  const byType=(ids)=>ids.slice().sort((a,b)=>
+    (TYPE_ORDER[qType(byId(a))]||9)-(TYPE_ORDER[qType(byId(b))]||9));
+  const take=(ids,cap)=>{
+    const out=[]; let u=0;
+    for(const id of ids){
+      const w=qWeight(byId(id));
+      if(u+w>cap && out.length) break;
+      out.push(id); u+=w;
+    }
+    return out;
+  };
+  return {
+    rv:take(byType(due),maxR), nw:take(byType(neu),maxN),
+    dueCount:due.length, newCount:neu.length
+  };
+}
+function daysToExam(){
+  const exam=planPref().examDate;
+  if(!exam) return null;
+  const d=new Date(exam+"T00:00:00");
+  const diff=d.getTime()-Date.now();
+  return Math.ceil(diff/DAY_MS);
+}
+function startToday(){
+  const p=todayPlan();
+  const ids=orderByType(p.nw).concat(orderByType(p.rv));   // 每组内：选择→名解→简答
+  if(!ids.length){ alert("今天没有到期要复习的题，也没有新题了。"); return; }
+  state.session={queue:ids,idx:0,answers:{},scope:"today",mode:"practice",
+    revealed:{},pointsShown:{}, reviewIds:p.rv};
+  go("quiz");
+}
+function todaySections(){
+  const p=todayPlan();
+  const seen={}, out=[];
+  for(const id of p.nw){
+    const q=byId(id);
+    if(!q) continue;
+    const sec=findSec(q.note);
+    const key=sec?sec.sec.id:("ch:"+(q.chapter||""));
+    if(seen[key]) continue;
+    seen[key]=1;
+    out.push({key:key, note:sec?q.note:"", title:sec?sec.sec.title:(q.chapter||"未分类"),
+      ch:sec?sec.ch.title:""});
+  }
+  out.sort((a,b)=>String(a.note).localeCompare(String(b.note)));
+  return out;
+}
+
+function totals(){
+  const qs=allQuestions();
+  let seen=0,right=0,wrong=0;
+  for(const q of qs){
+    const s=state.stats[q.id]; if(!s) continue;
+    if(s.seen) seen++;
+    right+=s.right||0; wrong+=s.wrong||0;
+  }
+  const tries=right+wrong;
+  return {total:qs.length, seen, tries, right, wrong, acc: tries?Math.round(right*100/tries):0};
+}
+function addQuestions(list, opts){
+  const target=subjects().find(s=>s.id===(opts&&opts.subjectId))||curSubject();
+  const pool=target.questions;
+  const existing=new Set(pool.map(q=>norm(q.stem)));
+  let added=0, dup=0;
+  for(const q of list){
+    const key=norm(q.stem);
+    if(opts.dedupe!==false && existing.has(key)){ dup++; continue; }
+    const item={
+      id:uid(q.stem+"|"+q.opts.join("|")),
+      chapter:q.chapter||opts.defaultChapter||"未分类",
+      stem:q.stem, opts:q.opts.slice(0,5), ans:q.ans||"", exp:q.exp||"",
+      added:Date.now()
+    };
+    if(item.opts.length<2) continue;
+    if(!item.ans) item.ans="";
+    pool.push(item);
+    existing.add(key);
+    added++;
+  }
+  saveJSON(LS_BANK,state.bank);
+  return {added,dup};
+}
+
+/* ============================================================
+ * 3. UI
+ * ============================================================ */
+const main=document.getElementById("main");
+const tabs=document.getElementById("tabs");
+function $(sel,root){ return (root||document).querySelector(sel); }
+function h(tag,cls,text){
+  const el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(text!=null) el.textContent=text;
+  return el;
+}
+function go(view){ state.view=view; render(); window.scrollTo(0,0); }
+
+function render(){
+  main.innerHTML="";
+  [...tabs.children].forEach(b=>b.classList.toggle("on",b.dataset.view===state.view));
+  const t=totals();
+  $("#brandName").textContent=curSubject().name;
+  $("#bankInfo").textContent=t.total+" 题 · 正确率 "+t.acc+"%";
+  if(state.view==="home") renderHome();
+  else if(state.view==="search") renderSearch();
+  else if(state.view==="notes") renderNotes();
+  else if(state.view==="wrong") renderWrong();
+  else if(state.view==="import") renderImport();
+  else if(state.view==="stats") renderStats();
+  else if(state.view==="quiz") renderQuiz();
+  else if(state.view==="result") renderResult();
+}
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  const t=totals();
+
+  // 科目
+  const cs=h("div","card");
+  cs.appendChild(h("h2","","科目"));
+  const srow=h("div","chips");
+  for(const sub of subjects()){
+    const b=h("button","chip"+(sub.id===curSubject().id?" on":""),sub.name+" "+sub.questions.length);
+    b.dataset.sid=sub.id;
+    b.onclick=()=>switchSubject(sub.id);
+    srow.appendChild(b);
+  }
+  const addBtn=h("button","chip","＋ 新科目");
+  addBtn.onclick=()=>{
+    const name=prompt("新科目名称，例如：麻醉药理学");
+    if(name&&name.trim()) newSubject(name.trim());
+  };
+  srow.appendChild(addBtn);
+  cs.appendChild(srow);
+  cs.appendChild(h("div","small","不同科目的题库、错题和统计互相独立"));
+  main.appendChild(cs);
+
+  // 今日任务（间隔复习）
+  const plan=todayPlan();
+  const dl=daysToExam();
+  const todayStart=new Date(); todayStart.setHours(0,0,0,0);
+  let doneToday=0;
+  for(const k in state.stats){ if((state.stats[k].at||0)>=todayStart.getTime()) doneToday++; }
+  const planCard=h("div","card");
+  planCard.appendChild(h("h2","","今日任务"));
+  const planSub=h("div","small",
+    dl===null ? "还没设考试日期，先设一个，才好安排每天的量"
+      : dl>0 ? "距考试还有 "+dl+" 天 · 每天约 "+((planPref().dailyNew||8)+(planPref().dailyReview||16))+" 题"
+      : "考试日期已过，可以继续按复习队列刷");
+  planCard.appendChild(planSub);
+
+  const pg=h("div","grid3");
+  [["待复习",plan.dueCount],["没做过",plan.newCount],["今天已做",doneToday]].forEach(([lab,val])=>{
+    const box=h("div"); box.appendChild(h("div","num",String(val))); box.appendChild(h("div","lab",lab)); pg.appendChild(box);
+  });
+  planCard.appendChild(pg);
+
+  // ① 先看今天的知识点
+  const secs=todaySections();
+  if(secs.length){
+    const step1=h("div","small","① 先看这几节（点一下跳到笔记）");
+    step1.style.marginTop="12px";
+    planCard.appendChild(step1);
+    const secRow=h("div","chips");
+    secRow.style.marginTop="6px";
+    const expanded=!!state.secExpanded;
+    const shown=expanded?secs:secs.slice(0,4);
+    for(const it of shown){
+      const b=h("button","chip",(it.ch?it.ch.replace(/^第.+?章\s*/,"")+" · ":"")+it.title);
+      b.onclick=()=>{
+        if(it.note) openNote(it.note,{view:"home"});
+        else { go("notes"); }
+      };
+      secRow.appendChild(b);
+    }
+    if(secs.length>4){
+      const more=h("button","chip", expanded?("收起 ˄"):("…还有 "+(secs.length-4)+" 节 ˅"));
+      more.onclick=()=>{ state.secExpanded=!expanded; render(); };
+      secRow.appendChild(more);
+    }
+    planCard.appendChild(secRow);
+  }
+
+  // ② 做题
+  const todo=plan.rv.length+plan.nw.length;
+  const sb=h("button","btn",todo?"② 开始做题（新题 "+plan.nw.length+" + 复习 "+plan.rv.length+"）":"今天已完成");
+  sb.disabled=!todo;
+  sb.style.marginTop="12px";
+  sb.onclick=startToday;
+  planCard.appendChild(sb);
+  if(todo){
+    planCard.appendChild(h("div","small","新题先做（刚看完笔记，趁热），再做复习题"));
+  }
+  if(plan.dueCount>plan.rv.length){
+    const rest=plan.dueCount-plan.rv.length;
+    const tip=h("div","small","今天先做 "+plan.rv.length+" 道复习，还有 "+rest+" 道顺延到明天，不会丢");
+    tip.style.cssText="margin-top:6px;color:#7a4d00";
+    planCard.appendChild(tip);
+  }
+  if(plan.rv.length&&plan.nw.length){
+    const ro=h("button","btn sm ghost","今天没空，只复习（跳过新题）");
+    ro.style.marginTop="8px";
+    ro.onclick=()=>{
+      state.session={queue:plan.rv.slice(),idx:0,answers:{},scope:"today",
+        mode:"practice",revealed:{},reviewIds:plan.rv.slice()};
+      go("quiz");
+    };
+    planCard.appendChild(ro);
+  }
+
+  // 计划设置
+  const setRow=h("div","row");
+  setRow.style.cssText="margin-top:12px;gap:12px;align-items:flex-end";
+  const dateWrap=document.createElement("div");
+  dateWrap.appendChild(h("div","small","考试日期"));
+  const di=document.createElement("input");
+  const pv=planPref();
+  di.type="date"; di.value=pv.examDate||"";
+  di.style.cssText="width:150px";
+  di.onchange=()=>{ pv.examDate=di.value; savePlanPref(); render(); };
+  dateWrap.appendChild(di);
+  setRow.appendChild(dateWrap);
+
+  const numWrap=document.createElement("div");
+  numWrap.appendChild(h("div","small","新题/天"));
+  const ni=document.createElement("input");
+  ni.type="number"; ni.min="0"; ni.max="80"; ni.value=pv.dailyNew||8;
+  ni.style.cssText="width:80px";
+  ni.onchange=()=>{ pv.dailyNew=Math.max(0,parseInt(ni.value,10)||0); savePlanPref(); render(); };
+  numWrap.appendChild(ni);
+  setRow.appendChild(numWrap);
+
+  const rWrap=document.createElement("div");
+  rWrap.appendChild(h("div","small","复习/天"));
+  const ri=document.createElement("input");
+  ri.type="number"; ri.min="0"; ri.max="100"; ri.value=pv.dailyReview||16;
+  ri.style.cssText="width:80px";
+  ri.onchange=()=>{ pv.dailyReview=Math.max(0,parseInt(ri.value,10)||0); savePlanPref(); render(); };
+  rWrap.appendChild(ri);
+  setRow.appendChild(rWrap);
+  planCard.appendChild(setRow);
+
+  if(dl!==null && dl>0 && plan.newCount>0){
+    const per=planPref().dailyNew||6;
+    const need=Math.ceil(plan.newCount/per);
+    if(need>dl-1){
+      const want=Math.ceil(plan.newCount/Math.max(1,dl-2));
+      const warn=h("div","small","按每天 "+per+" 道新题，还要 "+need+" 天才能学完，离考试只剩 "+dl+" 天，建议调到 "+want+" 道/天");
+      warn.style.cssText="margin-top:10px;background:#fff6e5;border-radius:8px;padding:8px 10px;color:#7a4d00";
+      planCard.appendChild(warn);
+    }
+  }
+  main.appendChild(planCard);
+
+  // 概览
+  const card=h("div","card");
+  const g=h("div","grid3");
+  [["总题数",t.total],["做过",t.seen],["正确率",t.acc+"%"]].forEach(([lab,val])=>{
+    const box=h("div"); box.appendChild(h("div","num",String(val))); box.appendChild(h("div","lab",lab)); g.appendChild(box);
+  });
+  card.appendChild(g);
+  main.appendChild(card);
+
+  // 范围
+  let scope="all";
+  const c2=h("div","card");
+  c2.appendChild(h("h2","","选择范围"));
+  const chips=h("div","chips");
+  const scopeAll=h("button","chip on","全部 "+t.total);
+  scopeAll.dataset.scope="all";
+  chips.appendChild(scopeAll);
+  for(const [name,n] of chapters()){
+    const b=h("button","chip",name+" "+n);
+    b.dataset.scope=name;
+    chips.appendChild(b);
+  }
+  chips.addEventListener("click",e=>{
+    const b=e.target.closest(".chip"); if(!b) return;
+    [...chips.children].forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    scope=b.dataset.scope||"all";
+  });
+  c2.appendChild(chips);
+  main.appendChild(c2);
+
+  // 开始
+  const c3=h("div","card");
+  c3.appendChild(h("h2","","开始"));
+
+  c3.appendChild(h("div","small","模式"));
+  const modeRow=h("div","chips");
+  [["练习（判对错、进错题本）","practice"],["背题（只看答案）","recite"]].forEach(([lab,val])=>{
+    const b=h("button","chip"+(state.pref.mode===val?" on":""),lab);
+    b.onclick=()=>{ state.pref.mode=val; saveJSON(LS_PREF,state.pref); render(); };
+    modeRow.appendChild(b);
+  });
+  c3.appendChild(modeRow);
+
+  c3.appendChild(h("div","small","题量"));
+  const sizeRow=h("div","chips");
+  [["10题","10"],["20题","20"],["全部","all"]].forEach(([lab,val])=>{
+    const b=h("button","chip"+(state.pref.size===val?" on":""),lab);
+    b.onclick=()=>{ state.pref.size=val; saveJSON(LS_PREF,state.pref); render(); };
+    sizeRow.appendChild(b);
+  });
+  c3.appendChild(sizeRow);
+
+  const shuffleRow=h("div","row");
+  shuffleRow.style.marginTop="10px";
+  const sw=h("label","opt");
+  const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=state.pref.shuffle!==false;
+  cb.onchange=()=>{ state.pref.shuffle=cb.checked; saveJSON(LS_PREF,state.pref); };
+  sw.appendChild(cb); sw.appendChild(document.createTextNode("随机顺序"));
+  shuffleRow.appendChild(sw);
+  c3.appendChild(shuffleRow);
+
+  const start=h("button","btn",state.pref.mode==="recite"?"开始背题":"开始刷题");
+  start.style.marginTop="14px";
+  start.onclick=()=>startSession(scope);
+  c3.appendChild(start);
+  main.appendChild(c3);
+
+  const w=wrongIds().length;
+  if(w){
+    const c4=h("div","card");
+    c4.appendChild(h("h2","","错题"));
+    c4.appendChild(h("div","small","上次做错、还没做对的 "+w+" 题"));
+    const b=h("button","btn ghost","只刷错题");
+    b.style.marginTop="10px";
+    b.onclick=()=>startSession("wrong");
+    c4.appendChild(b);
+    main.appendChild(c4);
+  }
+
+  main.appendChild(serverCard());
+}
+
+
+function serverCard(){
+  const c=h("div","card");
+  c.appendChild(h("h2","","手机上刷"));
+  const box=h("div","small","正在检测局域网地址…");
+  c.appendChild(box);
+
+  fetch("/api/info").then(r=>r.ok?r.json():Promise.reject()).then(info=>{
+    box.innerHTML="";
+    box.appendChild(h("div",null,"① 手机连上和电脑同一个 WiFi（不要用 5G 流量）"));
+    box.appendChild(h("div",null,"② 手机浏览器打开下面地址，或直接扫二维码"));
+    const url=h("div",null,info.url);
+    url.style.cssText="font-size:16px;font-weight:700;color:#1f3864;margin:6px 0 8px;word-break:break-all";
+    box.appendChild(url);
+
+    const img=document.createElement("img");
+    img.src="/qr.png?t="+Date.now();
+    img.style.cssText="width:180px;height:180px;display:block;margin:4px 0";
+    img.alt="二维码";
+    box.appendChild(img);
+
+    if(info.urls && info.urls.length>1){
+      const alt=h("div","small","如果上面的地址打不开，可以试试：");
+      box.appendChild(alt);
+      info.urls.forEach(u=>{
+        const d=h("div",null,u);
+        d.style.cssText="font-size:13px;color:#2e5c8a;word-break:break-all;margin:2px 0";
+        box.appendChild(d);
+      });
+    }
+
+    const tips=h("div","small");
+    tips.style.cssText="margin-top:10px;background:#fff6e5;border-radius:8px;padding:8px 10px;color:#7a4d00";
+    tips.appendChild(h("div",null,"还是打不开？"));
+    tips.appendChild(h("div",null,"· 确认手机没在用流量（关掉移动数据再试）"));
+    tips.appendChild(h("div",null,"· 校园网/公共 WiFi 常会禁止设备互访：让电脑开「移动热点」"));
+    tips.appendChild(h("div",null,"  手机连电脑热点后，点下面按钮刷新地址"));
+    const rb=document.createElement("button");
+    rb.className="btn ghost sm";
+    rb.textContent="重新检测地址";
+    rb.style.marginTop="6px";
+    rb.onclick=()=>location.reload();
+    tips.appendChild(rb);
+    box.appendChild(tips);
+  }).catch(()=>{
+    box.textContent="当前是直接双击打开的本地文件。想让手机也刷，双击文件夹里的「启动.bat」，再按窗口里的地址访问。";
+  });
+  return c;
+}
+
+/* ---------- 会话 ---------- */
+function pickQuestions(scope){
+  let pool=allQuestions().slice();
+  if(scope==="wrong") pool=pool.filter(q=>wrongIds().includes(q.id));
+  else if(scope!=="all") pool=pool.filter(q=>q.chapter===scope);
+  if(state.pref.shuffle!==false) pool.sort(()=>Math.random()-0.5);
+  const size=state.pref.size==="all"?pool.length:Math.min(parseInt(state.pref.size,10)||10,pool.length);
+  return pool.slice(0,size);
+}
+function startSession(scope){
+  const qs=pickQuestions(scope);
+  if(!qs.length){ alert("这个范围里没有题。"); return; }
+  state.session={queue:orderByType(qs.map(q=>q.id)), idx:0, answers:{}, scope:scope,
+    mode:(state.pref.mode==="recite"?"recite":"practice"), revealed:{},pointsShown:{}};
+  go("quiz");
+}
+
+/* ---------- 刷题 ---------- */
+function renderQuiz(){
+  const s=state.session;
+  if(!s){ go("home"); return; }
+  if(s.idx>=s.queue.length){ go("result"); return; }
+  const q=byId(s.queue[s.idx]);
+  if(!q){ s.idx++; renderQuiz(); return; }
+  if(s.mode==="recite"){ renderRecite(q); return; }
+  if(qType(q)!=="choice"){ renderCard(q); return; }
+
+  const head=h("div","qhead");
+  const left=h("div","small","第 "+(s.idx+1)+" / "+s.queue.length+" 题");
+  const isReview=state.session.reviewIds && state.session.reviewIds.indexOf(q.id)>=0;
+  const tag=h("div","tag",(q.chapter||"未分类")+(state.session.scope==="today"?(isReview?" · 复习":" · 新题"):""));
+  const close=h("button","btn sm ghost","结束");
+  close.onclick=()=>{ if(confirm("结束本次练习？")) go("result"); };
+  head.appendChild(left); head.appendChild(tag); head.appendChild(close);
+  main.appendChild(head);
+
+  const pg=h("div","progress"); const bar=h("i"); bar.style.width=(s.idx/s.queue.length*100)+"%"; pg.appendChild(bar);
+  main.appendChild(pg);
+
+  const card=h("div","card");
+  card.appendChild(h("div","stem",q.stem));
+  const keys=["A","B","C","D","E"];
+  q.opts.forEach((text,i)=>{
+    const b=h("button","optBtn");
+    b.appendChild(h("span","k",keys[i])); b.appendChild(h("span",null,text));
+    b.onclick=()=>choose(q,keys[i],b);
+    card.appendChild(b);
+  });
+  const fb=h("div","fb"); fb.id="fb";
+  card.appendChild(fb);
+  main.appendChild(card);
+
+  const nav=h("div","row");
+  const next=h("button","btn","下一题");
+  next.onclick=()=>{ s.idx++; go("quiz"); };
+  next.id="nextBtn";
+  nav.appendChild(next);
+  main.appendChild(nav);
+  main.appendChild(h("div","kbd",null,"键盘：A–E 选择，Enter 下一题"));
+
+  if(s.answers[q.id]!==undefined){
+    const chosen=s.answers[q.id];
+    [...card.querySelectorAll(".optBtn")].forEach((b,i)=>{
+      const k=keys[i]; b.disabled=true;
+      if(k===q.ans) b.classList.add("correct");
+      if(k===chosen&&chosen!==q.ans) b.classList.add("wrong");
+      if(k!==chosen&&k!==q.ans) b.classList.add("dim");
+    });
+    showFeedback(q,chosen===q.ans,fb);
+  }
+}
+
+function renderRecite(q){
+  const s=state.session;
+  const head=h("div","qhead");
+  const left=h("div","small","第 "+(s.idx+1)+" / "+s.queue.length+" 题");
+  const tag=h("div","tag",(q.chapter||"未分类")+" · 背题");
+  const close=h("button","btn sm ghost","结束");
+  close.onclick=()=>{ if(confirm("结束本次背题？")) go("result"); };
+  head.appendChild(left); head.appendChild(tag); head.appendChild(close);
+  main.appendChild(head);
+
+  const pg=h("div","progress"); const bar=h("i"); bar.style.width=(s.idx/s.queue.length*100)+"%"; pg.appendChild(bar);
+  main.appendChild(pg);
+
+  const card=h("div","card");
+  card.appendChild(h("div","stem",q.stem));
+  const keys=["A","B","C","D","E"];
+  const opts=[];
+  q.opts.forEach((text,i)=>{
+    const b=h("button","optBtn");
+    b.appendChild(h("span","k",keys[i])); b.appendChild(h("span",null,text));
+    b.disabled=true;
+    opts.push(b);
+    card.appendChild(b);
+  });
+  const fb=h("div","fb"); fb.id="fb";
+  card.appendChild(fb);
+  main.appendChild(card);
+
+  const revealed=!!s.revealed[q.id];
+  const nav=h("div","row");
+  if(!revealed){
+    const show=h("button","btn","显示答案");
+    show.onclick=()=>{
+      s.revealed[q.id]=true;
+      renderRecite(q);
+      window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+    };
+    nav.appendChild(show);
+  }else{
+    opts.forEach((b,i)=>{
+      if(keys[i]===q.ans) b.classList.add("correct");
+      else b.classList.add("dim");
+    });
+    showFeedback(q,true,fb,true);
+    const next=h("button","btn","下一题");
+    next.id="nextBtn";
+    next.onclick=()=>{ s.idx++; go("quiz"); };
+    nav.appendChild(next);
+  }
+  main.appendChild(nav);
+  main.appendChild(h("div","kbd","背题模式不计入正确率，也不会进错题本"));
+}
+
+function choose(q,key,btn){
+  const s=state.session;
+  if(s.answers[q.id]!==undefined) return;
+  s.answers[q.id]=key;
+  const ok=key===q.ans;
+  recordAnswer(q.id,ok);
+  const card=btn.closest(".card");
+  const keys=["A","B","C","D","E"];
+  [...card.querySelectorAll(".optBtn")].forEach((b,i)=>{
+    b.disabled=true;
+    const k=keys[i];
+    if(k===q.ans) b.classList.add("correct");
+    if(k===key&&!ok) b.classList.add("wrong");
+    if(k!==key&&k!==q.ans) b.classList.add("dim");
+  });
+  const fb=document.getElementById("fb");
+  showFeedback(q,ok,fb);
+  const nb=document.getElementById("nextBtn");
+  if(nb) nb.focus({preventScroll:true});
+}
+function showFeedback(q,ok,fb,recite){
+  if(!fb) return;
+  fb.className="fb show "+((ok||recite)?"ok":"no");
+  fb.innerHTML="";
+  const title=recite ? ("正确答案："+(q.ans||"—")) : (ok?"答对了 ✓":"答错了 ✗  正确答案："+(q.ans||"—"));
+  fb.appendChild(h("b",null,title));
+  if(q.exp) fb.appendChild(document.createTextNode(q.exp));
+  const nid=(q.note&&findSec(q.note))?q.note:autoNote(q);
+  const secInfo=findSec(nid);
+  if(nid&&secInfo){
+    const wrap=document.createElement("div");
+    wrap.style.marginTop="8px";
+    const b=h("button","noteLink");
+    b.appendChild(document.createTextNode("📌 知识点："));
+    const bb=document.createElement("b");
+    bb.textContent=secInfo.sec.title;
+    b.appendChild(bb);
+    b.onclick=()=>openNote(nid,{view:state.view});
+    wrap.appendChild(b);
+    fb.appendChild(wrap);
+  }
+  const sWrap=document.createElement("div");
+  sWrap.style.marginTop="6px";
+  const sb=h("button","noteLink","🔍 搜这题相关");
+  sb.onclick=()=>{
+    state.query=(q.stem||"").slice(0,30);
+    state.returnTo={view:"quiz"};
+    go("search");
+  };
+  sWrap.appendChild(sb);
+  fb.appendChild(sWrap);
+}
+
+const TYPE_ORDER={choice:1,term:2,short:3};
+function orderByType(ids){
+  return ids.slice().sort((a,b)=>{
+    const qa=byId(a), qb=byId(b);
+    return (TYPE_ORDER[qType(qa)]||9)-(TYPE_ORDER[qType(qb)]||9);
+  });
+}
+
+/* ---------- 名解 / 简答 卡片 ---------- */
+function qType(q){ return q && (q.type==="term"||q.type==="short") ? q.type : "choice"; }
+function qWeight(q){ return qType(q)==="choice" ? 1 : 1.5; }
+
+function clozeText(el, text, keys){
+  const ks=(keys||[]).filter(Boolean).sort((a,b)=>b.length-a.length);
+  let parts=[text];
+  for(const k of ks){
+    const next=[];
+    for(const p of parts){
+      if(typeof p!=="string"){ next.push(p); continue; }
+      const seg=p.split(k);
+      seg.forEach((s,i)=>{ if(i>0) next.push({k:k}); next.push(s); });
+    }
+    parts=next;
+  }
+  for(const p of parts){
+    if(typeof p==="string"){ if(p) el.appendChild(document.createTextNode(p)); }
+    else{
+      const b=document.createElement("span");
+      b.className="blank"; b.textContent=p.k;
+      b.title="点一下显示";
+      b.onclick=()=>b.classList.toggle("on");
+      el.appendChild(b);
+    }
+  }
+}
+
+function recordCard(id, grade){
+  const s=statOf(id);
+  s.seen=(s.seen||0)+1;
+  s.at=Date.now();
+  if(grade==="again"){ s.lvl=1; s.due=Date.now()+DAY_MS; s.wrong=(s.wrong||0)+1; s.last="wrong"; }
+  else if(grade==="hard"){ s.lvl=1; s.due=Date.now()+3*DAY_MS; s.right=(s.right||0)+1; s.last="right"; }
+  else{ s.lvl=Math.min((s.lvl||0)+1,REVIEW_STEPS.length); s.due=Date.now()+REVIEW_STEPS[s.lvl-1]*DAY_MS;
+        s.right=(s.right||0)+1; s.last="right"; }
+  state.stats[id]=s; saveJSON(LS_STAT,state.stats);
+}
+
+function renderCard(q){
+  const s=state.session;
+  const head=h("div","qhead");
+  head.appendChild(h("div","small","第 "+(s.idx+1)+" / "+s.queue.length+" 张"));
+  head.appendChild(h("div","tag",(q.chapter||"未分类")+(qType(q)==="term"?" · 名词解释":" · 简答")));
+  const close=h("button","btn sm ghost","结束");
+  close.onclick=()=>{ if(confirm("结束本次练习？")) go("result"); };
+  head.appendChild(close);
+  main.appendChild(head);
+
+  const pg=h("div","progress"); const bar=h("i");
+  bar.style.width=(s.idx/s.queue.length*100)+"%"; pg.appendChild(bar); main.appendChild(pg);
+
+  const card=h("div","card");
+  card.appendChild(h("div","cardQ",q.stem));
+
+  const revealed=!!s.revealed[q.id];
+  if(!revealed){
+    const b=h("button","btn","显示答案");
+    b.onclick=()=>{ s.revealed[q.id]=true; render(); };
+    card.appendChild(b);
+    if(qType(q)==="term" && q.keys && q.keys.length){
+      card.appendChild(h("div","cardTip","定义里的关键词会先挖空，点横线才显示"));
+    }
+    main.appendChild(card);
+    return;
+  }
+
+  if(qType(q)==="term"){
+    const ans=h("div","cardAns");
+    clozeText(ans, q.answer||"", q.keys||[]);
+    card.appendChild(ans);
+    const showAll=h("button","btn sm ghost","全部显示");
+    showAll.style.marginTop="12px";
+    showAll.onclick=()=>{ card.querySelectorAll(".blank").forEach(x=>x.classList.add("on")); };
+    card.appendChild(showAll);
+  }else{
+    const pts=q.points||[];
+    const shown=Math.min(pts.length, s.pointsShown[q.id]||1);
+    for(let i=0;i<shown;i++){
+      const p=h("div","point");
+      p.textContent=pts[i];
+      card.appendChild(p);
+    }
+    if(shown<pts.length){
+      const nb=h("button","btn ghost","下一条要点（"+(shown+1)+"/"+pts.length+"）");
+      nb.onclick=()=>{ s.pointsShown[q.id]=shown+1; render(); };
+      card.appendChild(nb);
+    }
+  }
+
+  const info=findSec(q.note);
+  if(info){
+    const nl=h("button","noteLink","📌 看笔记："+info.sec.title);
+    nl.style.marginTop="12px";
+    nl.onclick=()=>openNote(q.note,{view:"quiz"});
+    card.appendChild(nl);
+  }
+
+  const grade=h("div","gradeRow");
+  const mk=(cls,txt,g)=>{
+    const b=h("button",cls,txt);
+    b.onclick=()=>{
+      recordCard(q.id,g);
+      s.idx++; go("quiz");
+    };
+    return b;
+  };
+  grade.appendChild(mk("again","不会","again"));
+  grade.appendChild(mk("hard","有点模糊","hard"));
+  grade.appendChild(mk("good","会","good"));
+  card.appendChild(grade);
+  card.appendChild(h("div","cardTip","不会 = 明天再来；模糊 = 3 天后；会 = 按 1/2/4/7/15 天往后排"));
+  main.appendChild(card);
+}
+
+/* ---------- 结果 ---------- */
+function renderResult(){
+  const s=state.session;
+  if(!s){ go("home"); return; }
+  if(s.mode==="recite"){
+    const n=s.idx;
+    const c=h("div","card");
+    c.appendChild(h("h2","","本次背题"));
+    const g=h("div","grid3");
+    const box=h("div");
+    box.appendChild(h("div","num",String(n)));
+    box.appendChild(h("div","lab","看过题目"));
+    g.appendChild(box);
+    c.appendChild(g);
+    c.appendChild(h("div","small","背题模式不计入正确率，也不会进错题本。"));
+    main.appendChild(c);
+    const actions=h("div","row");
+    const again=h("button","btn","再来一遍");
+    again.style.flex="1";
+    again.onclick=()=>{
+      state.session={queue:s.queue.slice(),idx:0,answers:{},scope:s.scope,mode:"recite",revealed:{},pointsShown:{}};
+      go("quiz");
+    };
+    const back=h("button","btn ghost","回到首页");
+    back.style.flex="1";
+    back.onclick=()=>{ state.session=null; go("home"); };
+    actions.appendChild(again); actions.appendChild(back);
+    main.appendChild(actions);
+    return;
+  }
+  const ids=s.queue.slice(0,s.idx);
+  const right=ids.filter(id=>s.answers[id]===byId(id).ans).length;
+  const wrong=ids.filter(id=>s.answers[id]&&s.answers[id]!==byId(id).ans);
+  const acc=ids.length?Math.round(right*100/ids.length):0;
+
+  const c=h("div","card");
+  c.appendChild(h("h2",null,"本次练习"));
+  const g=h("div","grid3");
+  [["已做",ids.length],["正确",right],["正确率",acc+"%"]].forEach(([lab,val])=>{
+    const box=h("div"); box.appendChild(h("div","num",String(val))); box.appendChild(h("div","lab",lab)); g.appendChild(box);
+  });
+  c.appendChild(g);
+  main.appendChild(c);
+
+  const actions=h("div","row");
+  actions.style.marginBottom="12px";
+  if(wrong.length){
+    const redo=h("button","btn","重做这 "+wrong.length+" 题");
+    redo.style.flex="1";
+    redo.onclick=()=>{
+      state.session={queue:wrong.slice(),idx:0,answers:{},scope:"wrong"};
+      go("quiz");
+    };
+    actions.appendChild(redo);
+  }
+  const back=h("button","btn ghost","回到首页");
+  back.style.flex="1";
+  back.onclick=()=>{ state.session=null; go("home"); };
+  actions.appendChild(back);
+  main.appendChild(actions);
+
+  if(wrong.length){
+    const c2=h("div","card");
+    c2.appendChild(h("h2",null,"做错的 "+wrong.length+" 题"));
+    wrong.forEach(id=>{
+      const q=byId(id); const it=h("div","qitem");
+      it.appendChild(h("div","s",q.stem));
+      it.appendChild(h("div","m","你选 "+s.answers[id]+" · 正确 "+q.ans+" · "+(q.chapter||"")));
+      c2.appendChild(it);
+    });
+    main.appendChild(c2);
+  }
+}
+
+/* ---------- 错题 ---------- */
+function renderWrong(){
+  const ids=wrongIds();
+  const c=h("div","card");
+  c.appendChild(h("h2",null,"错题本"));
+  if(!ids.length){
+    c.appendChild(h("div","small","还没有错题。做错的题会自动进来，答对一次后自动移出。"));
+    main.appendChild(c); return;
+  }
+  c.appendChild(h("div","small","共 "+ids.length+" 题，答对一次自动移出。"));
+  const b=h("button","btn","刷错题");
+  b.style.marginTop="10px";
+  b.onclick=()=>startSession("wrong");
+  c.appendChild(b);
+  main.appendChild(c);
+
+  const list=h("div","card");
+  ids.forEach(id=>{
+    const q=byId(id); const st=statOf(id);
+    const it=h("div","qitem");
+    it.appendChild(h("div","s",q.stem));
+    it.appendChild(h("div","m",(q.chapter||"未分类")+" · 错 "+st.wrong+" 次"+(qType(q)==="choice"?(" · 正确 "+q.ans):" · 卡片")));
+    const row=h("div","row"); row.style.marginTop="6px";
+    const rm=h("button","btn sm ghost","移出错题");
+    rm.onclick=()=>{ state.stats[id]={seen:st.seen||0,right:(st.right||0)+1,wrong:st.wrong||0,last:"right"}; saveJSON(LS_STAT,state.stats); render(); };
+    row.appendChild(rm);
+    it.appendChild(row);
+    list.appendChild(it);
+  });
+  main.appendChild(list);
+}
+
+/* ---------- 统计 ---------- */
+function renderStats(){
+  const t=totals();
+  const c=h("div","card");
+  c.appendChild(h("h2",null,"总览"));
+  const g=h("div","grid3");
+  [["题量",t.total],["作答",t.tries],["正确率",t.acc+"%"]].forEach(([lab,val])=>{
+    const box=h("div"); box.appendChild(h("div","num",String(val))); box.appendChild(h("div","lab",lab)); g.appendChild(box);
+  });
+  c.appendChild(g);
+  main.appendChild(c);
+
+  const c2=h("div","card");
+  c2.appendChild(h("h2",null,"分章节"));
+  for(const [name,n] of chapters()){
+    const qs=allQuestions().filter(q=>q.chapter===name);
+    let r=0,w=0,seen=0;
+    for(const q of qs){ const s=state.stats[q.id]; if(!s) continue; if(s.seen) seen++; r+=s.right||0; w+=s.wrong||0; }
+    const acc=(r+w)?Math.round(r*100/(r+w)):0;
+    const row=h("div","qitem");
+    const line=h("div","row");
+    line.style.justifyContent="space-between";
+    line.appendChild(h("div",null,name));
+    line.appendChild(h("div","small",seen+"/"+n+" 做过 · "+acc+"%"));
+    row.appendChild(line);
+    const bar=h("div","progress"); bar.style.marginTop="6px";
+    const i=h("i"); i.style.width=acc+"%"; i.style.background=acc>=80?"#1e7a3c":acc>=60?"#b7791f":"#c62828";
+    bar.appendChild(i); row.appendChild(bar);
+    c2.appendChild(row);
+  }
+  main.appendChild(c2);
+}
+
+/* ---------- 笔记 ---------- */
+const NOTE_CACHE={};
+function noteIndex(subjectId){
+  if(!NOTE_CACHE[subjectId]){
+    const map={};
+    notesOf(subjectId).forEach(ch=>ch.sections.forEach(sec=>{ map[sec.id]={ch:ch,sec:sec}; }));
+    NOTE_CACHE[subjectId]=map;
+  }
+  return NOTE_CACHE[subjectId];
+}
+function findSec(id){
+  if(!id) return null;
+  return noteIndex(curSubject().id)[id]||null;
+}
+
+function secText(s){
+  let t=s.title+" ";
+  for(const b of s.blocks){
+    if(b.t==="table") b.rows.forEach(r=>{ t+=r.join(" ")+" "; });
+    else t+=b.x+" ";
+  }
+  return t;
+}
+function questionsForNote(id){
+  return allQuestions().filter(q=>q.note===id);
+}
+const AUTO_CACHE={};
+function autoNote(q){
+  if(q.id in AUTO_CACHE) return AUTO_CACHE[q.id];
+  const text=norm(q.stem+(q.exp||""));
+  if(text.length<8){ AUTO_CACHE[q.id]=""; return ""; }
+  let best="", bestScore=0;
+  for(const ch of notesNow()){
+    for(const s of ch.sections){
+      const t=norm(secText(s));
+      let hit=0,total=0;
+      for(let i=0;i+1<text.length;i+=2){
+        total++;
+        if(t.indexOf(text.substr(i,2))>=0) hit++;
+      }
+      const score=total?hit/total:0;
+      if(score>bestScore){ bestScore=score; best=s.id; }
+    }
+  }
+  AUTO_CACHE[q.id]=bestScore>=0.34?best:"";
+  return AUTO_CACHE[q.id];
+}
+function startSessionIds(ids){
+  if(!ids.length) return;
+  state.session={queue:orderByType(ids),idx:0,answers:{},scope:"note"};
+  go("quiz");
+}
+function openNote(id, from, hl){
+  state.noteId=id||null;
+  state.noteQuery="";
+  state.noteHighlight=hl||"";
+  state.returnTo=from||null;
+  const info=findSec(id);
+  if(id&&info){
+    state.openCh[info.ch.id]=true;
+    state.openSec[id]=true;
+  }
+  go("notes");
+  setTimeout(()=>{
+    const el=document.getElementById("sec-"+id);
+    if(el){
+      const y=el.getBoundingClientRect().top+window.scrollY-84;
+      window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    }
+  },100);
+}
+function rich(el,text){
+  const parts=String(text||"").split(/(\*\*[^*]+\*\*|==[^=]+==)/g);
+  for(const p of parts){
+    if(!p) continue;
+    if(p.length>4&&p.slice(0,2)==="**"&&p.slice(-2)==="**"){
+      const b=document.createElement("b"); b.textContent=p.slice(2,-2); el.appendChild(b);
+    }else if(p.length>4&&p.slice(0,2)==="=="&&p.slice(-2)==="=="){
+      const s=document.createElement("span"); s.className="red"; s.textContent=p.slice(2,-2); el.appendChild(s);
+    }else{
+      el.appendChild(document.createTextNode(p));
+    }
+  }
+}
+function renderBlocks(box, blocks){
+  let ul=null;
+  for(const b of blocks){
+    if(b.t==="li"){
+      if(!ul){ ul=document.createElement("ul"); box.appendChild(ul); }
+      const li=document.createElement("li"); rich(li,b.x); ul.appendChild(li);
+      continue;
+    }
+    ul=null;
+    if(b.t==="p"){
+      const p=document.createElement("p"); rich(p,b.x); box.appendChild(p);
+    }else if(b.t==="q"){
+      const d=document.createElement("div"); d.className="q"; rich(d,b.x); box.appendChild(d);
+    }else if(b.t==="img"){
+      const fig=document.createElement("div");
+      fig.style.cssText="margin:10px 0;text-align:center";
+      const im=document.createElement("img");
+      im.src=b.src; im.alt=b.alt||"";
+      im.style.cssText="max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff";
+      fig.appendChild(im);
+      if(b.alt){
+        const cap=h("div","small",b.alt);
+        cap.style.marginTop="4px";
+        fig.appendChild(cap);
+      }
+      box.appendChild(fig);
+    }else if(b.t==="table"){
+      const w=document.createElement("div"); w.className="tblWrap";
+      const t=document.createElement("table");
+      b.rows.forEach((row,ri)=>{
+        const tr=document.createElement("tr");
+        row.forEach(cell=>{
+          const el=document.createElement(ri===0?"th":"td");
+          rich(el,cell); tr.appendChild(el);
+        });
+        t.appendChild(tr);
+      });
+      w.appendChild(t); box.appendChild(w);
+    }
+  }
+}
+function highlightText(root, q){
+  if(!q) return;
+  const walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const text=node.nodeValue||"";
+    if(text.indexOf(q)<0) continue;
+    const frag=document.createDocumentFragment();
+    let rest=text;
+    while(true){
+      const i=rest.indexOf(q);
+      if(i<0){ frag.appendChild(document.createTextNode(rest)); break; }
+      if(i>0) frag.appendChild(document.createTextNode(rest.slice(0,i)));
+      const m=document.createElement("mark");
+      m.className="hit"; m.textContent=q;
+      frag.appendChild(m);
+      rest=rest.slice(i+q.length);
+    }
+    node.parentNode.replaceChild(frag, node);
+  }
+}
+
+function buildNoteList(box, query){
+  const q=(query||"").trim();
+  const list=h("div","card");
+  let shown=0;
+  for(const ch of notesNow()){
+    const secs=ch.sections.filter(s=>!q||secText(s).indexOf(q)>=0);
+    if(!secs.length) continue;
+    shown++;
+    const chBox=h("div","noteCh");
+    const headRow=h("div","noteChHead");
+    const titleBox=document.createElement("div");
+    titleBox.appendChild(document.createTextNode(ch.title));
+    const subBits=[];
+    if(ch.meta) subBits.push(ch.meta);
+    subBits.push(ch.sections.length+" 节");
+    titleBox.appendChild(h("div","mn",subBits.join(" · ")));
+    headRow.appendChild(titleBox);
+    chBox.appendChild(headRow);
+
+    const open=!!q||!!state.openCh[ch.id]||ch.sections.some(s=>s.id===state.noteId);
+    const bodyBox=h("div","");
+    bodyBox.className="noteBody";
+    bodyBox.style.display=open?"block":"none";
+
+    headRow.onclick=()=>{
+      state.noteId=null;
+      state.openCh[ch.id]=!open;
+      render();
+    };
+
+    for(const secItem of secs){
+      const secBox=h("div","noteSec");
+      secBox.id="sec-"+secItem.id;
+      const h4=document.createElement("h4");
+      h4.appendChild(document.createTextNode(secItem.title));
+      if(secItem.meta) h4.appendChild(h("span","mn",secItem.meta));
+      const secOpen=!!q||!!state.openSec[secItem.id]||secItem.id===state.noteId;
+      const content=h("div","noteBody");
+      content.style.display=secOpen?"block":"none";
+      if(secOpen) renderBlocks(content,secItem.blocks);
+      h4.onclick=()=>{
+        state.noteId=null;
+        state.openSec[secItem.id]=!secOpen;
+        render();
+        const el=document.getElementById("sec-"+secItem.id);
+        if(el&&el.scrollIntoView) el.scrollIntoView({block:"nearest"});
+      };
+      secBox.appendChild(h4);
+
+      if(secOpen){
+        const qs=questionsForNote(secItem.id);
+        if(qs.length){
+          const acts=h("div","noteActions");
+          const nb=h("button","btn sm ghost","做这节的题（"+qs.length+"）");
+          nb.onclick=()=>startSessionIds(qs.map(x=>x.id));
+          acts.appendChild(nb);
+          content.appendChild(acts);
+        }
+      }
+      secBox.appendChild(content);
+      bodyBox.appendChild(secBox);
+    }
+    chBox.appendChild(bodyBox);
+    list.appendChild(chBox);
+  }
+  if(!shown) list.appendChild(h("div","small","没搜到，换个词试试。"));
+  box.appendChild(list);
+}
+
+function renderNotes(){
+  const noteList=notesNow();
+  if(!noteList.length){
+    const only=h("div","card");
+    only.appendChild(h("h2","","知识点笔记"));
+    only.appendChild(h("div","small","当前科目还没有笔记。笔记目前只整理了「临床麻醉学」的 8 章考点，切到那个科目就能看。"));
+    main.appendChild(only);
+    return;
+  }
+  if(state.returnTo){
+    const fab=document.createElement("button");
+    fab.className="btn fab";
+    fab.textContent=(state.returnTo.view==="search")?"← 返回搜索":"← 返回刷题";
+    fab.onclick=()=>{
+      const rt=state.returnTo; state.returnTo=null; go(rt.view||"home");
+      if(rt.view==="search"){ state.query=state.query||""; }
+    };
+    main.appendChild(fab);
+  }
+
+  const secCount=noteList.reduce((n,c)=>n+c.sections.length,0);
+  const head=h("div","card");
+  head.appendChild(h("h2","","知识点笔记"));
+  head.appendChild(h("div","small","共 "+noteList.length+" 章、"+secCount+" 节。点章标题展开，点小节标题看内容；刷题时点「查看知识点」会跳到对应小节。"));
+
+  const wrap=h("div","search");
+  const inp=document.createElement("input");
+  inp.type="text";
+  inp.placeholder="搜关键词（如 ASA、充氧、报警）…";
+  inp.value=state.noteQuery;
+  wrap.appendChild(inp);
+  head.appendChild(wrap);
+  head.appendChild(h("div","cardTip","输入后会只显示含关键词的小节，正文里的关键词标黄"));
+  main.appendChild(head);
+
+  const hitBar=h("div","");
+  hitBar.id="hitBar";
+
+  const listBox=h("div");
+  main.appendChild(hitBar);
+  main.appendChild(listBox);
+
+  let composing=false, timer=null;
+  const draw=()=>{
+    const q=inp.value.trim();
+    listBox.innerHTML="";
+    buildNoteList(listBox, q);
+    const hl=state.noteHighlight||q;
+    if(!hl){ hitBar.className=""; return; }
+    highlightText(listBox, hl);
+    const hits=[...listBox.querySelectorAll(".hit")];
+    hitBar.className="show";
+    hitBar.innerHTML="";
+    if(!hits.length){
+      hitBar.textContent="「"+hl+"」：本页正文没有直接匹配（可能只在小节标题里）";
+      return;
+    }
+    hitBar.appendChild(document.createTextNode("「"+hl+"」：本页 "+hits.length+" 处"));
+    let idx=0;
+    const goTo=(i)=>{
+      idx=(i+hits.length)%hits.length;
+      hits.forEach((x,j)=>x.classList.toggle("cur",j===idx));
+      hits[idx].scrollIntoView({block:"center"});
+    };
+    const prev=h("button","btn sm ghost","上一处");
+    const next=h("button","btn sm ghost","下一处");
+    prev.onclick=()=>goTo(idx-1);
+    next.onclick=()=>goTo(idx+1);
+    hitBar.appendChild(prev); hitBar.appendChild(next);
+    setTimeout(()=>goTo(0),120);
+  };
+  inp.addEventListener("compositionstart",()=>{ composing=true; });
+  inp.addEventListener("compositionend",()=>{ composing=false; state.noteQuery=inp.value; draw(); });
+  inp.addEventListener("input",()=>{
+    state.noteQuery=inp.value;
+    state.noteHighlight="";
+    if(composing) return;
+    clearTimeout(timer);
+    timer=setTimeout(draw,180);
+  });
+  draw();
+}
+
+/* ---------- 搜索 ---------- */
+function snippet(text, q, span){
+  text=String(text).replace(/\*\*/g,"").replace(/==/g,"");
+  const i=text.indexOf(q);
+  if(i<0) return text.slice(0, 60)+(text.length>60?"…":"");
+  const s=Math.max(0, i-span), e=Math.min(text.length, i+q.length+span);
+  return (s>0?"…":"")+text.slice(s,e)+(e<text.length?"…":"");
+}
+function searchAll(q){
+  const query=q.trim();
+  const res={notes:[],qs:[]};
+  if(!query) return res;
+  for(const ch of notesNow()){
+    for(const sec of ch.sections){
+      const text=secText(sec);
+      if(text.indexOf(query)>=0){
+        res.notes.push({id:sec.id, ch:ch.title, title:sec.title, snip:snippet(text,query,18)});
+      }
+    }
+  }
+  for(const x of allQuestions()){
+    const blob=x.stem+" "+(x.exp||"")+" "+(x.answer||"")+" "+((x.points||[]).join(" "));
+    if(blob.indexOf(query)>=0) res.qs.push(x);
+    if(res.qs.length>=30) break;
+  }
+  return res;
+}
+function openExternal(kind, q){
+  const url = kind==="bd"
+    ? "https://www.baidu.com/s?wd="+encodeURIComponent(q)
+    : "https://www.bing.com/search?q="+encodeURIComponent(q);
+  window.open(url,"_blank");
+}
+function buildSearchResults(box, q){
+  if(!q.trim()){
+    const tip=h("div","card");
+    tip.appendChild(h("div","small","会先搜本地：当前科目的笔记和题库。本地找不到，再用下面的按钮去网上搜。"));
+    box.appendChild(tip);
+    return;
+  }
+  const res=searchAll(q);
+
+  const cn=h("div","card");
+  cn.appendChild(h("h2","","笔记里找到 "+res.notes.length+" 处"));
+  if(!res.notes.length){
+    cn.appendChild(h("div","small","没有匹配的笔记小节。"));
+  }else{
+    res.notes.slice(0,20).forEach(it=>{
+      const row=h("div","qitem");
+      row.style.cursor="pointer";
+      row.appendChild(h("div","s",it.title));
+      const mline=h("div","m");
+      const full=it.ch+" · "+it.snip;
+      full.split(q).forEach((piece,i)=>{
+        if(i) { const mk=document.createElement("mark"); mk.className="hit"; mk.textContent=q; mline.appendChild(mk); }
+        if(piece) mline.appendChild(document.createTextNode(piece));
+      });
+      row.appendChild(mline);
+      row.onclick=()=>openNote(it.id,{view:"search"},q);
+      cn.appendChild(row);
+    });
+  }
+  box.appendChild(cn);
+
+  const cq=h("div","card");
+  cq.appendChild(h("h2","","题库里找到 "+res.qs.length+" 题"));
+  if(!res.qs.length){
+    cq.appendChild(h("div","small","没有匹配的题目。"));
+  }else{
+    res.qs.slice(0,10).forEach(x=>{
+      const row=h("div","qitem");
+      row.appendChild(h("div","s",x.stem));
+      const meta = qType(x)==="choice"
+        ? ("选择 · 答案 "+x.ans)
+        : (qType(x)==="term" ? "名词解释" : "简答");
+      row.appendChild(h("div","m",(x.chapter||"未分类")+" · "+meta));
+      const btn=h("button","btn sm ghost","看答案");
+      btn.style.marginTop="6px";
+      btn.onclick=()=>{
+        const ansBox=h("div","cardAns");
+        ansBox.style.marginTop="8px";
+        if(qType(x)==="choice"){
+          ansBox.textContent="答案："+x.ans+(x.exp?("\n"+x.exp):"");
+        }else if(qType(x)==="term"){
+          ansBox.textContent=x.answer||"";
+        }else{
+          ansBox.textContent=(x.points||[]).join("\n");
+        }
+        row.appendChild(ansBox);
+        btn.remove();
+      };
+      row.appendChild(btn);
+      cq.appendChild(row);
+    });
+  }
+  box.appendChild(cq);
+
+}
+
+function renderSearch(){
+  const head=h("div","card");
+  const back=h("button","btn sm ghost","← 返回");
+  back.style.marginBottom="10px";
+  back.onclick=()=>{
+    const rt=state.returnTo;
+    state.returnTo=null;
+    go(rt?rt.view:"home");
+  };
+  head.appendChild(back);
+  head.appendChild(h("h2","","搜索"));
+
+  const wrap=h("div","search");
+  const inp=document.createElement("input");
+  inp.type="text";
+  inp.placeholder="搜知识点、术语、题目…";
+  inp.value=state.query||"";
+  inp.id="searchInput";
+  wrap.appendChild(inp);
+  head.appendChild(wrap);
+
+  const netRow=h("div","row");
+  netRow.style.marginTop="10px";
+  const b1=h("button","btn sm ghost","百度搜");
+  b1.onclick=()=>{
+    const q=inp.value.trim();
+    if(!q){ inp.focus(); return; }
+    openExternal("bd",q);
+  };
+  const b2=h("button","btn sm ghost","必应搜");
+  b2.onclick=()=>{
+    const q=inp.value.trim();
+    if(!q){ inp.focus(); return; }
+    openExternal("bing",q);
+  };
+  netRow.appendChild(b1); netRow.appendChild(b2);
+  head.appendChild(netRow);
+  head.appendChild(h("div","cardTip","先搜本地笔记和题库；本地没有，再点上面两个去网上搜。点笔记结果会跳到对应小节并高亮关键词。"));
+  main.appendChild(head);
+
+  const box=h("div");
+  main.appendChild(box);
+
+  let composing=false, timer=null;
+  const draw=()=>{ box.innerHTML=""; buildSearchResults(box, inp.value); };
+  inp.addEventListener("compositionstart",()=>{ composing=true; });
+  inp.addEventListener("compositionend",()=>{ composing=false; state.query=inp.value; draw(); });
+  inp.addEventListener("input",()=>{
+    state.query=inp.value;
+    if(composing) return;
+    clearTimeout(timer);
+    timer=setTimeout(draw,180);
+  });
+  draw();
+}
+
+/* ---------- 导入 ---------- */
+let importState={questions:null, source:"", warnings:[]};
+
+function renderImport(){
+  const c=h("div","card");
+  c.appendChild(h("h2","","导入题库"));
+  c.appendChild(h("div","small","支持 Word（.docx）、Markdown、纯文本；Word 里的题干、A–E 选项和「答案：B」会自动识别，答案表也能读。"));
+
+  const drop=h("div","drop","点这里选择 .docx 文件，或把文件拖进来");
+  const file=document.createElement("input");
+  file.type="file"; file.accept=".docx,.md,.txt"; file.hidden=true;
+  drop.onclick=()=>file.click();
+  drop.ondragover=e=>{ e.preventDefault(); drop.classList.add("hot"); };
+  drop.ondragleave=()=>drop.classList.remove("hot");
+  drop.ondrop=e=>{ e.preventDefault(); drop.classList.remove("hot"); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); };
+  file.onchange=()=>{ if(file.files[0]) handleFile(file.files[0]); file.value=""; };
+  c.appendChild(drop); c.appendChild(file);
+  main.appendChild(c);
+
+  const c2=h("div","card");
+  c2.appendChild(h("h2","","或者直接粘贴"));
+  const ta=document.createElement("textarea");
+  ta.placeholder="1. 现代麻醉学开始的标志是\nA. ……\nB. ……\n答案：B\n解析：……";
+  c2.appendChild(ta);
+  const pb=h("button","btn ghost","解析粘贴内容");
+  pb.style.marginTop="10px";
+  pb.onclick=()=>{
+    if(!ta.value.trim()){ alert("先粘贴内容"); return; }
+    finishParse(parsePlainText(ta.value, "未分类"), "粘贴文本");
+  };
+  c2.appendChild(pb);
+  main.appendChild(c2);
+
+  if(importState.questions){
+    const c3=h("div","card");
+    c3.appendChild(h("h2","","解析结果"));
+    const qs=importState.questions;
+    c3.appendChild(h("div","small","来源："+importState.source+" · 识别到 "+qs.length+" 题"));
+    if(importState.warnings.length){
+      const w=h("div","banner warn",importState.warnings.join("；"));
+      c3.appendChild(w);
+    }
+    const pv=h("div","preview");
+    qs.slice(0,5).forEach((q,i)=>{
+      const line=h("div","pv");
+      line.appendChild(h("div",null,(i+1)+". "+q.stem.slice(0,60)+(q.stem.length>60?"…":"")));
+      line.appendChild(h("div","small","选项 "+q.opts.length+" 个 · 答案 "+(q.ans||"未识别")));
+      pv.appendChild(line);
+    });
+    c3.appendChild(pv);
+
+    const subjRow=h("div","row"); subjRow.style.marginTop="12px";
+    subjRow.appendChild(h("label","opt","导入到"));
+    const ssel=document.createElement("select");
+    for(const su of subjects()){
+      const o=document.createElement("option");
+      o.value=su.id; o.textContent=su.name+"（"+su.questions.length+" 题）";
+      ssel.appendChild(o);
+    }
+    const oNew=document.createElement("option");
+    oNew.value="__new"; oNew.textContent="＋ 新建科目…";
+    ssel.appendChild(oNew);
+    ssel.value=curSubject().id;
+    subjRow.appendChild(ssel);
+    c3.appendChild(subjRow);
+
+    const row=h("div","row"); row.style.marginTop="10px";
+    const lab=h("label","opt","默认章节");
+    const sel=document.createElement("select");
+    ["未分类"].concat([...new Set(qs.map(q=>q.chapter).filter(Boolean))]).forEach(name=>{
+      const o=document.createElement("option"); o.textContent=name; sel.appendChild(o);
+    });
+    row.appendChild(lab); row.appendChild(sel);
+    c3.appendChild(row);
+
+    const row2=h("div","row"); row2.style.marginTop="8px";
+    const lb=h("label","opt");
+    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=true;
+    lb.appendChild(cb); lb.appendChild(document.createTextNode("自动去重（题干相同的跳过）"));
+    row2.appendChild(lb);
+    c3.appendChild(row2);
+
+    const goBtn=h("button","btn","确认导入 "+qs.length+" 题");
+    goBtn.style.marginTop="12px";
+    goBtn.onclick=()=>{
+      let targetId=ssel.value;
+      if(targetId==="__new"){
+        const nm=prompt("新科目名称，例如：麻醉药理学");
+        if(!nm||!nm.trim()) return;
+        const id="s"+Date.now().toString(36);
+        subjects().push({id:id,name:nm.trim(),questions:[]});
+        targetId=id;
+      }
+      const res=addQuestions(qs,{subjectId:targetId,defaultChapter:sel.value,dedupe:cb.checked});
+      importState={questions:null,source:"",warnings:[]};
+      state.bank.currentId=targetId;
+      saveJSON(LS_BANK,state.bank);
+      alert("导入完成：新增 "+res.added+" 题"+(res.dup?"，跳过重复 "+res.dup+" 题":""));
+      go("home");
+    };
+    c3.appendChild(goBtn);
+    main.appendChild(c3);
+  }
+
+  const c4=h("div","card");
+  c4.appendChild(h("h2","","题库维护"));
+  const row=h("div","row");
+  const exp=h("button","btn sm ghost","导出备份（含刷题记录）");
+  exp.onclick=exportBank;
+  const imp=h("button","btn sm ghost","导入备份（题库+记录）");
+  const jf=document.createElement("input"); jf.type="file"; jf.accept=".json"; jf.hidden=true;
+  imp.onclick=()=>jf.click();
+  jf.onchange=async()=>{
+    const f=jf.files[0]; if(!f) return; jf.value="";
+    try{
+      const data=JSON.parse(await f.text());
+      const bank=migrateBank(data.bank||data);
+      if(!bank) throw new Error("格式不对");
+      const inStats=data.stats||null;
+      if(!confirm("用备份替换当前全部题库？（当前 "+subjects().length+" 个科目）"+(inStats?"，刷题记录会合并":"")+")")) return;
+      state.bank=bank;
+      if(inStats){
+        for(const id in inStats){
+          const a=state.stats[id], b=inStats[id];
+          if(!a || (b.seen||0)>(a.seen||0)) state.stats[id]=b;
+        }
+        saveJSON(LS_STAT,state.stats);
+      }
+      state.bank.subjects.forEach(ensureIds);
+if(state.pref.planRev!==2){          // 旧版本默认值（8/16）放宽成 6/14
+  if(state.pref.dailyNew===8) state.pref.dailyNew=6;
+  if(state.pref.dailyReview===16) state.pref.dailyReview=14;
+  state.pref.planRev=2;
+  saveJSON(LS_PREF,state.pref);
+}
+for(const k in state.stats){
+  const st=state.stats[k];
+  if(st && st.seen && !st.due) st.due=Date.now();
+}
+      saveJSON(LS_BANK,state.bank);
+      state.session=null;
+      render();
+      alert("已导入 "+bank.subjects.length+" 个科目");
+    }catch(e){ alert("导入失败："+e.message); }
+  };
+  row.appendChild(exp); row.appendChild(imp);
+  c4.appendChild(row);
+
+  const row3=h("div","row"); row3.style.marginTop="10px";
+  const rn=h("button","btn sm ghost","重命名当前科目");
+  rn.onclick=()=>{
+    const name=prompt("科目名称",curSubject().name);
+    if(name&&name.trim()){ curSubject().name=name.trim(); saveJSON(LS_BANK,state.bank); render(); }
+  };
+  const del=h("button","btn sm ghost","删除当前科目");
+  del.onclick=()=>{
+    if(subjects().length<=1){ alert("至少保留一个科目。"); return; }
+    const sub=curSubject();
+    if(!confirm("删除科目「"+sub.name+"」及其 "+sub.questions.length+" 道题？此操作不可恢复。")) return;
+    state.bank.subjects=subjects().filter(x=>x.id!==sub.id);
+    state.bank.currentId=subjects()[0].id;
+    saveJSON(LS_BANK,state.bank);
+    state.session=null;
+    render();
+  };
+  row3.appendChild(rn); row3.appendChild(del);
+  c4.appendChild(row3);
+
+  const reset=h("button","btn sm ghost","恢复「临床麻醉学」示例 50 题");
+  reset.style.marginTop="10px";
+  reset.onclick=()=>{
+    if(!confirm("会把「临床麻醉学」的题库恢复成初始 50 题，其他科目不受影响。确定？")) return;
+    let sub=subjects().find(x=>x.id==="anesth");
+    if(!sub){ sub={id:"anesth",name:"临床麻醉学",questions:[]}; subjects().push(sub); }
+    sub.questions=SEED.slice();
+    ensureIds(sub);
+    state.bank.currentId="anesth";
+    saveJSON(LS_BANK,state.bank);
+    state.session=null;
+    render();
+  };
+  c4.appendChild(reset);
+  main.appendChild(c4);
+}
+
+async function handleFile(f){
+  const name=f.name.toLowerCase();
+  try{
+    let qs=[];
+    if(name.endsWith(".docx")){
+      const blocks=await docxToBlocks(await f.arrayBuffer());
+      qs=parseBlocks(blocks,"未分类");
+    }else{
+      qs=parsePlainText(await f.text(),"未分类");
+    }
+    finishParse(qs, f.name);
+  }catch(e){
+    alert("读取失败："+e.message);
+  }
+}
+function finishParse(qs, source){
+  const warnings=[];
+  const noAns=qs.filter(q=>!q.ans).length;
+  if(noAns) warnings.push(noAns+" 题没识别到答案");
+  const noOpt=qs.filter(q=>q.opts.length<2).length;
+  if(noOpt) warnings.push(noOpt+" 题选项不足 2 个");
+  importState={questions:qs,source,warnings};
+  render();
+}
+function exportBank(){
+  const payload={v:2, bank:state.bank, stats:state.stats, exportedAt:Date.now()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="刷题备份_"+new Date().toISOString().slice(0,10)+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ---------- 键盘 ---------- */
+document.addEventListener("keydown",e=>{
+  if(state.view!=="quiz") return;
+  const k=e.key.toUpperCase();
+  if(["A","B","C","D","E"].includes(k)){
+    const card=main.querySelector(".card");
+    if(!card) return;
+    const btns=[...card.querySelectorAll(".optBtn")];
+    const idx=["A","B","C","D","E"].indexOf(k);
+    if(btns[idx]&&!btns[idx].disabled) btns[idx].click();
+  }else if(e.key==="Enter"){
+    const nb=document.getElementById("nextBtn");
+    if(nb) nb.click();
+  }
+});
+
+/* ---------- 启动 ---------- */
+document.getElementById("searchBtn").addEventListener("click",()=>{
+  state.query="";
+  go("search");
+});
+
+tabs.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.view==="home"){ state.session=null; }
+  if(b.dataset.view==="notes"){ state.noteId=null; state.returnTo=null; state.noteQuery=""; state.noteHighlight=""; }
+  go(b.dataset.view);
+});
+render();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
